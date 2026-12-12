@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  workflows: write
 
 concurrency:
   group: careeros-cloud-starter-import
@@ -75,6 +74,12 @@ jobs:
               raise SystemExit("Archive does not contain a valid CareerOS application root.")
 
           for item in source.iterdir():
+              # Keep the bootstrap workflow in the repository intact. The CI
+              # workflow template will be installed via the GitHub integration
+              # after the source import, avoiding workflow-file writes by
+              # GITHUB_TOKEN during this bootstrap run.
+              if item.name == ".github":
+                  continue
               destination = Path(item.name)
               if item.is_dir():
                   shutil.copytree(item, destination, dirs_exist_ok=True)
