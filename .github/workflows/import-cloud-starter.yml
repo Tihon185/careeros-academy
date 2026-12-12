@@ -99,30 +99,27 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
 
           path = Path("frontend/src/components/CoursePlayer.tsx")
           source = path.read_text(encoding="utf-8")
           original = source
 
-          source, import_count = re.subn(
-              r"import \\{([^}]+)\\} from 'lucide-react';",
-              lambda m: "import {" + ",".join(
-                  sorted(set(m.group(1).split(",") + ["Brain", "Layers"]))
-              ) + "} from 'lucide-react';",
-              source,
-              count=1,
-          )
-          source, state_count = re.subn(
-              r"setResult\\(current=>current\\?\\.pending\\?",
-              "setResult((current: any)=>current?.pending?",
-              source,
-              count=1,
-          )
-          if import_count != 1 or state_count != 1:
-              raise SystemExit(
-                  f"Expected one import and one SQL result setter; got import={import_count}, setter={state_count}"
-              )
+          lines = source.splitlines()
+          import_index = next((i for i, line in enumerate(lines) if line.startswith("import {") and "from 'lucide-react';" in line), None)
+          if import_index is None:
+              raise SystemExit("lucide-react import not found")
+          import_line = lines[import_index]
+          names = import_line.split("{", 1)[1].split("}", 1)[0].split(",")
+          names = sorted(set([name.strip() for name in names if name.strip()] + ["Brain", "Layers"]))
+          lines[import_index] = "import {" + ",".join(names) + "} from 'lucide-react';"
+          source = "\n".join(lines) + "\n"
+
+          old_setter = "setResult(current=>current?.pending?"
+          new_setter = "setResult((current: any)=>current?.pending?"
+          if source.count(old_setter) != 1:
+              raise SystemExit(f"Expected one SQL result state updater; found {source.count(old_setter)}")
+          source = source.replace(old_setter, new_setter, 1)
+
           if source == original:
               raise SystemExit("TypeScript patch made no changes.")
           path.write_text(source, encoding="utf-8")
