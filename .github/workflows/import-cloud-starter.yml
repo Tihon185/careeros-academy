@@ -1,0 +1,142 @@
+name: Import CareerOS Cloud Starter
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "CareerOS_Academy_Cloud_Starter_v1.0.zip"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: careeros-cloud-starter-import
+  cancel-in-progress: false
+
+jobs:
+  import-and-validate:
+    if: github.event.deleted == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate and extract Cloud Starter archive
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import PurePosixPath
+          from zipfile import ZipFile
+          from pathlib import Path
+          import shutil
+          import stat
+
+          archive = Path("CareerOS_Academy_Cloud_Starter_v1.0.zip")
+          if not archive.is_file():
+              raise SystemExit("Expected archive not found at repository root.")
+
+          target = Path(".careeros-import")
+          if target.exists():
+              shutil.rmtree(target)
+          target.mkdir()
+
+          forbidden_suffixes = {".pem", ".key", ".p12", ".pfx"}
+          with ZipFile(archive) as zf:
+              members = zf.infolist()
+              if not members:
+                  raise SystemExit("Archive is empty.")
+              for info in members:
+                  name = info.filename
+                  p = PurePosixPath(name)
+                  if p.is_absolute() or ".." in p.parts or not p.parts or p.parts[0] != "careeros-academy":
+                      raise SystemExit(f"Unsafe or unexpected archive path: {name}")
+                  if ".git" in p.parts or "node_modules" in p.parts or "__pycache__" in p.parts:
+                      raise SystemExit(f"Unexpected generated directory in archive: {name}")
+                  if p.name == ".env" or (p.name.startswith(".env.") and p.name != ".env.example"):
+                      raise SystemExit(f"Environment secret file is not allowed: {name}")
+                  if p.suffix.lower() in forbidden_suffixes:
+                      raise SystemExit(f"Potential private key file is not allowed: {name}")
+                  mode = (info.external_attr >> 16) & 0xFFFF
+                  if stat.S_ISLNK(mode):
+                      raise SystemExit(f"Symlinks are not allowed in archive: {name}")
+              zf.extractall(target)
+
+          source = target / "careeros-academy"
+          if not source.is_dir() or not (source / "Dockerfile").is_file() or not (source / "backend" / "app" / "main.py").is_file():
+              raise SystemExit("Archive does not contain a valid CareerOS application root.")
+
+          for item in source.iterdir():
+              destination = Path(item.name)
+              if item.is_dir():
+                  shutil.copytree(item, destination, dirs_exist_ok=True)
+              else:
+                  shutil.copy2(item, destination)
+
+          shutil.rmtree(target)
+          archive.unlink()
+          print("CareerOS source tree extracted successfully.")
+          PY
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+
+      - name: Backend tests
+        env:
+          PYTHONPATH: backend
+        run: |
+          python -m compileall -q backend/app
+          pytest -q backend/tests
+
+      - name: Install Node dependencies and build frontend
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
+          node --check backend/app/sql_runner.mjs
+
+      - name: SQL runner smoke test
+        run: |
+          node --input-type=module <<'JS'
+          import { spawnSync } from 'node:child_process';
+          const payload = JSON.stringify({
+            datasetSql: "CREATE TABLE smoke_items(id integer PRIMARY KEY, label text); INSERT INTO smoke_items VALUES (1, 'ready'), (2, 'done');",
+            query: "SELECT id, label FROM smoke_items ORDER BY id"
+          });
+          const result = spawnSync('node', ['backend/app/sql_runner.mjs'], { input: payload, encoding: 'utf8' });
+          if (result.status !== 0) throw new Error(result.stderr || 'SQL runner exited non-zero');
+          const output = JSON.parse(result.stdout);
+          if (output.error || output.row_count !== 2 || output.rows[0][1] !== 'ready') {
+            throw new Error(`Unexpected SQL runner output: ${result.stdout}`);
+          }
+          console.log('PGlite SQL runner smoke test passed');
+          JS
+
+      - name: Build Docker image
+        run: docker build -t careeros-academy:import-check .
+
+      - name: Commit extracted source
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "No extracted source changes to commit."
+            exit 0
+          fi
+          git commit -m "feat: import CareerOS Academy Cloud Starter v1.0"
+          git push origin main
