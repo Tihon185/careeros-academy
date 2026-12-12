@@ -1,1 +1,0 @@
-{"root":["./frontend/src/App.tsx","./frontend/src/main.tsx","./frontend/src/components/AdminPanel.tsx","./frontend/src/components/AuthPanel.tsx","./frontend/src/components/CoursePlayer.tsx","./frontend/src/lib/api.ts","./frontend/src/lib/types.ts","./frontend/src/workers/sql.worker.ts"],"version":"5.9.3"}
