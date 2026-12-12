@@ -1,0 +1,372 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.bpmn",
+  "package_version": "1.0.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "bpmn",
+    "slug": "bpmn",
+    "title": "BPMN 2.0 и Process Analysis",
+    "summary": "Collaboration, events, gateways, exceptions, As-Is / To-Be и анализ эффективности процессов.",
+    "level": "intermediate",
+    "estimated_minutes": 205,
+    "learning_outcomes": [
+      "Выбирать BPMN-элементы по смыслу, а не по внешнему сходству.",
+      "Моделировать межсистемные и межкомандные взаимодействия.",
+      "Показывать исключения, таймеры и альтернативные потоки.",
+      "Обосновывать To-Be через метрики и ограничения."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "bpmn",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "bpmn_lab",
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example"
+    ]
+  },
+  "modules": [
+    {
+      "id": "bpmn",
+      "title": "BPMN 2.0 и Process Analysis",
+      "order": 1,
+      "description": "Collaboration, events, gateways, exceptions, As-Is / To-Be и анализ эффективности процессов.",
+      "lessons": [
+        {
+          "id": "bpmn-collab",
+          "file": "lessons/bpmn-collab.json",
+          "order": 1,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "bpmn-events",
+          "file": "lessons/bpmn-events.json",
+          "order": 2,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "bpmn-improve",
+          "file": "lessons/bpmn-improve.json",
+          "order": 3,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "bpmn-subprocess",
+          "file": "lessons/bpmn-subprocess.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "bpmn-kpi",
+          "file": "lessons/bpmn-kpi.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "bpmn-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Что корректно показывает Message Flow в BPMN?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Порядок задач внутри одного pool"
+          },
+          {
+            "id": "1",
+            "text": "Обмен сообщениями между разными pools"
+          },
+          {
+            "id": "2",
+            "text": "Параллельное выполнение внутри lane"
+          },
+          {
+            "id": "3",
+            "text": "Переход между двумя sequence flows"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Какой gateway ждёт одно из нескольких возможных событий?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Exclusive data-based gateway"
+          },
+          {
+            "id": "1",
+            "text": "Parallel gateway"
+          },
+          {
+            "id": "2",
+            "text": "Event-based gateway"
+          },
+          {
+            "id": "3",
+            "text": "Inclusive gateway"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Что означает interrupting boundary timer event на задаче ожидания?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Таймер запускает дополнительный процесс, не затрагивая задачу"
+          },
+          {
+            "id": "1",
+            "text": "Истечение таймера прерывает выполнение задачи и запускает альтернативный поток"
+          },
+          {
+            "id": "2",
+            "text": "Таймер показывает длительность задачи, но не влияет на поток"
+          },
+          {
+            "id": "3",
+            "text": "Таймер объединяет параллельные ветви"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Как лучше проверять результат оптимизации процесса?",
+        "options": [
+          {
+            "id": "0",
+            "text": "По количеству элементов BPMN"
+          },
+          {
+            "id": "1",
+            "text": "По измеримым метрикам до и после изменения при сопоставимых условиях"
+          },
+          {
+            "id": "2",
+            "text": "По субъективной оценке автора схемы"
+          },
+          {
+            "id": "3",
+            "text": "По числу lane в To-Be"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "В каком случае внешний участник обычно моделируется отдельным pool?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Когда нужно показать его коммуникацию с нашим процессом"
+          },
+          {
+            "id": "1",
+            "text": "Когда это отдельная задача одного сотрудника"
+          },
+          {
+            "id": "2",
+            "text": "Когда надо обозначить параллельный gateway"
+          },
+          {
+            "id": "3",
+            "text": "Когда нужно скрыть sequence flow внутри одной lane"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "Два независимых участника обмениваются сообщениями в BPMN collaboration diagram. Как корректно показать их взаимодействие?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Sequence Flow между разными Pools"
+          },
+          {
+            "id": "1",
+            "text": "Message Flow между участниками в отдельных Pools"
+          },
+          {
+            "id": "2",
+            "text": "Association вместо всех потоков"
+          },
+          {
+            "id": "3",
+            "text": "Один общий Lane без границ участников"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "Платёж ожидает подтверждение внешнего банка. Если подтверждение не пришло за 10 минут, процесс должен перейти в ручную проверку. Какой BPMN-механизм подходит?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Timer boundary event на ожидании с отдельным exception path"
+          },
+          {
+            "id": "1",
+            "text": "Обычный Task после успешного подтверждения"
+          },
+          {
+            "id": "2",
+            "text": "Data Object вместо события"
+          },
+          {
+            "id": "3",
+            "text": "Parallel Gateway без условия"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "В To-Be модели ручная проверка заменена автоматической, но данные для решения остаются неполными. Что необходимо сделать аналитику?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Удалить exception path как ненужный"
+          },
+          {
+            "id": "1",
+            "text": "Сохранить путь обработки неполных данных и определить владельца/правило эскалации"
+          },
+          {
+            "id": "2",
+            "text": "Добавить больше Tasks без изменения логики"
+          },
+          {
+            "id": "3",
+            "text": "Считать автоматизацию доказательством улучшения"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "bpmn-collab-checkpoint-1",
+      "path": "private/assessments/bpmn-collab-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-collab-checkpoint-2",
+      "path": "private/assessments/bpmn-collab-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-collab-bpmn-validator",
+      "path": "private/assessments/bpmn-collab-bpmn-validator.json",
+      "kind": "grader"
+    },
+    {
+      "id": "bpmn-collab-model-solution",
+      "path": "private/solutions/bpmn-collab-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "bpmn-events-checkpoint-1",
+      "path": "private/assessments/bpmn-events-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-events-checkpoint-2",
+      "path": "private/assessments/bpmn-events-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-events-bpmn-validator",
+      "path": "private/assessments/bpmn-events-bpmn-validator.json",
+      "kind": "grader"
+    },
+    {
+      "id": "bpmn-events-model-solution",
+      "path": "private/solutions/bpmn-events-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "bpmn-improve-checkpoint-1",
+      "path": "private/assessments/bpmn-improve-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-improve-checkpoint-2",
+      "path": "private/assessments/bpmn-improve-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-improve-bpmn-validator",
+      "path": "private/assessments/bpmn-improve-bpmn-validator.json",
+      "kind": "grader"
+    },
+    {
+      "id": "bpmn-improve-model-solution",
+      "path": "private/solutions/bpmn-improve-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "bpmn-subprocess-checkpoint-1",
+      "path": "private/assessments/bpmn-subprocess-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-subprocess-checkpoint-2",
+      "path": "private/assessments/bpmn-subprocess-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-subprocess-bpmn-validator",
+      "path": "private/assessments/bpmn-subprocess-bpmn-validator.json",
+      "kind": "grader"
+    },
+    {
+      "id": "bpmn-subprocess-model-solution",
+      "path": "private/solutions/bpmn-subprocess-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "bpmn-kpi-checkpoint-1",
+      "path": "private/assessments/bpmn-kpi-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-kpi-checkpoint-2",
+      "path": "private/assessments/bpmn-kpi-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-kpi-bpmn-validator",
+      "path": "private/assessments/bpmn-kpi-bpmn-validator.json",
+      "kind": "grader"
+    },
+    {
+      "id": "bpmn-kpi-model-solution",
+      "path": "private/solutions/bpmn-kpi-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "bpmn-final-exam",
+      "path": "private/assessments/bpmn-final-exam.json",
+      "kind": "assessment"
+    }
+  ]
+}

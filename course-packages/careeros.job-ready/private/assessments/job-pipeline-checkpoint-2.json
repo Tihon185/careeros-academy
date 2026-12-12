@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-pipeline-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Такие данные позволяют выявлять повторяющиеся пробелы и адресно улучшать подготовку.",
+  "pass_threshold": 1
+}

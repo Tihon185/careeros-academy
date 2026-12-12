@@ -1,0 +1,15 @@
+{
+  "assessment_ref": "sql-analytics-sql-grader",
+  "kind": "sql_result",
+  "expected_rows": [
+    [
+      1,
+      180.0
+    ],
+    [
+      2,
+      120.0
+    ]
+  ],
+  "comparison": "unordered_rows"
+}

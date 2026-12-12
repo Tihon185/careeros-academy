@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "port-evidence-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Trade-off объясняет не только выбор, но и цену/ограничения выбранного решения.",
+  "pass_threshold": 1
+}

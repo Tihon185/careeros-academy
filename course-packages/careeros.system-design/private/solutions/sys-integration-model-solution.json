@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sys-integration-model-solution",
+  "model_solution": "Сильный пакет показывает мобильный клиент, Order API и Payment Provider как отдельные участники. Payment Provider является источником факта обработки платежа, а Order API — владельцем бизнес-статуса заказа. При timeout заказ остаётся Pending Confirmation; клиент получает operation ID. Повтор с тем же idempotency key возвращает существующий PaymentAttempt. Callback проверяется и дедуплицируется; долгий pending переводится в ручную проверку по согласованному правилу.",
+  "practice_deliverable": "System Context + Sequence Diagram + Integration Contract"
+}

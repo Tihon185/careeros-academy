@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-validation-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Письменный summary с источником и ответственностью синхронизирует понимание и создаёт проверяемую историю решения.",
+  "pass_threshold": 1
+}

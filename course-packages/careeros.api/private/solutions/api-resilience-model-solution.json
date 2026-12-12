@@ -1,0 +1,5 @@
+{
+  "solution_ref": "api-resilience-model-solution",
+  "model_solution": "Flow: принять webhook → проверить подпись и timestamp → проверить event_id в журнале → атомарно зарегистрировать event как received → запустить обработку → сохранить processed/failed. Повтор того же event_id не запускает действие второй раз. Для временного сбоя — контролируемый retry; для постоянной ошибки — dead-letter/manual review по правилам команды.",
+  "practice_deliverable": "Integration sequence + error handling matrix"
+}

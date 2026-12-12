@@ -1,0 +1,5 @@
+{
+  "solution_ref": "job-pipeline-model-solution",
+  "model_solution": "Пример vacancy fit matrix: Role; Company; Required language; Must-have; Nice-to-have; Experience level; Location/remote; Work authorization; Evidence; Gaps; Decision; CV version; Next action. Отдельно оцени право на работу в Польше: подходящее основание пребывания и документ на работу должны быть проверены до начала занятости.",
+  "practice_deliverable": "Job application tracker + gap analysis"
+}

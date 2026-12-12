@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-case-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Нужно оценить и скорость, и качество результата, чтобы ускорение не ухудшило обслуживание.",
+  "pass_threshold": 1
+}

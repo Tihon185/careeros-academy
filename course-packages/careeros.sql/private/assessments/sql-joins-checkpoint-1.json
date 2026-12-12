@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-joins-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "LEFT JOIN сохраняет все строки левой таблицы customers и заполняет поля orders NULL при отсутствии совпадения.",
+  "pass_threshold": 1
+}

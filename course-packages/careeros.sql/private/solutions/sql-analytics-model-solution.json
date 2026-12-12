@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sql-analytics-model-solution",
+  "model_solution": "Один вариант: CTE customer_totals агрегирует paid orders по customer_id; CTE ranked_orders добавляет ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC, id DESC); финальный SELECT берёт rn=1 и соединяет с totals. Проверь, что tie-breaker id DESC допустим как правило выбора, а отменённые/ожидающие заказы не попали в spend без бизнес-основания.",
+  "practice_deliverable": "CTE + window function query"
+}

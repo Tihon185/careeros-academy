@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-webhooks-retries-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Сначала нужно обеспечить надёжную фиксацию, иначе подтверждённое сообщение может быть потеряно при сбое до обработки.",
+  "pass_threshold": 1
+}

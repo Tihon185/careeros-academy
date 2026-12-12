@@ -1,0 +1,5 @@
+{
+  "solution_ref": "req-quality-model-solution",
+  "model_solution": "Пример: REQ-PERF-04. Тип: NFR — performance. Источник: Product Goal PG-02 и интервью с тренерами. Формулировка: «Для выборки до 500 тренировок API истории возвращает ответ не более чем за 800 мс на 95-м перцентиле при согласованной нагрузке 50 RPS». Связи: PG-02 → REQ-PERF-04 → US-HISTORY-01 → AC-03 → TEST-PERF-07. Все числа — проектные допущения до подтверждения технической командой.",
+  "practice_deliverable": "Requirements Quality Checklist + Traceability Matrix"
+}

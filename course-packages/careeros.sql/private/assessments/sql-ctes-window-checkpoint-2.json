@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-ctes-window-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Уникальный tie-breaker делает порядок однозначным, если несколько заказов имеют одинаковое время.",
+  "pass_threshold": 1
+}

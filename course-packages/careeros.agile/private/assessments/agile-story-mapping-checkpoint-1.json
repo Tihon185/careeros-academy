@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-story-mapping-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Вертикальный срез проходит через необходимые слои и даёт работающий пользовательский результат end-to-end.",
+  "pass_threshold": 1
+}

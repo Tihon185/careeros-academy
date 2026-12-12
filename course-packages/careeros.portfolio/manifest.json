@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.portfolio",
+  "package_version": "1.0.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "portfolio",
+    "slug": "portfolio",
+    "title": "Portfolio Workshop",
+    "summary": "Упаковка Amp и других MVP, аналитические кейсы, артефакты, решения и ограничения.",
+    "level": "intermediate",
+    "estimated_minutes": 210,
+    "learning_outcomes": [
+      "Показывать личный вклад без преувеличения коммерческого опыта.",
+      "Строить кейс вокруг проблемы, анализа и принятых решений.",
+      "Демонстрировать согласованность требований, моделей и API.",
+      "Формировать портфолио, которое можно защищать на интервью."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "portfolio",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example"
+    ]
+  },
+  "modules": [
+    {
+      "id": "portfolio",
+      "title": "Portfolio Workshop",
+      "order": 1,
+      "description": "Упаковка Amp и других MVP, аналитические кейсы, артефакты, решения и ограничения.",
+      "lessons": [
+        {
+          "id": "port-case",
+          "file": "lessons/port-case.json",
+          "order": 1,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "port-evidence",
+          "file": "lessons/port-evidence.json",
+          "order": 2,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "port-capstone",
+          "file": "lessons/port-capstone.json",
+          "order": 3,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "portfolio-amp-case",
+          "file": "lessons/portfolio-amp-case.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "portfolio-quality-review",
+          "file": "lessons/portfolio-quality-review.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "portfolio-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Что делает портфолио-кейс убедительным для интервьюера?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Большое количество красивых скриншотов без контекста"
+          },
+          {
+            "id": "1",
+            "text": "Связный рассказ о проблеме, личном вкладе, анализе, решениях и артефактах"
+          },
+          {
+            "id": "2",
+            "text": "Заявление, что проект был коммерческим, даже если это не так"
+          },
+          {
+            "id": "3",
+            "text": "Только список использованных технологий"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Как правильно описать самостоятельный MVP в CV?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Выдать его за работу в крупной компании"
+          },
+          {
+            "id": "1",
+            "text": "Указать как independent/self-directed project и точно описать собственный вклад"
+          },
+          {
+            "id": "2",
+            "text": "Не упоминать проектные артефакты"
+          },
+          {
+            "id": "3",
+            "text": "Назвать себя Product Owner компании"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Что нужно сделать, если BPMN и API contract противоречат друг другу?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Оставить как есть"
+          },
+          {
+            "id": "1",
+            "text": "Скрыть один из артефактов"
+          },
+          {
+            "id": "2",
+            "text": "Проверить сценарии и правила, затем согласовать или явно разделить варианты"
+          },
+          {
+            "id": "3",
+            "text": "Добавить больше диаграмм"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Что следует делать с результатом, который ещё не измерялся?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Представить его как достигнутый KPI"
+          },
+          {
+            "id": "1",
+            "text": "Обозначить как гипотезу или ожидаемый эффект и описать способ проверки"
+          },
+          {
+            "id": "2",
+            "text": "Удалить все цели проекта"
+          },
+          {
+            "id": "3",
+            "text": "Подменить его количеством экранов"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Какова основная ценность traceability в портфолио?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Показать связь проблемы, требований, моделей и проверок"
+          },
+          {
+            "id": "1",
+            "text": "Увеличить объём документации"
+          },
+          {
+            "id": "2",
+            "text": "Заменить продуктовую аналитику"
+          },
+          {
+            "id": "3",
+            "text": "Избежать описания решений"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "В проекте нет проверенных метрик эффекта. Как корректнее описать outcome в портфолио?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Указать выдуманный рост конверсии на 40%"
+          },
+          {
+            "id": "1",
+            "text": "Описать созданные артефакты и обозначить ожидаемый эффект как гипотезу с планом проверки"
+          },
+          {
+            "id": "2",
+            "text": "Назвать концепцию внедрённой системой"
+          },
+          {
+            "id": "3",
+            "text": "Убрать ограничения и статус проекта"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "Какой набор доказательств лучше подтверждает системный анализ интеграции?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только скриншоты интерфейса"
+          },
+          {
+            "id": "1",
+            "text": "Контекст/sequence diagram, API contract, модель данных и объяснение ошибок/повторов"
+          },
+          {
+            "id": "2",
+            "text": "Только список инструментов в CV"
+          },
+          {
+            "id": "3",
+            "text": "Только диаграмма без описания допущений"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "Перед публикацией учебного кейса ты заметил API-ключ в конфигурации и настоящие пользовательские email. Что нужно сделать?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Оставить: это повышает реалистичность"
+          },
+          {
+            "id": "1",
+            "text": "Удалить секреты и персональные данные, заменить их синтетическими и проверить историю/вложения на утечки"
+          },
+          {
+            "id": "2",
+            "text": "Скрыть только ключ цветом текста"
+          },
+          {
+            "id": "3",
+            "text": "Опубликовать только для знакомых"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "port-case-checkpoint-1",
+      "path": "private/assessments/port-case-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-case-checkpoint-2",
+      "path": "private/assessments/port-case-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-case-model-solution",
+      "path": "private/solutions/port-case-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "port-evidence-checkpoint-1",
+      "path": "private/assessments/port-evidence-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-evidence-checkpoint-2",
+      "path": "private/assessments/port-evidence-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-evidence-model-solution",
+      "path": "private/solutions/port-evidence-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "port-capstone-checkpoint-1",
+      "path": "private/assessments/port-capstone-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-capstone-checkpoint-2",
+      "path": "private/assessments/port-capstone-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-capstone-model-solution",
+      "path": "private/solutions/port-capstone-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "portfolio-amp-case-checkpoint-1",
+      "path": "private/assessments/portfolio-amp-case-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-amp-case-checkpoint-2",
+      "path": "private/assessments/portfolio-amp-case-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-amp-case-model-solution",
+      "path": "private/solutions/portfolio-amp-case-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "portfolio-quality-review-checkpoint-1",
+      "path": "private/assessments/portfolio-quality-review-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-quality-review-checkpoint-2",
+      "path": "private/assessments/portfolio-quality-review-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-quality-review-model-solution",
+      "path": "private/solutions/portfolio-quality-review-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "portfolio-final-exam",
+      "path": "private/assessments/portfolio-final-exam.json",
+      "kind": "assessment"
+    }
+  ]
+}

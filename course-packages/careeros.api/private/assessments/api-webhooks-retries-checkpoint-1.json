@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-webhooks-retries-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Стабильный event ID и атомарная дедупликация защищают даже при параллельной доставке и нескольких экземплярах приложения.",
+  "pass_threshold": 1
+}

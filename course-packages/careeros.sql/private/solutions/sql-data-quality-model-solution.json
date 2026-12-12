@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sql-data-quality-model-solution",
+  "model_solution": "Пример отчёта: orders имеет grain one row per order; проверка id не выявила дублей; customer_id содержит NULL, поэтому эти заказы нельзя автоматически приписать клиентам. После JOIN с order_items количество строк выросло, что ожидаемо для one-to-many. Для revenue используется orders.total на уровне заказа без суммирования после размножающего JOIN; позиции агрегируются отдельно для product analytics.",
+  "practice_deliverable": "SQL Data Quality Check + краткий Data Quality Report"
+}

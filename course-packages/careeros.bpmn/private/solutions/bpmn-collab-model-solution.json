@@ -1,0 +1,5 @@
+{
+  "solution_ref": "bpmn-collab-model-solution",
+  "model_solution": "Вариант: Pool Customer отправляет Place Order в Pool Store. Внутри Store: Validate Order → Send Payment Request → ожидание результата. Pool Payment Provider получает Authorize Payment и возвращает Payment Approved либо Payment Declined. Store обрабатывает два исхода разными внутренними потоками: подтверждает заказ или показывает отказ/освобождает резерв. Внешняя логика провайдера остаётся black-box, если она вне scope.",
+  "practice_deliverable": "BPMN Collaboration Diagram"
+}

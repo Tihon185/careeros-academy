@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "job-vacancy-analysis",
+  "title": "Анализ вакансий и позиционирование на польском IT-рынке",
+  "sequence": 5,
+  "estimated_minutes": 45,
+  "learning_outcomes": [
+    "Как читать требования вакансии, сопоставлять их с доказательствами и выбирать реалистичные роли для отклика."
+  ],
+  "prerequisites": [],
+  "blocks": [
+    {
+      "id": "job-vacancy-analysis-b01",
+      "type": "callout",
+      "type_version": "1.0",
+      "payload": {
+        "tone": "mission",
+        "title": "Миссия урока",
+        "body": "Вакансии с названием Junior Business Analyst могут сильно отличаться: одна требует SQL и API, другая — workshops и process modelling, третья фактически является Product Owner или Project Coordinator. Чтобы не отправлять одно и то же CV всем подряд, аналитик должен разбирать задачи, обязательные навыки, язык, формат работы и требования к праву на трудоустройство."
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b02",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Смотри на обязанности, а не только title",
+        "body": "Название роли не гарантирует одинаковый scope. Извлеки recurring responsibilities: elicitation, documentation, process modelling, SQL, API, UAT, stakeholder communication, backlog ownership, reporting. Затем определи, какая доля работы ближе к BA, SA, PO, coordinator или support. Это помогает сопоставить вакансию с тем, что ты действительно хочешь делать и можешь доказать.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b03",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Разделяй must-have и nice-to-have",
+        "body": "Must-have обычно связано с ежедневными задачами и фильтрами работодателя; nice-to-have усиливает заявку, но не всегда исключает кандидата. Не делай вывод только по формулировке: сопоставь требования с описанием задач, уровнем ответственности и обязательными screening questions. Если критичное требование отсутствует, не скрывай это и оцени, можно ли компенсировать смежным доказательством.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b04",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Построй evidence-based fit matrix",
+        "body": "Для каждого требования укажи статус: demonstrated, adjacent, learning, missing. Рядом добавь доказательство: артефакт, проект, пример решения или честное описание опыта. Не оценивай fit как процент с ложной точностью. Отдельно помечай hard blockers: обязательный язык, право работать, локация, сменный график, on-site requirement или специфический опыт.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b05",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Различай BA и SA акценты",
+        "body": "BA-вакансия часто подчёркивает problem analysis, stakeholders, business rules, workshops, process improvement и acceptance. SA может сильнее ожидать системные интерфейсы, API, data model, integrations, sequence diagrams и technical documentation. На практике роли пересекаются; анализируй конкретную команду и ожидаемые deliverables, а не только название должности.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b06",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверь язык и коммуникационный контекст",
+        "body": "Изучи язык вакансии и команды: английский в ежедневных встречах, польский для клиентов, документация на английском или польском, локальная поддержка. Не считай, что English job post автоматически означает отсутствие польского в работе. Уточни уровень коммуникации, формат интервью и необходимость взаимодействия с локальными заказчиками.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b07",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Отдельно проверь легальность и условия занятости",
+        "body": "Требования к праву на работу, виду договора, локации и графику — отдельный фильтр от профессионального fit. Вакансия может требовать уже существующее право на трудоустройство или не предусматривать помощь с документами. Не делай вывод о возможности работать по одному описанию роли; условия пребывания и разрешения проверяются отдельно по официальным источникам и с работодателем.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b08",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Адаптируй CV через релевантные доказательства",
+        "body": "Сохраняй правдивую основу CV, но переставляй акценты. Для BA роли выше ставь discovery, stories, BPMN, stakeholder work и acceptance; для SA — API, SQL, data structures, integrations и sequence. Каждое сильное утверждение должно иметь подтверждение в проекте и быть готовым к уточняющим вопросам интервьюера.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b09",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Системно веди отклики и учись на обратной связи",
+        "body": "Для каждой заявки фиксируй ссылку, роль, компанию, дату, ключевые требования, language/work authorization filters, версию CV, статус и follow-up. Анализируй conversion между этапами: отклик → ответ → screening → interview → offer. Низкий response rate может быть связан с таргетингом, CV, рынком, правом на работу или каналом; меняй один фактор за раз и документируй результат.",
+        "section_type": "case-study"
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b10",
+      "type": "worked_example",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Разобранный пример",
+        "context": "Вакансии с названием Junior Business Analyst могут сильно отличаться: одна требует SQL и API, другая — workshops и process modelling, третья фактически является Product Owner или Project Coordinator. Чтобы не отправлять одно и то же CV всем подряд, аналитик должен разбирать задачи, обязательные навыки, язык, формат работы и требования к праву на трудоустройство.",
+        "walkthrough": "Вакансия A: workshops, stakeholder interviews, BPMN, UAT, English B2 — BA focus. Вакансия B: API specifications, SQL, JSON, sequence diagrams, integrations — SA focus. Для каждой создаётся отдельный evidence map: Amp story/AC/BPMN для A; API contract, data model и SQL examples для B. Отдельно проверяются language requirements, work authorization, location и contract type; professional fit не смешивается с legal eligibility.",
+        "takeaway": "Сравни решение с ограничениями и критериями из теории."
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "В вакансии Junior BA title, но 70% обязанностей — API contracts, SQL и интеграции. Как лучше классифицировать её?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Считать чисто бизнес-ролью по названию"
+          },
+          {
+            "id": "1",
+            "text": "Оценивать фактический scope как роль с сильным System Analysis уклоном"
+          },
+          {
+            "id": "2",
+            "text": "Игнорировать описание и отправлять любое CV"
+          },
+          {
+            "id": "3",
+            "text": "Считать вакансию неподходящей только из-за title"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-vacancy-analysis-checkpoint-1"
+    },
+    {
+      "id": "job-vacancy-analysis-b12",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Как корректно показать в fit matrix, что у тебя нет коммерческого опыта Jira, но есть самостоятельная работа с backlog?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Указать 3 года commercial Jira experience"
+          },
+          {
+            "id": "1",
+            "text": "Отметить adjacent/project evidence и приложить пример backlog или board, не выдавая его за коммерческий опыт"
+          },
+          {
+            "id": "2",
+            "text": "Полностью скрыть этот навык"
+          },
+          {
+            "id": "3",
+            "text": "Написать expert level без доказательства"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-vacancy-analysis-checkpoint-2"
+    },
+    {
+      "id": "job-vacancy-analysis-b13",
+      "type": "practice_submission",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Vacancy Fit Matrix + Targeted CV Summary + Recruiter Questions",
+        "task": "Выбери 3 реальные вакансии в Польше и проведи fit analysis. Для каждой извлеки 8–12 требований, классифицируй must-have/nice-to-have, сопоставь demonstrated/adjacent/learning/missing, укажи артефакт-доказательство и hard blockers. Подготовь адаптированное summary для CV и 3 вопроса рекрутеру.",
+        "steps": [
+          "Разбери responsibilities и deliverables, не полагаясь на title.",
+          "Классифицируй требования по приоритету.",
+          "Сопоставь навыки с реальными доказательствами.",
+          "Проверь язык, локацию, условия работы и legal requirements отдельно.",
+          "Сформируй целевое CV summary и вопросы по неизвестным условиям."
+        ],
+        "common_mistakes": [
+          "Откликаться по одному title без анализа обязанностей.",
+          "Смешивать учебный/independent project и коммерческий опыт.",
+          "Игнорировать язык команды и hard blockers по работе/локации.",
+          "Отправлять одинаковое CV, не показывая релевантные доказательства."
+        ],
+        "rubric": [
+          "Фактические обязанности вакансии разобраны и классифицированы.",
+          "Fit matrix содержит доказательства, а не только субъективные оценки.",
+          "Профессиональный fit отделён от language/legal/work constraints.",
+          "CV summary и вопросы рекрутеру привязаны к конкретной вакансии."
+        ],
+        "minimum_characters": 30,
+        "allow_draft": true,
+        "allow_submit": true
+      },
+      "rubric_ref": "job-vacancy-analysis-rubric"
+    },
+    {
+      "id": "job-vacancy-analysis-b14",
+      "type": "glossary",
+      "type_version": "1.0",
+      "payload": {
+        "terms": [
+          {
+            "term": "Must-have",
+            "definition": "Требование, критичное для выполнения роли или прохождения первичного отбора."
+          },
+          {
+            "term": "Nice-to-have",
+            "definition": "Желательный навык, который усиливает кандидата, но не всегда обязателен."
+          },
+          {
+            "term": "Evidence-based Fit",
+            "definition": "Сопоставление требований роли с конкретными подтверждениями навыков и опыта."
+          },
+          {
+            "term": "Hard Blocker",
+            "definition": "Условие, без которого кандидат не может быть рассмотрен или начать работу, например обязательное право на работу."
+          }
+        ]
+      }
+    },
+    {
+      "id": "job-vacancy-analysis-b15",
+      "type": "recap",
+      "type_version": "1.0",
+      "payload": {
+        "takeaways": [
+          "Отдельно проверь легальность и условия занятости: Требования к праву на работу, виду договора, локации и графику — отдельный фильтр от профессионального fit. Вакансия может требовать уже существующее право на трудоустройство или не предусматривать помощь с документами. Не делай вывод о воз",
+          "Адаптируй CV через релевантные доказательства: Сохраняй правдивую основу CV, но переставляй акценты. Для BA роли выше ставь discovery, stories, BPMN, stakeholder work и acceptance; для SA — API, SQL, data structures, integrations и sequence. Каждое сильное утверждение должно иметь подтв",
+          "Системно веди отклики и учись на обратной связи: Для каждой заявки фиксируй ссылку, роль, компанию, дату, ключевые требования, language/work authorization filters, версию CV, статус и follow-up. Анализируй conversion между этапами: отклик → ответ → screening → interview → offer. Низкий re"
+        ],
+        "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
+      }
+    }
+  ],
+  "recap": [
+    "Отдельно проверь легальность и условия занятости: Требования к праву на работу, виду договора, локации и графику — отдельный фильтр от профессионального fit. Вакансия может требовать уже существующее право на трудоустройство или не предусматривать помощь с документами. Не делай вывод о воз",
+    "Адаптируй CV через релевантные доказательства: Сохраняй правдивую основу CV, но переставляй акценты. Для BA роли выше ставь discovery, stories, BPMN, stakeholder work и acceptance; для SA — API, SQL, data structures, integrations и sequence. Каждое сильное утверждение должно иметь подтв",
+    "Системно веди отклики и учись на обратной связи: Для каждой заявки фиксируй ссылку, роль, компанию, дату, ключевые требования, language/work authorization filters, версию CV, статус и follow-up. Анализируй conversion между этапами: отклик → ответ → screening → interview → offer. Низкий re"
+  ],
+  "glossary_ref": "job-vacancy-analysis-glossary"
+}

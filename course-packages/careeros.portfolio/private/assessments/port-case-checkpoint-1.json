@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "port-case-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Кейс показывает ход аналитической работы и связывает утверждения с конкретными доказательствами.",
+  "pass_threshold": 1
+}

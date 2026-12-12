@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-technical-interview-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Нужно снизить ключевую неопределённость и определить границы решения до выбора технического дизайна.",
+  "pass_threshold": 1
+}

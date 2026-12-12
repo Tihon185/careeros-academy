@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "portfolio-quality-review-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Полезный комментарий связывает наблюдение с риском и конкретным ожидаемым изменением.",
+  "pass_threshold": 1
+}

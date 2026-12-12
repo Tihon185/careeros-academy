@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-vacancy-analysis-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Рабочий scope определяется обязанностями и deliverables, а не одним названием должности.",
+  "pass_threshold": 1
+}

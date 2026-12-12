@@ -1,0 +1,5 @@
+{
+  "solution_ref": "agile-flow-metrics-model-solution",
+  "model_solution": "Пример: backlog-to-done lead time = 12 дней, active cycle time = 5 дней, p85 cycle time = 9 дней. WIP в Review устойчиво растёт с 2 до 8 карточек. Гипотеза: пропускная способность review ниже входящего потока. Эксперимент: WIP limit=3, ежедневная review rotation и критерии ready-for-review; сравнить p85 cycle time, throughput и escaped defects на сопоставимом периоде.",
+  "practice_deliverable": "Flow Metrics Report + Improvement Experiment"
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-semantics-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "201 указывает на успешное создание ресурса; обычно полезно вернуть его URI или Location.",
+  "pass_threshold": 1
+}

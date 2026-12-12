@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-technical-interview-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Изменение правила может влиять на несколько уровней решения; важно показать traceability и impact analysis.",
+  "pass_threshold": 1
+}

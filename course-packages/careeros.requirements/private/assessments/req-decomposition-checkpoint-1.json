@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-decomposition-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "2",
+  "explanation": "История описывает завершённый пользовательский сценарий; остальные варианты являются техническими компонентами.",
+  "pass_threshold": 1
+}

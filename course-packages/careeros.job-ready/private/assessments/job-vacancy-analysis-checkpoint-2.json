@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-vacancy-analysis-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Нужно честно показать смежный опыт и доказательство конкретной работы, не преувеличивая формат и длительность.",
+  "pass_threshold": 1
+}

@@ -1,0 +1,5 @@
+{
+  "solution_ref": "bpmn-kpi-model-solution",
+  "model_solution": "Пример: единица работы — обращение; start — момент регистрации; end — подтверждённое закрытие. Метрики: median lead time, p90 lead time, throughput/week, WIP и reopen rate. Предполагаемый bottleneck — ожидание второй линии. To-Be гипотеза — маршрутизировать обращения сразу по категории и компетенции; проверять на пилотной группе в течение согласованного периода, не допуская роста reopen rate.",
+  "practice_deliverable": "Process KPI Sheet + Bottleneck Analysis + To-Be Hypothesis"
+}

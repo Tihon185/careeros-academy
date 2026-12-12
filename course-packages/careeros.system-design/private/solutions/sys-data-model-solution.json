@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sys-data-model-solution",
+  "model_solution": "Базовый вариант: User (1) — Workout (N); Workout (1) — Set (N); Exercise (1) — Set (N). Set содержит workout_id, exercise_id, set_number, reps, weight, unit. Ограничения: reps > 0; weight >= 0; set_number > 0; единица измерения входит в допустимый набор. Уникальность пары (workout_id, set_number, exercise_id) допустима только если это соответствует правилам повторения упражнений. Проверь сценарии до фиксации ключа.",
+  "practice_deliverable": "ERD + CRUD matrix + state transitions"
+}

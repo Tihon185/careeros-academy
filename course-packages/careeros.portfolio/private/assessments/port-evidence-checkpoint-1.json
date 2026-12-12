@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "port-evidence-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Сквозная проверка показывает, совпадает ли поведение на разных уровнях описания.",
+  "pass_threshold": 1
+}

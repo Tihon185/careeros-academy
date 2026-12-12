@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-pipeline-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Must-have языковое требование может быть ограничивающим; его нужно проверить до приоритизации отклика.",
+  "pass_threshold": 1
+}

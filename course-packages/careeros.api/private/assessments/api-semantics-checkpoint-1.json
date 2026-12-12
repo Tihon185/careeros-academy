@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-semantics-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "GET предназначен для безопасного получения представления ресурса и не должен изменять состояние сервера.",
+  "pass_threshold": 1
+}

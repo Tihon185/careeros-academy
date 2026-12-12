@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-integration-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Для критичного атрибута должен быть определён источник истины и согласованные правила обновления, иначе возможны противоречивые состояния.",
+  "pass_threshold": 1
+}

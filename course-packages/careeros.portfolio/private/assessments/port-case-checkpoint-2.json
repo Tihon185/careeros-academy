@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "port-case-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Разделение статусов сохраняет доверие и делает границы проекта прозрачными.",
+  "pass_threshold": 1
+}

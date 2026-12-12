@@ -1,0 +1,5 @@
+{
+  "solution_ref": "api-webhooks-retries-model-solution",
+  "model_solution": "Сильное решение проверяет подпись до обработки, сохраняет event ID под уникальным ограничением и ставит событие в надёжную очередь. Worker применяет переход только если он допустим для текущего состояния. Повторный ID не создаёт новый effect. Временные сбои получают ограниченный retry с backoff; постоянные ошибки идут в dead-letter с alert. При спорном платёжном статусе выполняется сверка с провайдером, а не слепое повторное списание.",
+  "practice_deliverable": "Webhook Processing Specification + Sequence Diagram"
+}

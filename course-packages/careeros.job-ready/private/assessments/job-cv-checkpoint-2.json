@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-cv-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Статус проектирования нельзя смешивать с фактической реализацией и запуском.",
+  "pass_threshold": 1
+}

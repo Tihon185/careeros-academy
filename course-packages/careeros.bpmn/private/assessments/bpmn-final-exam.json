@@ -1,0 +1,46 @@
+{
+  "assessment_ref": "bpmn-final-exam",
+  "kind": "final_exam",
+  "questions": [
+    {
+      "id": "q1",
+      "correct_option_id": "1",
+      "explanation": "Message Flow показывает коммуникацию между участниками, представленными разными pools."
+    },
+    {
+      "id": "q2",
+      "correct_option_id": "2",
+      "explanation": "Event-based gateway направляет поток в зависимости от того, какое из ожидаемых событий наступит первым."
+    },
+    {
+      "id": "q3",
+      "correct_option_id": "1",
+      "explanation": "Interrupting boundary event прерывает активность, к которой прикреплён, и запускает исходящий поток."
+    },
+    {
+      "id": "q4",
+      "correct_option_id": "1",
+      "explanation": "Эффект должен подтверждаться метриками с известной точкой измерения и базовым периодом."
+    },
+    {
+      "id": "q5",
+      "correct_option_id": "0",
+      "explanation": "Отдельный pool помогает показать самостоятельного участника и корректно моделировать message flow."
+    },
+    {
+      "id": "q6",
+      "correct_option_id": "1",
+      "explanation": "Message Flow показывает коммуникацию между отдельными участниками. Sequence Flow управляет порядком внутри одного Pool."
+    },
+    {
+      "id": "q7",
+      "correct_option_id": "0",
+      "explanation": "Boundary timer event моделирует истечение времени ожидания и направляет выполнение в альтернативную ветку процесса."
+    },
+    {
+      "id": "q8",
+      "correct_option_id": "1",
+      "explanation": "Автоматизация happy path не устраняет исключения. To-Be должна сохранять управляемую обработку неполных или ошибочных данных."
+    }
+  ]
+}

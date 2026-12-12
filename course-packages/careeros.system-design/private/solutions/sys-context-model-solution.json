@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sys-context-model-solution",
+  "model_solution": "Для Amp context: Mobile App — пользовательский интерфейс; Amp Backend — предметная логика и API; Identity Provider — проверка личности/токенов, если используется внешний провайдер; Push Provider — доставка уведомлений; Analytics — события использования. На каждом потоке подпиши пример данных. Если авторизация реализована внутри backend, не изображай внешний IdP как факт — отметь его как вариант или исключи.",
+  "practice_deliverable": "System Context Diagram + interface inventory"
+}

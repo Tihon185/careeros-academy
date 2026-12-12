@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-resilience-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Дедупликация по идентификатору события защищает от повторного бизнес-действия при at-least-once delivery.",
+  "pass_threshold": 1
+}

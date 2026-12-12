@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-quality-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Соединение с таблицей, где несколько совпадений на заказ, может повторить сумму заказа несколько раз.",
+  "pass_threshold": 1
+}

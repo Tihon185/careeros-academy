@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-ctes-window-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Оконная сумма вычисляет агрегат в пределах клиента, сохраняя исходные строки заказов.",
+  "pass_threshold": 1
+}

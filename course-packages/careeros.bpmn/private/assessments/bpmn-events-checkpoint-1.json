@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-events-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Event-based gateway ожидает одно из событий и направляет поток по наступившему событию.",
+  "pass_threshold": 1
+}

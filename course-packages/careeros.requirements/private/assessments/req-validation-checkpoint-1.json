@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-validation-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Validation проверяет соответствие решения реальной потребности и рабочему контексту. Формальная проверка текста сама по себе этого не гарантирует.",
+  "pass_threshold": 1
+}

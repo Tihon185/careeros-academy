@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-sequence-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Alt моделирует взаимоисключающие сценарии с guard conditions.",
+  "pass_threshold": 1
+}

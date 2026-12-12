@@ -1,0 +1,11 @@
+{
+  "assessment_ref": "req-quality-match-1",
+  "kind": "matching",
+  "correct_pairs": {
+    "ambiguous": "two-meanings",
+    "unverifiable": "no-measure",
+    "incomplete": "missing-condition",
+    "inconsistent": "conflict"
+  },
+  "explanation": "Классифицируй дефект по тому, что именно мешает согласованию или проверке требования."
+}

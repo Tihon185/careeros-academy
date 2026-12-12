@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-security-auth-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "2",
+  "explanation": "403 указывает, что субъект распознан, но действие ему запрещено. 401 используется для отсутствующей или недействительной authentication.",
+  "pass_threshold": 1
+}

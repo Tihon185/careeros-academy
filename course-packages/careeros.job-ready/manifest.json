@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.job-ready",
+  "package_version": "1.0.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "job-ready",
+    "slug": "job-ready",
+    "title": "Job Readiness и интервью",
+    "summary": "Письменные кейсы BA/SA, технический разбор, CV, вакансии и система откликов. Разговорный английский — отдельно с ChatGPT.",
+    "level": "intermediate",
+    "estimated_minutes": 200,
+    "learning_outcomes": [
+      "Структурированно разбирать аналитические кейсы.",
+      "Аргументировать выбор модели, требования и компромиссы.",
+      "Адаптировать CV под Junior BA/SA вакансии.",
+      "Вести воронку откликов и фиксировать обратную связь."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "job-ready",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example"
+    ]
+  },
+  "modules": [
+    {
+      "id": "job-ready",
+      "title": "Job Readiness и интервью",
+      "order": 1,
+      "description": "Письменные кейсы BA/SA, технический разбор, CV, вакансии и система откликов. Разговорный английский — отдельно с ChatGPT.",
+      "lessons": [
+        {
+          "id": "job-case",
+          "file": "lessons/job-case.json",
+          "order": 1,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "job-cv",
+          "file": "lessons/job-cv.json",
+          "order": 2,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "job-pipeline",
+          "file": "lessons/job-pipeline.json",
+          "order": 3,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "job-technical-interview",
+          "file": "lessons/job-technical-interview.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "job-vacancy-analysis",
+          "file": "lessons/job-vacancy-analysis.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "job-ready-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Что лучше сделать первым в незнакомом BA case interview?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Сразу предложить мобильное приложение"
+          },
+          {
+            "id": "1",
+            "text": "Уточнить цель, пользователей, границы и критерии успеха"
+          },
+          {
+            "id": "2",
+            "text": "Нарисовать ERD без контекста"
+          },
+          {
+            "id": "3",
+            "text": "Оценить сроки разработки"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Как корректно описывать гипотетический эффект решения в портфолио?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Как достигнутый результат"
+          },
+          {
+            "id": "1",
+            "text": "Как ожидаемый эффект с метрикой и способом проверки"
+          },
+          {
+            "id": "2",
+            "text": "Как коммерческую выручку"
+          },
+          {
+            "id": "3",
+            "text": "Не указывать, что эффект ещё не измерен"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Что должно быть в application tracker?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только название компании"
+          },
+          {
+            "id": "1",
+            "text": "Вакансия, дата, источник, статус, требования, версия CV и следующий шаг"
+          },
+          {
+            "id": "2",
+            "text": "Только зарплата"
+          },
+          {
+            "id": "3",
+            "text": "Список отказов без контекста"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Какой сигнал важнее при оценке вакансии для кандидата без коммерческого BA стажа?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Название Junior в заголовке"
+          },
+          {
+            "id": "1",
+            "text": "Реальные требования к опыту, языку, задачам и доказуемым навыкам"
+          },
+          {
+            "id": "2",
+            "text": "Красивый сайт компании"
+          },
+          {
+            "id": "3",
+            "text": "Количество подписчиков в LinkedIn"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Как лучше использовать повторяющиеся отказы?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Считать их доказательством отсутствия способностей"
+          },
+          {
+            "id": "1",
+            "text": "Искать повторяющиеся gaps и корректировать конкретные части стратегии"
+          },
+          {
+            "id": "2",
+            "text": "Полностью менять профессию после одного отказа"
+          },
+          {
+            "id": "3",
+            "text": "Отправлять одно и то же CV ещё чаще"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "На интервью дали кейс с расплывчатой целью. Как лучше распределить первые минуты?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Сразу назвать стек технологий"
+          },
+          {
+            "id": "1",
+            "text": "Уточнить outcome, пользователей, границы, baseline и ограничения; проговорить допущения"
+          },
+          {
+            "id": "2",
+            "text": "Сначала оценить срок разработки"
+          },
+          {
+            "id": "3",
+            "text": "Нарисовать любую диаграмму для демонстрации инструмента"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "В вакансии указано «3 года коммерческого опыта», но у тебя есть самостоятельные проекты и дипломный кейс. Как честнее позиционировать опыт?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Указать три года коммерческой работы"
+          },
+          {
+            "id": "1",
+            "text": "Описать independent projects и university project с реальными датами, вкладом и артефактами"
+          },
+          {
+            "id": "2",
+            "text": "Убрать проекты, чтобы не объяснять формат"
+          },
+          {
+            "id": "3",
+            "text": "Заменить название работодателя названием своего проекта"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "После нескольких технических интервью повторяется замечание о слабом объяснении API error handling. Что даст лучший следующий шаг?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Менять всю профессию"
+          },
+          {
+            "id": "1",
+            "text": "Добавить целевую практику по error model, retries, status codes и подготовить один объяснимый интеграционный кейс"
+          },
+          {
+            "id": "2",
+            "text": "Отправлять то же CV вдвое чаще"
+          },
+          {
+            "id": "3",
+            "text": "Учить случайные новые технологии без связи с feedback"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "job-case-checkpoint-1",
+      "path": "private/assessments/job-case-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-case-checkpoint-2",
+      "path": "private/assessments/job-case-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-case-model-solution",
+      "path": "private/solutions/job-case-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "job-cv-checkpoint-1",
+      "path": "private/assessments/job-cv-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-cv-checkpoint-2",
+      "path": "private/assessments/job-cv-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-cv-model-solution",
+      "path": "private/solutions/job-cv-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "job-pipeline-checkpoint-1",
+      "path": "private/assessments/job-pipeline-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-pipeline-checkpoint-2",
+      "path": "private/assessments/job-pipeline-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-pipeline-model-solution",
+      "path": "private/solutions/job-pipeline-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "job-technical-interview-checkpoint-1",
+      "path": "private/assessments/job-technical-interview-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-technical-interview-checkpoint-2",
+      "path": "private/assessments/job-technical-interview-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-technical-interview-model-solution",
+      "path": "private/solutions/job-technical-interview-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "job-vacancy-analysis-checkpoint-1",
+      "path": "private/assessments/job-vacancy-analysis-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-vacancy-analysis-checkpoint-2",
+      "path": "private/assessments/job-vacancy-analysis-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-vacancy-analysis-model-solution",
+      "path": "private/solutions/job-vacancy-analysis-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "job-ready-final-exam",
+      "path": "private/assessments/job-ready-final-exam.json",
+      "kind": "assessment"
+    }
+  ]
+}

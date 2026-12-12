@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-change-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Outcome metric нужно дополнять guardrails, чтобы улучшение одной стороны не скрывало ухудшение качества или риска.",
+  "pass_threshold": 1
+}

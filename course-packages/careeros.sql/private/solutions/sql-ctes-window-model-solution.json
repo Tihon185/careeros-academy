@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sql-ctes-window-model-solution",
+  "model_solution": "Пример выбора последнего заказа: CTE ranked вычисляет ROW_NUMBER по PARTITION BY customer_id ORDER BY created_at DESC, id DESC. Внешний запрос фильтрует rn = 1. Для накопительной суммы применяются SUM(total) OVER (PARTITION BY customer_id ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW). Проверка: на клиента приходится не более одной строки в первом запросе; накопительная сумма не уменьшается при положительных total.",
+  "practice_deliverable": "SQL queries with CTE + window functions and result explanation"
+}

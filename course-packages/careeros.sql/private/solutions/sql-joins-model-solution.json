@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sql-joins-model-solution",
+  "model_solution": "Для списка клиентов без заказов: FROM customers c LEFT JOIN orders o ON o.customer_id = c.id WHERE o.id IS NULL. Для количества заказов по каждому клиенту: COUNT(o.id), не COUNT(*). Если нужен spend, суммируй orders.total на уровне customer_id; отдельно учитывай status, валюту и отменённые заказы согласно определению метрики.",
+  "practice_deliverable": "Набор SQL-запросов с пояснениями"
+}

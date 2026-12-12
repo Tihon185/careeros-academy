@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-security-auth-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Authentication подтверждает субъект, но доступ к каждому объекту требует object-level authorization.",
+  "pass_threshold": 1
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-joins-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "COUNT(o.id) не считает NULL для отсутствующего заказа и поэтому даёт 0; COUNT(*) посчитает сохранённую строку клиента.",
+  "pass_threshold": 1
+}

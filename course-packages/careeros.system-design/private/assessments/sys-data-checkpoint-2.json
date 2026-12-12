@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-data-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Правило должно быть проверяемым и защищать целостность данных; реализация может дублировать проверку на нескольких слоях.",
+  "pass_threshold": 1
+}

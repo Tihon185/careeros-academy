@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "sql-ctes-window",
+  "title": "CTE и оконные функции для аналитических задач",
+  "sequence": 4,
+  "estimated_minutes": 45,
+  "learning_outcomes": [
+    "Как разбивать сложный запрос на этапы и считать ранги, накопительные суммы и сравнения внутри групп."
+  ],
+  "prerequisites": [],
+  "blocks": [
+    {
+      "id": "sql-ctes-window-b01",
+      "type": "callout",
+      "type_version": "1.0",
+      "payload": {
+        "tone": "mission",
+        "title": "Миссия урока",
+        "body": "Руководитель хочет увидеть последний заказ каждого клиента, динамику суммы заказов и топ-3 клиента в каждом регионе. Простого GROUP BY недостаточно: нужно сохранить строки и вычислить значения в контексте группы. Здесь помогают CTE и оконные функции."
+      }
+    },
+    {
+      "id": "sql-ctes-window-b02",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Начни с grain результата",
+        "body": "До написания запроса сформулируй, что означает одна итоговая строка: один клиент, заказ, день, продукт или клиент-месяц. Если grain не определён, легко получить дубли или неверные суммы после JOIN. Запиши ключ строки результата и ожидаемое число строк на каждом промежуточном этапе.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b03",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "CTE делает логику читаемой",
+        "body": "Common Table Expression задаёт именованный промежуточный набор через WITH. Можно отделить фильтрацию, нормализацию, агрегацию и ранжирование. CTE сам по себе не гарантирует ускорения: оптимизатор может встроить или материализовать его в зависимости от СУБД и версии. Используй его прежде всего для ясной структуры, а производительность проверяй отдельно.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b04",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Window Function не схлопывает строки",
+        "body": "GROUP BY агрегирует несколько строк в одну на уровне группировки. Оконная функция вычисляет значение по набору связанных строк, но сохраняет текущие строки результата. Например, SUM(total) OVER (PARTITION BY customer_id) добавит сумму клиента к каждой его строке заказа.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b05",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "PARTITION BY и ORDER BY задают контекст",
+        "body": "PARTITION BY разделяет строки на независимые группы для расчёта. ORDER BY задаёт порядок внутри окна и важен для ранжирования и накопительных вычислений. Если требуется детерминированный последний заказ, добавь tie-breaker, например уникальный id, иначе одинаковый timestamp может дать неоднозначный порядок.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b06",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "ROW_NUMBER, RANK и DENSE_RANK",
+        "body": "ROW_NUMBER назначает уникальный номер строкам внутри окна. RANK даёт одинаковый ранг совпадающим значениям и пропускает следующие номера. DENSE_RANK также объединяет совпадения, но не оставляет пропусков. Выбирай функцию по смыслу задачи: получить одну строку, включить всех с одинаковым местом или вывести плотную нумерацию.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b07",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Накопительные и скользящие значения",
+        "body": "SUM(amount) OVER (PARTITION BY customer_id ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) считает накопительную сумму. Для скользящего окна задают ограниченную рамку. Важно понимать разницу ROWS и RANGE и учитывать порядок: без явного frame некоторые СУБД используют диапазон по значению сортировки, что может неожиданно объединить строки с одинаковыми ключами.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b08",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Фильтруй результат оконной функции внешним уровнем",
+        "body": "Во многих SQL-диалектах нельзя обратиться к alias оконной функции в WHERE того же SELECT, потому что логический порядок вычисления не совпадает с визуальным порядком текста. Используй CTE или подзапрос: сначала вычисли rn, затем выбери строки, где rn = 1. Это делает этапы явными и переносимыми.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b09",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверяй результат на контрольных случаях",
+        "body": "Проверь клиента с одним заказом, без заказов, с двумя заказами в одну дату и с NULL в данных. Сверь число строк, уникальность ключа и сумму с независимым контрольным запросом. Оконная функция может быть синтаксически верной, но отвечать на другой вопрос, если partition или ordering выбраны неверно.",
+        "section_type": "case-study"
+      }
+    },
+    {
+      "id": "sql-ctes-window-b10",
+      "type": "worked_example",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Разобранный пример",
+        "context": "Руководитель хочет увидеть последний заказ каждого клиента, динамику суммы заказов и топ-3 клиента в каждом регионе. Простого GROUP BY недостаточно: нужно сохранить строки и вычислить значения в контексте группы. Здесь помогают CTE и оконные функции.",
+        "walkthrough": "WITH ranked_orders AS (SELECT id, customer_id, created_at, total, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC, id DESC) AS rn FROM orders) SELECT customer_id, id, created_at, total FROM ranked_orders WHERE rn = 1; Сначала каждой строке назначается позиция внутри клиента, затем внешний запрос оставляет первую.",
+        "takeaway": "Сравни решение с ограничениями и критериями из теории."
+      }
+    },
+    {
+      "id": "sql-ctes-window-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Нужно сохранить все строки заказов и добавить общий spend клиента в каждую строку. Что лучше использовать?",
+        "options": [
+          {
+            "id": "0",
+            "text": "GROUP BY customer_id без исходных заказов"
+          },
+          {
+            "id": "1",
+            "text": "SUM(total) OVER (PARTITION BY customer_id)"
+          },
+          {
+            "id": "2",
+            "text": "DISTINCT по total"
+          },
+          {
+            "id": "3",
+            "text": "COUNT(*) без OVER"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-ctes-window-checkpoint-1"
+    },
+    {
+      "id": "sql-ctes-window-b12",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Нужно выбрать один самый свежий заказ клиента, включая детерминированное разрешение одинакового created_at. Какой порядок подходит?",
+        "options": [
+          {
+            "id": "0",
+            "text": "ORDER BY created_at DESC, id DESC"
+          },
+          {
+            "id": "1",
+            "text": "ORDER BY status"
+          },
+          {
+            "id": "2",
+            "text": "PARTITION BY created_at без ORDER BY"
+          },
+          {
+            "id": "3",
+            "text": "ORDER BY RANDOM()"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-ctes-window-checkpoint-2"
+    },
+    {
+      "id": "sql-ctes-window-b13",
+      "type": "sql_lab",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Самый дорогой заказ каждого клиента",
+        "prompt": "Найди самый дорогой заказ каждого клиента. Если суммы совпадают, выбирай заказ с большим id. Выведи customer_id, order_id и total.",
+        "starter_sql": "WITH ranked AS (\n  SELECT id, customer_id, total,\n         ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY total DESC, id DESC) AS rn\n  FROM orders\n)\nSELECT customer_id, id AS order_id, total\nFROM ranked\nWHERE rn = 1\nORDER BY customer_id;",
+        "dialect": "postgresql",
+        "dataset_id": "dataset-ba-training-v1",
+        "max_rows": 200,
+        "timeout_ms": 1800,
+        "readonly": true
+      },
+      "grader_ref": "sql-ctes-window-sql-grader"
+    },
+    {
+      "id": "sql-ctes-window-b14",
+      "type": "practice_submission",
+      "type_version": "1.0",
+      "payload": {
+        "title": "SQL queries with CTE + window functions and result explanation",
+        "task": "В SQL Lab реши две задачи: выбери последний заказ каждого клиента с tie-breaker и рассчитай накопительную сумму заказов по клиенту. Затем объясни grain, partition и ordering результата.",
+        "steps": [
+          "Определи grain исходной и итоговой таблицы.",
+          "Разбей задачу на CTE: подготовка данных, расчёт окна, фильтрация.",
+          "Выбери partition и стабильный order key.",
+          "Добавь tie-breaker для равных значений.",
+          "Проверь клиента с одной записью и одинаковыми датами."
+        ],
+        "common_mistakes": [
+          "Использовать GROUP BY, когда нужно сохранить исходные строки.",
+          "Не добавлять tie-breaker в оконную сортировку.",
+          "Фильтровать alias оконной функции в WHERE того же SELECT.",
+          "Не проверять grain и дубли после JOIN перед оконным расчётом."
+        ],
+        "rubric": [
+          "Grain и ключ результата объяснены.",
+          "CTE разделяет этапы запроса.",
+          "Partition/order/frame соответствуют вопросу.",
+          "Результат проверен на граничных случаях и объяснён."
+        ],
+        "minimum_characters": 30,
+        "allow_draft": true,
+        "allow_submit": true
+      },
+      "rubric_ref": "sql-ctes-window-rubric"
+    },
+    {
+      "id": "sql-ctes-window-b15",
+      "type": "glossary",
+      "type_version": "1.0",
+      "payload": {
+        "terms": [
+          {
+            "term": "CTE",
+            "definition": "Именованный промежуточный результат запроса, объявляемый через WITH."
+          },
+          {
+            "term": "Window Function",
+            "definition": "Функция, вычисляющая значение по связанным строкам, не сворачивая их в одну строку группы."
+          },
+          {
+            "term": "Partition",
+            "definition": "Подмножество строк, внутри которого вычисляется оконная функция."
+          },
+          {
+            "term": "Tie-breaker",
+            "definition": "Дополнительный ключ сортировки, делающий порядок однозначным при совпадениях основного значения."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql-ctes-window-b16",
+      "type": "recap",
+      "type_version": "1.0",
+      "payload": {
+        "takeaways": [
+          "Накопительные и скользящие значения: SUM(amount) OVER (PARTITION BY customer_id ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) считает накопительную сумму. Для скользящего окна задают ограниченную рамку. Важно понимать разницу ROWS и RANGE и учитыват",
+          "Фильтруй результат оконной функции внешним уровнем: Во многих SQL-диалектах нельзя обратиться к alias оконной функции в WHERE того же SELECT, потому что логический порядок вычисления не совпадает с визуальным порядком текста. Используй CTE или подзапрос: сначала вычисли rn, затем выбери стро",
+          "Проверяй результат на контрольных случаях: Проверь клиента с одним заказом, без заказов, с двумя заказами в одну дату и с NULL в данных. Сверь число строк, уникальность ключа и сумму с независимым контрольным запросом. Оконная функция может быть синтаксически верной, но отвечать на "
+        ],
+        "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
+      }
+    }
+  ],
+  "recap": [
+    "Накопительные и скользящие значения: SUM(amount) OVER (PARTITION BY customer_id ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) считает накопительную сумму. Для скользящего окна задают ограниченную рамку. Важно понимать разницу ROWS и RANGE и учитыват",
+    "Фильтруй результат оконной функции внешним уровнем: Во многих SQL-диалектах нельзя обратиться к alias оконной функции в WHERE того же SELECT, потому что логический порядок вычисления не совпадает с визуальным порядком текста. Используй CTE или подзапрос: сначала вычисли rn, затем выбери стро",
+    "Проверяй результат на контрольных случаях: Проверь клиента с одним заказом, без заказов, с двумя заказами в одну дату и с NULL в данных. Сверь число строк, уникальность ключа и сумму с независимым контрольным запросом. Оконная функция может быть синтаксически верной, но отвечать на "
+  ],
+  "glossary_ref": "sql-ctes-window-glossary"
+}

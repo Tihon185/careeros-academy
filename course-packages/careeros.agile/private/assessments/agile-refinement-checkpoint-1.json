@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-refinement-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "DoD — общий стандарт качества increment, остальные варианты описывают конкретное поведение story.",
+  "pass_threshold": 1
+}

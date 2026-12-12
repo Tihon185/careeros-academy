@@ -1,0 +1,5 @@
+{
+  "solution_ref": "api-semantics-model-solution",
+  "model_solution": "Пример: GET /workouts/{id} — 200 с ресурсом, 404 если не найден; POST /workouts — 201 с Location и созданным ресурсом; PATCH /workouts/{id} — 200/204 после частичного изменения; DELETE /workouts/{id} — 204 при успешном удалении. Для POST повтор после timeout требует idempotency key или явно описанного поведения, если повтор может создать дубликат.",
+  "practice_deliverable": "API endpoint inventory"
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-events-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Non-interrupting boundary event запускает дополнительный поток, не прерывая основную activity.",
+  "pass_threshold": 1
+}

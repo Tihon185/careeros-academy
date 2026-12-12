@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sys-state-model-solution",
+  "model_solution": "Хорошая модель для заказа содержит отдельные состояния PendingPayment, Paid, Reserved, Shipped, Delivered, Cancelled, RefundPending и Refunded. Таблица переходов задаёт событие оплаты, условие совпадения суммы, резервирование и обработку отказа. Для недопустимого Cancel после Shipped предусмотрен отдельный процесс возврата. Тесты проверяют и допустимые, и запрещённые переходы, включая повторные события.",
+  "practice_deliverable": "State Machine Diagram + Transition Table + Test Scenarios"
+}

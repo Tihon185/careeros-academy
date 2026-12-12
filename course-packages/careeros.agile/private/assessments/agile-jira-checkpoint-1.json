@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-jira-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Blocked должен быть управляемым состоянием, а не просто визуальной меткой.",
+  "pass_threshold": 1
+}

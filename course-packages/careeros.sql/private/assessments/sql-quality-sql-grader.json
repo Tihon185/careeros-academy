@@ -1,0 +1,22 @@
+{
+  "assessment_ref": "sql-quality-sql-grader",
+  "kind": "sql_result",
+  "expected_rows": [
+    [
+      1,
+      102,
+      "2026-02-02"
+    ],
+    [
+      2,
+      103,
+      "2026-02-03"
+    ],
+    [
+      4,
+      104,
+      "2026-02-04"
+    ]
+  ],
+  "comparison": "unordered_rows"
+}

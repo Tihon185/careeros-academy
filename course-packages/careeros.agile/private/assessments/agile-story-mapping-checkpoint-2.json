@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-story-mapping-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "MVP нужен для проверки гипотезы; без сегмента, метрики и правила решения нельзя интерпретировать результат.",
+  "pass_threshold": 1
+}

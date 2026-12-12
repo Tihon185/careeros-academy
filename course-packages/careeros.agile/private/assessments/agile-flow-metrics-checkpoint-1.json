@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-flow-metrics-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Нужно проверить bottleneck в review и его причины; рост WIP сам по себе не даёт основания для случайного увеличения параллельной работы.",
+  "pass_threshold": 1
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "portfolio-quality-review-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Разные артефакты описывают несовместимые правила. Нужно выяснить бизнес-смысл и согласовать требование, контракт и проверки.",
+  "pass_threshold": 1
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-kpi-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Оптимизация скорости может ухудшить качество решения. Метрики нужно анализировать совместно, чтобы не создавать нежелательные стимулы.",
+  "pass_threshold": 1
+}

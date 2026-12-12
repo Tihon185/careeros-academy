@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-context-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Подпись потока помогает определить контракт, ответственность и вопросы для дальнейшего анализа.",
+  "pass_threshold": 1
+}

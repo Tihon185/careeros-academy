@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.sql",
+  "package_version": "1.1.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "sql",
+    "slug": "sql",
+    "title": "SQL и Data Analysis",
+    "summary": "JOIN, подзапросы, CTE, оконные функции, NULL, качество данных и чтение результатов.",
+    "level": "intermediate",
+    "estimated_minutes": 210,
+    "learning_outcomes": [
+      "Писать запросы с несколькими JOIN и агрегированием.",
+      "Различать WHERE и HAVING и корректно работать с NULL.",
+      "Применять CTE и оконные функции для аналитических задач.",
+      "Объяснять, что именно показывает результат запроса."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "sql",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "sql_lab",
+      "worked_example"
+    ]
+  },
+  "modules": [
+    {
+      "id": "sql",
+      "title": "SQL и Data Analysis",
+      "order": 1,
+      "description": "JOIN, подзапросы, CTE, оконные функции, NULL, качество данных и чтение результатов.",
+      "lessons": [
+        {
+          "id": "sql-joins",
+          "file": "lessons/sql-joins.json",
+          "order": 1,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "sql-analytics",
+          "file": "lessons/sql-analytics.json",
+          "order": 2,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "sql-quality",
+          "file": "lessons/sql-quality.json",
+          "order": 3,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "sql-ctes-window",
+          "file": "lessons/sql-ctes-window.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "sql-data-quality",
+          "file": "lessons/sql-data-quality.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "sql-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Нужно вывести всех клиентов, включая тех, у кого нет заказов. Какой JOIN подходит?",
+        "options": [
+          {
+            "id": "0",
+            "text": "INNER JOIN"
+          },
+          {
+            "id": "1",
+            "text": "LEFT JOIN от Customers к Orders"
+          },
+          {
+            "id": "2",
+            "text": "CROSS JOIN"
+          },
+          {
+            "id": "3",
+            "text": "RIGHT JOIN от Orders к Customers"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "На каком этапе логически фильтруются агрегированные группы?",
+        "options": [
+          {
+            "id": "0",
+            "text": "FROM"
+          },
+          {
+            "id": "1",
+            "text": "WHERE"
+          },
+          {
+            "id": "2",
+            "text": "HAVING"
+          },
+          {
+            "id": "3",
+            "text": "SELECT"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Что вернёт COUNT(email), если в столбце email есть NULL?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Посчитает все строки таблицы"
+          },
+          {
+            "id": "1",
+            "text": "Посчитает только строки с ненулевым email"
+          },
+          {
+            "id": "2",
+            "text": "Посчитает только уникальные email"
+          },
+          {
+            "id": "3",
+            "text": "Вернёт ошибку"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Чем оконная функция отличается от обычной групповой агрегации?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Оконная функция всегда удаляет дубликаты"
+          },
+          {
+            "id": "1",
+            "text": "Оконная функция сохраняет строки результата, добавляя вычисление по окну"
+          },
+          {
+            "id": "2",
+            "text": "Оконная функция не поддерживает ORDER BY"
+          },
+          {
+            "id": "3",
+            "text": "Оконная функция работает только с текстом"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Почему JOIN таблицы заказов с несколькими позициями может завысить SUM(order_total)?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Потому что SUM игнорирует числа"
+          },
+          {
+            "id": "1",
+            "text": "Потому что одна строка заказа повторяется для каждой позиции"
+          },
+          {
+            "id": "2",
+            "text": "Потому что JOIN меняет тип данных"
+          },
+          {
+            "id": "3",
+            "text": "Потому что NULL превращается в ноль"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "Нужно вывести всех клиентов и число их заказов, включая клиентов без заказов. Как избежать потери клиентов без совпадений?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Использовать INNER JOIN и фильтр WHERE orders.id IS NOT NULL"
+          },
+          {
+            "id": "1",
+            "text": "Использовать LEFT JOIN и COUNT(orders.id), группируя по клиенту"
+          },
+          {
+            "id": "2",
+            "text": "Использовать RIGHT JOIN и удалить клиентов без заказов"
+          },
+          {
+            "id": "3",
+            "text": "Сначала выполнить DELETE для пустых заказов"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "Нужно выбрать последний заказ каждого клиента, сохранив сам заказ целиком. Какой подход наиболее надёжен?",
+        "options": [
+          {
+            "id": "0",
+            "text": "MAX(created_at) рядом с любыми неагрегированными полями без связи"
+          },
+          {
+            "id": "1",
+            "text": "ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC, id DESC) и фильтр rn = 1"
+          },
+          {
+            "id": "2",
+            "text": "GROUP BY customer_id без выбора конкретной строки"
+          },
+          {
+            "id": "3",
+            "text": "LIMIT 1 без сортировки"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "После добавления фильтра orders.status='paid' в WHERE количество клиентов стало меньше. Почему?",
+        "options": [
+          {
+            "id": "0",
+            "text": "WHERE автоматически превращает все JOIN в CROSS JOIN"
+          },
+          {
+            "id": "1",
+            "text": "Фильтр по правой таблице отбрасывает строки с NULL после LEFT JOIN; условие можно перенести в ON, если требуется сохранить клиентов без paid-заказов"
+          },
+          {
+            "id": "2",
+            "text": "COUNT не работает после LEFT JOIN"
+          },
+          {
+            "id": "3",
+            "text": "ORDER BY удаляет строки"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [
+    {
+      "id": "dataset-ba-training-v1",
+      "path": "assets/datasets/ba_training_v1.sql",
+      "media_type": "text/sql",
+      "sha256": "1b77715f70da19b74abc2f3d450b052b984e50198c581ef3780b4c57d11612e0"
+    }
+  ],
+  "private_resources": [
+    {
+      "id": "sql-joins-checkpoint-1",
+      "path": "private/assessments/sql-joins-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-joins-checkpoint-2",
+      "path": "private/assessments/sql-joins-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-joins-sql-grader",
+      "path": "private/assessments/sql-joins-sql-grader.json",
+      "kind": "grader"
+    },
+    {
+      "id": "sql-joins-model-solution",
+      "path": "private/solutions/sql-joins-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sql-analytics-checkpoint-1",
+      "path": "private/assessments/sql-analytics-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-analytics-checkpoint-2",
+      "path": "private/assessments/sql-analytics-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-analytics-sql-grader",
+      "path": "private/assessments/sql-analytics-sql-grader.json",
+      "kind": "grader"
+    },
+    {
+      "id": "sql-analytics-model-solution",
+      "path": "private/solutions/sql-analytics-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sql-quality-checkpoint-1",
+      "path": "private/assessments/sql-quality-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-quality-checkpoint-2",
+      "path": "private/assessments/sql-quality-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-quality-sql-grader",
+      "path": "private/assessments/sql-quality-sql-grader.json",
+      "kind": "grader"
+    },
+    {
+      "id": "sql-quality-model-solution",
+      "path": "private/solutions/sql-quality-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sql-ctes-window-checkpoint-1",
+      "path": "private/assessments/sql-ctes-window-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-ctes-window-checkpoint-2",
+      "path": "private/assessments/sql-ctes-window-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-ctes-window-sql-grader",
+      "path": "private/assessments/sql-ctes-window-sql-grader.json",
+      "kind": "grader"
+    },
+    {
+      "id": "sql-ctes-window-model-solution",
+      "path": "private/solutions/sql-ctes-window-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sql-data-quality-checkpoint-1",
+      "path": "private/assessments/sql-data-quality-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-data-quality-checkpoint-2",
+      "path": "private/assessments/sql-data-quality-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-data-quality-sql-grader",
+      "path": "private/assessments/sql-data-quality-sql-grader.json",
+      "kind": "grader"
+    },
+    {
+      "id": "sql-data-quality-model-solution",
+      "path": "private/solutions/sql-data-quality-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sql-final-exam",
+      "path": "private/assessments/sql-final-exam.json",
+      "kind": "assessment"
+    }
+  ]
+}

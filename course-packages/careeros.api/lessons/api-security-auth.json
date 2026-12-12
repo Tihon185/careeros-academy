@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "api-security-auth",
+  "title": "Authentication, authorization и защита API",
+  "sequence": 4,
+  "estimated_minutes": 45,
+  "learning_outcomes": [
+    "Как описывать доступ к API: identity, permissions, scopes, secrets и отказоустойчивое поведение."
+  ],
+  "prerequisites": [],
+  "blocks": [
+    {
+      "id": "api-security-auth-b01",
+      "type": "callout",
+      "type_version": "1.0",
+      "payload": {
+        "tone": "mission",
+        "title": "Миссия урока",
+        "body": "Мобильное приложение обращается к API, где хранятся персональные данные и история платежей. Команда использует один общий token для всех пользователей, а endpoint проверки заказа доступен без проверки владельца. Аналитик должен перевести требования безопасности в конкретные сценарии, контракты и проверяемые критерии."
+      }
+    },
+    {
+      "id": "api-security-auth-b02",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Разделяй authentication и authorization",
+        "body": "Authentication отвечает на вопрос, кто обращается к системе; authorization — что этому субъекту разрешено делать. Успешный login не означает доступ ко всем объектам. Для каждого endpoint зафиксируй требуемую identity, роль, permission или scope, а также ограничения на конкретный ресурс: пользователь может читать только принадлежащий ему заказ, если роль явно не даёт более широких прав.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "api-security-auth-b03",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Опиши модель субъекта и ресурса",
+        "body": "В access model есть субъект, действие, ресурс и контекст. Например: customer читает order, если customer_id заказа совпадает с субъектом; support agent может читать заказы клиентов в рамках назначенной очереди. Не ограничивайся названием роли: укажи объект проверки, область действия, атрибуты и исключения. Проверка только на frontend не защищает API.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "api-security-auth-b04",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Выбери понятный контракт токена",
+        "body": "Для сессии или доступа система может использовать server-side session либо bearer token. При JWT важно проверять подпись, issuer, audience, expiry и допустимый алгоритм; нельзя доверять только payload, потому что его можно прочитать без проверки подписи. Секреты и refresh tokens нельзя помещать в URL, логи или открытое хранилище клиента. Требования должны учитывать истечение, отзыв и ротацию токена.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "api-security-auth-b05",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Различай 401 и 403",
+        "body": "401 означает, что запрос не имеет действительной аутентификации или не может быть аутентифицирован; 403 — субъект аутентифицирован, но ему запрещено действие. Не раскрывай в ответах лишние сведения: например, наличие чужого заказа может быть чувствительным. В ряде сценариев API намеренно возвращает одинаковый 404, чтобы не подтверждать существование ресурса; это решение фиксируется в модели угроз и контракте.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "api-security-auth-b06",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверяй object-level access",
+        "body": "Самая опасная ошибка — проверять роль, но забыть принадлежность конкретного объекта. Пользователь с ролью customer может изменить ID в URL и запросить чужой invoice. Для read, update, delete и download проверка выполняется для каждого ресурса и каждой операции. Acceptance Criteria должны включать попытку доступа к объекту другого пользователя и ожидаемый безопасный отказ.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "api-security-auth-b07",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Учитывай rate limits и abuse cases",
+        "body": "Для login, password reset, OTP, поиска и дорогих операций определяй ограничения частоты, окна, ключ группировки и реакцию на превышение. Rate limit может зависеть от пользователя, IP, API key или endpoint. Не проектируй одну глобальную квоту без анализа shared NAT и легитимных всплесков. Описывай 429, Retry-After, мониторинг и безопасную деградацию.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "api-security-auth-b08",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Встрой security в acceptance criteria",
+        "body": "Для каждого сценария сформулируй allow и deny cases: действующий token с нужным scope, просроченный token, отсутствующий permission, чужой resource ID, отозванная сессия и повторный запрос. Критерий должен задавать наблюдаемое поведение, а не фразу «доступ защищён». Проверь, что ответ не содержит персональных данных и внутренних причин отказа сверх необходимого.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "api-security-auth-b09",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Зафиксируй ответственность и данные",
+        "body": "Определи владельца authentication provider, кто управляет ролями, где хранятся секреты, как отзывается доступ и кто реагирует на инцидент. В документации укажи классификацию данных, минимально необходимый объём ответа, логирование без секретов, retention и audit trail. Аналитик не заменяет security engineer, но делает требования, решения и открытые риски видимыми.",
+        "section_type": "case-study"
+      }
+    },
+    {
+      "id": "api-security-auth-b10",
+      "type": "worked_example",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Разобранный пример",
+        "context": "Мобильное приложение обращается к API, где хранятся персональные данные и история платежей. Команда использует один общий token для всех пользователей, а endpoint проверки заказа доступен без проверки владельца. Аналитик должен перевести требования безопасности в конкретные сценарии, контракты и проверяемые критерии.",
+        "walkthrough": "GET /api/orders/ord_912. Сервис проверяет access token, получает subject_id=usr_15, затем загружает order и сравнивает order.customer_id с subject_id или проверяет отдельное support permission. Если право отсутствует, данные заказа не возвращаются. Нельзя полагаться на скрытие кнопки в UI или на непредсказуемость ID.",
+        "takeaway": "Сравни решение с ограничениями и критериями из теории."
+      }
+    },
+    {
+      "id": "api-security-auth-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Пользователь вошёл в систему, но пытается получить чужой order через изменение ID в URL. Что должна проверить система?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только наличие валидного access token"
+          },
+          {
+            "id": "1",
+            "text": "Право субъекта на конкретный ресурс и действие"
+          },
+          {
+            "id": "2",
+            "text": "Только наличие роли customer"
+          },
+          {
+            "id": "3",
+            "text": "Только длину order ID"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-security-auth-checkpoint-1"
+    },
+    {
+      "id": "api-security-auth-b12",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Какой ответ обычно соответствует запросу с действительной authentication, но без необходимого permission?",
+        "options": [
+          {
+            "id": "0",
+            "text": "200 OK"
+          },
+          {
+            "id": "1",
+            "text": "201 Created"
+          },
+          {
+            "id": "2",
+            "text": "403 Forbidden"
+          },
+          {
+            "id": "3",
+            "text": "302 Found"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-security-auth-checkpoint-2"
+    },
+    {
+      "id": "api-security-auth-b13",
+      "type": "practice_submission",
+      "type_version": "1.0",
+      "payload": {
+        "title": "API Access Matrix + Security Acceptance Criteria",
+        "task": "Для одного модуля Amp опиши access matrix минимум для customer и administrator/support role. Для пяти API endpoints укажи authentication, permission, scope ресурса, успешный сценарий, отрицательный сценарий, статус ответа и данные, которые нельзя раскрывать.",
+        "steps": [
+          "Выдели субъектов, роли, ресурсы и действия.",
+          "Для каждого endpoint укажи authentication и authorization отдельно.",
+          "Опиши object-level checks и ограничения по полям.",
+          "Добавь negative scenarios: expired token, missing scope, чужой resource.",
+          "Зафиксируй rate limit, audit log, secret handling и владельцев решений."
+        ],
+        "common_mistakes": [
+          "Считать успешный login разрешением на все endpoints.",
+          "Проверять роль только на frontend.",
+          "Не проверять принадлежность конкретного объекта.",
+          "Логировать access token, password или персональные данные."
+        ],
+        "rubric": [
+          "Authentication и authorization разделены.",
+          "Для каждого endpoint определён permission и scope ресурса.",
+          "Есть позитивные и негативные проверки object-level access.",
+          "Описаны безопасные ошибки, secret handling и audit requirements."
+        ],
+        "minimum_characters": 30,
+        "allow_draft": true,
+        "allow_submit": true
+      },
+      "rubric_ref": "api-security-auth-rubric"
+    },
+    {
+      "id": "api-security-auth-b14",
+      "type": "glossary",
+      "type_version": "1.0",
+      "payload": {
+        "terms": [
+          {
+            "term": "Authentication",
+            "definition": "Проверка личности или технического субъекта, который обращается к системе."
+          },
+          {
+            "term": "Authorization",
+            "definition": "Проверка того, какие действия разрешены аутентифицированному субъекту."
+          },
+          {
+            "term": "Scope",
+            "definition": "Ограниченный набор разрешений или область доступа, предоставленная субъекту/клиенту."
+          },
+          {
+            "term": "Object-level Authorization",
+            "definition": "Проверка права на конкретный объект, а не только на роль или endpoint."
+          }
+        ]
+      }
+    },
+    {
+      "id": "api-security-auth-b15",
+      "type": "recap",
+      "type_version": "1.0",
+      "payload": {
+        "takeaways": [
+          "Учитывай rate limits и abuse cases: Для login, password reset, OTP, поиска и дорогих операций определяй ограничения частоты, окна, ключ группировки и реакцию на превышение. Rate limit может зависеть от пользователя, IP, API key или endpoint. Не проектируй одну глобальную квот",
+          "Встрой security в acceptance criteria: Для каждого сценария сформулируй allow и deny cases: действующий token с нужным scope, просроченный token, отсутствующий permission, чужой resource ID, отозванная сессия и повторный запрос. Критерий должен задавать наблюдаемое поведение, а ",
+          "Зафиксируй ответственность и данные: Определи владельца authentication provider, кто управляет ролями, где хранятся секреты, как отзывается доступ и кто реагирует на инцидент. В документации укажи классификацию данных, минимально необходимый объём ответа, логирование без секре"
+        ],
+        "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
+      }
+    }
+  ],
+  "recap": [
+    "Учитывай rate limits и abuse cases: Для login, password reset, OTP, поиска и дорогих операций определяй ограничения частоты, окна, ключ группировки и реакцию на превышение. Rate limit может зависеть от пользователя, IP, API key или endpoint. Не проектируй одну глобальную квот",
+    "Встрой security в acceptance criteria: Для каждого сценария сформулируй allow и deny cases: действующий token с нужным scope, просроченный token, отсутствующий permission, чужой resource ID, отозванная сессия и повторный запрос. Критерий должен задавать наблюдаемое поведение, а ",
+    "Зафиксируй ответственность и данные: Определи владельца authentication provider, кто управляет ролями, где хранятся секреты, как отзывается доступ и кто реагирует на инцидент. В документации укажи классификацию данных, минимально необходимый объём ответа, логирование без секре"
+  ],
+  "glossary_ref": "api-security-auth-glossary"
+}

@@ -1,0 +1,17 @@
+{
+  "assessment_ref": "sql-data-quality-sql-grader",
+  "kind": "sql_result",
+  "expected_rows": [
+    [
+      "DE",
+      1,
+      120.0
+    ],
+    [
+      "PL",
+      2,
+      180.0
+    ]
+  ],
+  "comparison": "unordered_rows"
+}

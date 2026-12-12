@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-context-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Контекст показывает систему и внешнее окружение, а не внутреннюю архитектуру реализации.",
+  "pass_threshold": 1
+}

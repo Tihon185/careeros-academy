@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-flow-metrics-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Распределение и percentile показывают вариативность; прогноз всё равно зависит от качества истории и сопоставимости работы.",
+  "pass_threshold": 1
+}

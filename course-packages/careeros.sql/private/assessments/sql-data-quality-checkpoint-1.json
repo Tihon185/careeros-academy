@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-data-quality-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Связь один-ко-многим увеличивает количество строк. Сумма заказа может повториться для каждой позиции, поэтому необходимо проверить grain и этап агрегации.",
+  "pass_threshold": 1
+}

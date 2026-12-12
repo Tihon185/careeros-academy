@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-change-impact-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Изменение бизнес-правила может затронуть несколько downstream-артефактов. Traceability помогает выявить прямые и косвенные зависимости до принятия решения.",
+  "pass_threshold": 1
+}

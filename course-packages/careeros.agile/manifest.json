@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.agile",
+  "package_version": "1.1.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "agile",
+    "slug": "agile",
+    "title": "Agile Delivery и инструменты",
+    "summary": "Backlog refinement, DoR/DoD, delivery flow, Jira, Confluence, риски и управление изменениями.",
+    "level": "intermediate",
+    "estimated_minutes": 200,
+    "learning_outcomes": [
+      "Готовить элементы backlog к разработке.",
+      "Согласовывать критерии готовности и приёмки.",
+      "Отражать зависимости и риски в delivery-процессе.",
+      "Использовать Jira и Confluence как рабочие инструменты, а не архив документов."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "agile",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example",
+      "ordering"
+    ]
+  },
+  "modules": [
+    {
+      "id": "agile",
+      "title": "Agile Delivery и инструменты",
+      "order": 1,
+      "description": "Backlog refinement, DoR/DoD, delivery flow, Jira, Confluence, риски и управление изменениями.",
+      "lessons": [
+        {
+          "id": "agile-refinement",
+          "file": "lessons/agile-refinement.json",
+          "order": 1,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "agile-jira",
+          "file": "lessons/agile-jira.json",
+          "order": 2,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "agile-change",
+          "file": "lessons/agile-change.json",
+          "order": 3,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "agile-story-mapping",
+          "file": "lessons/agile-story-mapping.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "agile-flow-metrics",
+          "file": "lessons/agile-flow-metrics.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "agile-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Что лучше всего описывает цель backlog refinement?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Утвердить годовой бюджет компании"
+          },
+          {
+            "id": "1",
+            "text": "Сделать будущие элементы backlog достаточно понятными для обсуждения и планирования"
+          },
+          {
+            "id": "2",
+            "text": "Закрыть все задачи текущего спринта"
+          },
+          {
+            "id": "3",
+            "text": "Заменить тестирование разработкой"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Что такое Definition of Done?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Индивидуальный план разработчика"
+          },
+          {
+            "id": "1",
+            "text": "Общее согласованное понимание того, что инкремент завершён и соответствует критериям качества"
+          },
+          {
+            "id": "2",
+            "text": "Список идей на следующий год"
+          },
+          {
+            "id": "3",
+            "text": "План релизов конкурентов"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Какой элемент Jira обычно объединяет несколько stories вокруг крупной ценности?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Epic"
+          },
+          {
+            "id": "1",
+            "text": "Comment"
+          },
+          {
+            "id": "2",
+            "text": "Label"
+          },
+          {
+            "id": "3",
+            "text": "Sub-task"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Что необходимо зафиксировать для критической внешней зависимости?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только цвет карточки"
+          },
+          {
+            "id": "1",
+            "text": "Причину, владельца, ожидаемый срок и возможный обходной вариант"
+          },
+          {
+            "id": "2",
+            "text": "Личное мнение аналитика без даты"
+          },
+          {
+            "id": "3",
+            "text": "Только название внешней команды"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Что измеряет cycle time в контексте delivery flow?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Время от начала активной работы над элементом до её завершения по принятому определению"
+          },
+          {
+            "id": "1",
+            "text": "Количество сотрудников в команде"
+          },
+          {
+            "id": "2",
+            "text": "Общий срок существования компании"
+          },
+          {
+            "id": "3",
+            "text": "Только время ежедневного Scrum"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "Story зависит от решения внешней команды, которое ещё не принято. Что лучше вынести на refinement?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Скрыть зависимость, чтобы не мешать оценке"
+          },
+          {
+            "id": "1",
+            "text": "Зафиксировать владельца, ожидаемое решение, риск и вариант discovery/spike, если неопределённость блокирует оценку"
+          },
+          {
+            "id": "2",
+            "text": "Перевести story сразу в Done"
+          },
+          {
+            "id": "3",
+            "text": "Добавить бесконечный список статусов в Jira"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "На Kanban-доске команда регулярно начинает много задач, но мало завершает. Какой механизм помогает ограничить незавершённую работу?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Увеличить WIP limit до максимума"
+          },
+          {
+            "id": "1",
+            "text": "Установить и соблюдать WIP limits для этапов workflow"
+          },
+          {
+            "id": "2",
+            "text": "Добавить ещё один статус «Почти готово»"
+          },
+          {
+            "id": "3",
+            "text": "Считать все начатые задачи выполненными"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "Product Owner просит добавить новую возможность в середине Sprint. Какой следующий шаг команды наиболее корректен?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Автоматически добавить её без оценки влияния"
+          },
+          {
+            "id": "1",
+            "text": "Обсудить цель и срочность, оценить влияние на Sprint Goal и договориться о scope с учётом Scrum правил"
+          },
+          {
+            "id": "2",
+            "text": "Запретить любое изменение backlog до конца проекта"
+          },
+          {
+            "id": "3",
+            "text": "Попросить аналитика самостоятельно изменить приоритет"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "agile-refinement-checkpoint-1",
+      "path": "private/assessments/agile-refinement-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-refinement-checkpoint-2",
+      "path": "private/assessments/agile-refinement-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-refinement-model-solution",
+      "path": "private/solutions/agile-refinement-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "agile-jira-checkpoint-1",
+      "path": "private/assessments/agile-jira-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-jira-checkpoint-2",
+      "path": "private/assessments/agile-jira-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-jira-model-solution",
+      "path": "private/solutions/agile-jira-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "agile-change-checkpoint-1",
+      "path": "private/assessments/agile-change-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-change-checkpoint-2",
+      "path": "private/assessments/agile-change-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-change-model-solution",
+      "path": "private/solutions/agile-change-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "agile-story-mapping-checkpoint-1",
+      "path": "private/assessments/agile-story-mapping-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-story-mapping-checkpoint-2",
+      "path": "private/assessments/agile-story-mapping-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-story-mapping-model-solution",
+      "path": "private/solutions/agile-story-mapping-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "agile-flow-metrics-checkpoint-1",
+      "path": "private/assessments/agile-flow-metrics-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-flow-metrics-checkpoint-2",
+      "path": "private/assessments/agile-flow-metrics-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-flow-metrics-model-solution",
+      "path": "private/solutions/agile-flow-metrics-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "agile-final-exam",
+      "path": "private/assessments/agile-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-refinement-order-1",
+      "kind": "assessment",
+      "path": "private/assessments/agile-refinement-order-1.json"
+    }
+  ]
+}

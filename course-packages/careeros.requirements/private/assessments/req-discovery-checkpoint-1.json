@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-discovery-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Вопрос направляет разговор к решению, контексту и данным. Цвета и оценка реализации преждевременны.",
+  "pass_threshold": 1
+}

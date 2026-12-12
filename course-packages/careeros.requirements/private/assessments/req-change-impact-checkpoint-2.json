@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-change-impact-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "История должна объяснять, почему и кем принято решение, а также где оно отражено. Иначе невозможно надёжно восстановить контекст изменения.",
+  "pass_threshold": 1
+}

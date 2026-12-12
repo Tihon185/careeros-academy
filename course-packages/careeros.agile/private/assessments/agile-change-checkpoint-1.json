@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-change-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Изменение бизнес-правила может затронуть контракт, сохранённые данные, отчётность и проверку поведения.",
+  "pass_threshold": 1
+}

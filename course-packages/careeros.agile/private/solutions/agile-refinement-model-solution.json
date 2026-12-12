@@ -1,0 +1,5 @@
+{
+  "solution_ref": "agile-refinement-model-solution",
+  "model_solution": "Refinement-ready story «Редактировать имя профиля»: пользователь может изменить display name; правила длины и допустимых символов согласованы; API ownership проверяется; AC охватывают успешное сохранение, пустое/слишком длинное значение, отсутствие авторизации и сбой сохранения. В DoD — code review, automated tests, security checks, актуальная документация и прохождение общего quality gate команды.",
+  "practice_deliverable": "Refinement-ready backlog"
+}

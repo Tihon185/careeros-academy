@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-state-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Guard определяет условие, при котором переход разрешён. Если сумма не совпадает, переход в Paid не должен выполняться.",
+  "pass_threshold": 1
+}

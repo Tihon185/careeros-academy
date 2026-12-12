@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-integration-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Timeout описывает отсутствие ответа в заданное время, но не гарантирует, что удалённая система не выполнила операцию.",
+  "pass_threshold": 1
+}

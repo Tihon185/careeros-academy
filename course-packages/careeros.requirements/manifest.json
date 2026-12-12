@@ -1,0 +1,352 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.requirements",
+  "package_version": "1.1.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "requirements",
+    "slug": "requirements",
+    "title": "Requirements Engineering",
+    "summary": "Discovery, качество требований, трассируемость, декомпозиция, приоритизация и критерии приёмки.",
+    "level": "intermediate",
+    "estimated_minutes": 205,
+    "learning_outcomes": [
+      "Проводить анализ проблемы до формулирования решения.",
+      "Выявлять пробелы, конфликты и скрытые допущения в требованиях.",
+      "Связывать бизнес-цели, требования, сценарии и тесты.",
+      "Обосновывать приоритеты и управлять изменениями scope."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "requirements",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example",
+      "matching"
+    ]
+  },
+  "modules": [
+    {
+      "id": "requirements",
+      "title": "Requirements Engineering",
+      "order": 1,
+      "description": "Discovery, качество требований, трассируемость, декомпозиция, приоритизация и критерии приёмки.",
+      "lessons": [
+        {
+          "id": "req-discovery",
+          "file": "lessons/req-discovery.json",
+          "order": 1,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "req-quality",
+          "file": "lessons/req-quality.json",
+          "order": 2,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "req-decomposition",
+          "file": "lessons/req-decomposition.json",
+          "order": 3,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "req-change-impact",
+          "file": "lessons/req-change-impact.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "req-validation",
+          "file": "lessons/req-validation.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "requirements-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Заказчик просит «добавить отчёт». Какой следующий шаг лучше всего снижает риск построить ненужную функцию?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Сразу описать экран отчёта"
+          },
+          {
+            "id": "1",
+            "text": "Выяснить пользователя, решение, проблему и критерий успеха"
+          },
+          {
+            "id": "2",
+            "text": "Разбить запрос на frontend и backend"
+          },
+          {
+            "id": "3",
+            "text": "Назначить story points"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Какое требование наиболее проверяемо?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Экран должен быть удобным"
+          },
+          {
+            "id": "1",
+            "text": "Система должна работать быстро"
+          },
+          {
+            "id": "2",
+            "text": "95% запросов поиска при нагрузке 100 RPS должны отвечать не дольше 1 секунды"
+          },
+          {
+            "id": "3",
+            "text": "Пользователь должен быстро находить нужное"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Для чего в первую очередь нужна traceability matrix?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Для расчёта velocity"
+          },
+          {
+            "id": "1",
+            "text": "Для связи целей, требований, реализации и тестов"
+          },
+          {
+            "id": "2",
+            "text": "Для распределения отпусков"
+          },
+          {
+            "id": "3",
+            "text": "Для хранения исходного кода"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Какой AC лучше описывает просроченный токен сброса пароля?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Система безопасно обрабатывает токены"
+          },
+          {
+            "id": "1",
+            "text": "Given истёкший токен, when пользователь отправляет новый пароль, then система отклоняет запрос и предлагает запросить новую ссылку"
+          },
+          {
+            "id": "2",
+            "text": "Сброс пароля должен быть простым"
+          },
+          {
+            "id": "3",
+            "text": "Backend проверяет токен"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Когда RICE особенно полезен?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Когда нужно сравнить инициативы по охвату, эффекту, уверенности и затратам"
+          },
+          {
+            "id": "1",
+            "text": "Когда нужно описать последовательность сообщений API"
+          },
+          {
+            "id": "2",
+            "text": "Когда требуется определить cardinality в ERD"
+          },
+          {
+            "id": "3",
+            "text": "Когда команда выбирает нотацию BPMN"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "Во время discovery три руководителя называют разные причины задержки обработки заявок. Что должен сделать аналитик до формулирования To-Be?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Выбрать мнение самого старшего руководителя"
+          },
+          {
+            "id": "1",
+            "text": "Сопоставить наблюдения с данными, сегментировать типы заявок и проверить, где именно возникает задержка"
+          },
+          {
+            "id": "2",
+            "text": "Сразу автоматизировать все этапы"
+          },
+          {
+            "id": "3",
+            "text": "Установить одинаковый SLA для всех типов заявок"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "Для требования «API должен поддерживать 1000 пользователей» чего не хватает для проверки?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только имени владельца требования"
+          },
+          {
+            "id": "1",
+            "text": "Профиля нагрузки, определения активного пользователя, сценария и измеряемого критерия производительности"
+          },
+          {
+            "id": "2",
+            "text": "Ссылки на макет интерфейса"
+          },
+          {
+            "id": "3",
+            "text": "Список всех разработчиков"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "После изменения бизнес-правила какие связи наиболее полезны для impact analysis?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только ссылка на Epic"
+          },
+          {
+            "id": "1",
+            "text": "Связи от бизнес-цели и правила к требованиям, историям, API/модели данных и тестам"
+          },
+          {
+            "id": "2",
+            "text": "Только дата последнего редактирования"
+          },
+          {
+            "id": "3",
+            "text": "Только имя аналитика"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "req-discovery-checkpoint-1",
+      "path": "private/assessments/req-discovery-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-discovery-checkpoint-2",
+      "path": "private/assessments/req-discovery-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-discovery-model-solution",
+      "path": "private/solutions/req-discovery-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "req-quality-checkpoint-1",
+      "path": "private/assessments/req-quality-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-quality-checkpoint-2",
+      "path": "private/assessments/req-quality-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-quality-model-solution",
+      "path": "private/solutions/req-quality-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "req-decomposition-checkpoint-1",
+      "path": "private/assessments/req-decomposition-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-decomposition-checkpoint-2",
+      "path": "private/assessments/req-decomposition-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-decomposition-model-solution",
+      "path": "private/solutions/req-decomposition-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "req-change-impact-checkpoint-1",
+      "path": "private/assessments/req-change-impact-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-change-impact-checkpoint-2",
+      "path": "private/assessments/req-change-impact-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-change-impact-model-solution",
+      "path": "private/solutions/req-change-impact-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "req-validation-checkpoint-1",
+      "path": "private/assessments/req-validation-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-validation-checkpoint-2",
+      "path": "private/assessments/req-validation-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-validation-model-solution",
+      "path": "private/solutions/req-validation-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "requirements-final-exam",
+      "path": "private/assessments/requirements-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-quality-match-1",
+      "kind": "assessment",
+      "path": "private/assessments/req-quality-match-1.json"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-subprocess-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Списание уже создало внешний эффект. Возврат — отдельное компенсирующее действие, а не перемотка процесса к предыдущему состоянию.",
+  "pass_threshold": 1
+}

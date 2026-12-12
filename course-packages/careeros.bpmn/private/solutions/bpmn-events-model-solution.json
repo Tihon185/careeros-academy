@@ -1,0 +1,5 @@
+{
+  "solution_ref": "bpmn-events-model-solution",
+  "model_solution": "После «Ожидать результат» event-based gateway ждёт message (ответ провайдера) или timer (тайм-аут). Message ведёт к XOR: approved/declined. Timer завершает ожидание и запускает проверку статуса платежа; нельзя автоматически считать платеж неуспешным только из-за отсутствия ответа. Если провайдер поддерживает idempotency/status check, повторный запрос должен быть безопасным. Это нужно согласовать с контрактом провайдера.",
+  "practice_deliverable": "BPMN diagram с exception paths"
+}

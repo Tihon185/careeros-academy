@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-collab-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Message Flow предназначен для коммуникации между отдельными pools/участниками.",
+  "pass_threshold": 1
+}

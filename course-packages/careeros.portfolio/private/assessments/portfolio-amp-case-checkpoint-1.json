@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "portfolio-amp-case-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Нужно отделять полученные результаты от гипотез и предложенных метрик. Неподтверждённое нельзя выдавать за факт.",
+  "pass_threshold": 1
+}

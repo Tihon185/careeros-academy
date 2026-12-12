@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-quality-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Качество определяется бизнес-контекстом и правилами, а не фактом наличия NULL сам по себе.",
+  "pass_threshold": 1
+}

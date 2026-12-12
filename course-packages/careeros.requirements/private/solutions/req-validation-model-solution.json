@@ -1,0 +1,5 @@
+{
+  "solution_ref": "req-validation-model-solution",
+  "model_solution": "Пример записи: цель — проверить правило повторной регистрации; участники — потенциальный пользователь, support и compliance; сценарии — новый email, существующий email, совпадающий телефон, неполные данные. Findings фиксируются с источником. Решение: при совпадении email система показывает существующий аккаунт; при конфликте реквизитов создаёт задачу manual review. Вопрос о совпадении телефона остаётся open с владельцем и сроком. После встречи обновляются business rules, flow и AC.",
+  "practice_deliverable": "Validation Plan + Review Notes + Updated Requirements"
+}

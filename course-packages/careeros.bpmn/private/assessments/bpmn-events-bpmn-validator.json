@@ -1,0 +1,10 @@
+{
+  "assessment_ref": "bpmn-events-bpmn-validator",
+  "kind": "bpmn_validator",
+  "required_elements": [
+    "startEvent",
+    "endEvent",
+    "task"
+  ],
+  "min_sequence_flows": 1
+}

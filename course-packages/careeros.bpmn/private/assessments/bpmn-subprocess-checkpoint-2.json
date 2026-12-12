@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-subprocess-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Call Activity предназначена для вызова повторно используемого процесса или задачи, что позволяет поддерживать единое определение.",
+  "pass_threshold": 1
+}

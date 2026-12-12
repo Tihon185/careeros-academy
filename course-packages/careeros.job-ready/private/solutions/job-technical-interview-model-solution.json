@@ -1,0 +1,5 @@
+{
+  "solution_ref": "job-technical-interview-model-solution",
+  "model_solution": "Хороший ответ сначала уточняет capacity, time window, правила оплаты, отмены и expiry. Затем предлагает pending reservation с ограниченным TTL, atomic capacity check и payment attempt с idempotency key. Если payment timeout, состояние остаётся pending confirmation до проверки провайдера; место не подтверждается дважды. MVP включает основной путь, истечение резерва, отказ оплаты и повторный запрос. Отдельно фиксируются открытые решения о refund policy и reconciliation.",
+  "practice_deliverable": "Technical Interview Case Pack + 8-minute solution walkthrough"
+}

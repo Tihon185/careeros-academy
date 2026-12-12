@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-resilience-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "401 относится к отсутствующей/недействительной аутентификации, 403 — к запрету доступа для распознанного субъекта.",
+  "pass_threshold": 1
+}

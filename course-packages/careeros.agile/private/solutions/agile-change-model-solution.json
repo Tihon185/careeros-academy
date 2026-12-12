@@ -1,0 +1,5 @@
+{
+  "solution_ref": "agile-change-model-solution",
+  "model_solution": "Изменение формулы налога требует проверить business rule, checkout story, API price breakdown, persisted order snapshot, invoices, reporting, tests и migration/backfill. Варианты: применить только к новым заказам, выполнить миграцию исторических заказов или хранить версию правила. Решение зависит от юридического требования, аудита и подтверждённой стоимости миграции.",
+  "practice_deliverable": "Change Impact Assessment"
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "bpmn-improve-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Без фиксированных событий метрика может измерять разные интервалы и давать несопоставимые результаты.",
+  "pass_threshold": 1
+}

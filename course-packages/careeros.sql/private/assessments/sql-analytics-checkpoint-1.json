@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-analytics-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Window functions добавляют аналитические значения к строкам, не схлопывая результат до одной строки на группу.",
+  "pass_threshold": 1
+}

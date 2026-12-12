@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-decomposition-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Это граничные и невалидные значения, влияющие на корректность бизнес-данных.",
+  "pass_threshold": 1
+}

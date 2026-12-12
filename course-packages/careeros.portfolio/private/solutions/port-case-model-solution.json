@@ -1,0 +1,5 @@
+{
+  "solution_ref": "port-case-model-solution",
+  "model_solution": "Структура кейса: Overview → Context & Problem → My Role & Scope → Discovery Findings → Key Requirements → Process/System Model → Decisions & Trade-offs → Validation Plan → Status & Next Steps. Для Amp укажи, какие экраны/сценарии реально реализованы в текущей версии, а какие требования являются планом развития. Не выдумывай пользователей, метрики или коммерческий статус.",
+  "practice_deliverable": "Amp BA Case Study v1"
+}

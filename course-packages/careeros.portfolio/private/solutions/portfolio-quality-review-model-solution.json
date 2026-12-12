@@ -1,0 +1,5 @@
+{
+  "solution_ref": "portfolio-quality-review-model-solution",
+  "model_solution": "Сильный report группирует findings: critical — несовместимые статусы API/UI и отсутствие защиты от повторного submit; major — неописанное поведение при permission denied; minor — непоследовательные названия атрибутов. Для каждого указан affected requirement/story/diagram/endpoint, risk и closure evidence. После исправления выполняется повторная проверка не только текста, но и AC/test coverage.",
+  "practice_deliverable": "Artifact Review Report + Traceability/Consistency Matrix"
+}

@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-quality-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Без рабочей нагрузки, метрики и порога разные участники по-разному трактуют слово «быстро».",
+  "pass_threshold": 1
+}

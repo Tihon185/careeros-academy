@@ -1,0 +1,264 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "sql-data-quality",
+  "title": "Data quality, NULL и контроль корректности выборок",
+  "sequence": 5,
+  "estimated_minutes": 45,
+  "learning_outcomes": [
+    "Как не получить неверную бизнес-метрику из формально корректного SQL-запроса."
+  ],
+  "prerequisites": [],
+  "blocks": [
+    {
+      "id": "sql-data-quality-b01",
+      "type": "callout",
+      "type_version": "1.0",
+      "payload": {
+        "tone": "mission",
+        "title": "Миссия урока",
+        "body": "Отчёт показывает рост выручки, но бизнес не доверяет цифрам: заказы задваиваются после JOIN, отмены остаются в сумме, а часть записей не имеет customer_id. Аналитик должен проверить не только синтаксис SQL, но и семантику данных, grain, NULL и правила включения записей."
+      }
+    },
+    {
+      "id": "sql-data-quality-b02",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Сначала определи смысл данных",
+        "body": "Техническое поле total может означать сумму до скидки, после скидки или сумму к оплате. Статус completed может включать возвраты или только доставленные заказы. До расчёта уточни бизнес-определение метрики, источник, временную зону, валюту и правила исключения. SQL не исправляет неоднозначную семантику автоматически.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "sql-data-quality-b03",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Grain предотвращает fan-out",
+        "body": "Одна строка orders может соответствовать нескольким order_items. Если соединить заказы с позициями, сумма заказа повторится на каждой позиции. Агрегирование после такого JOIN завысит выручку. Укажи grain каждой таблицы и проверь, сохраняется ли ожидаемая уникальность ключа после соединения. Иногда нужно агрегировать дочернюю таблицу отдельно до JOIN.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "sql-data-quality-b04",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "NULL — неизвестное или отсутствующее значение",
+        "body": "NULL не равен нулю и не равен пустой строке. Сравнение amount = NULL не возвращает TRUE; используй IS NULL. Агрегаты вроде SUM обычно игнорируют NULL значения, но COUNT(*) считает строку, а COUNT(column) — только ненулевые значения. Выясни, означает ли NULL неизвестность, неприменимость или ошибку загрузки.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "sql-data-quality-b05",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Трёхзначная логика меняет фильтры",
+        "body": "У SQL-предиката могут быть TRUE, FALSE и UNKNOWN. Условие status <> 'cancelled' не включает строки, где status IS NULL, потому что сравнение даёт UNKNOWN. Если бизнес хочет включить такие записи, нужно явно определить правило: status <> 'cancelled' OR status IS NULL. Не добавляй NULL по умолчанию — уточни смысл.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "sql-data-quality-b06",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверяй дубликаты по бизнес-ключу",
+        "body": "Технический primary key уникален, но бизнес-дубликаты могут иметь разные id. Для платежа это может быть одинаковый provider_transaction_id; для клиента — нормализованный email; для события — внешний event_id. Перед дедупликацией согласуй ключ, правило выбора canonical row и влияние на историю. Не удаляй записи только потому, что значения полей похожи.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "sql-data-quality-b07",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Сверяй агрегаты независимо",
+        "body": "Для важной суммы подготовь контроль: сравни count, sum и distinct business keys до и после JOIN; рассчитай показатель на другом уровне; проверь выборку вручную на небольшой группе. Если результат расходится, найди этап, где меняется cardinality. Не пытайся исправить fan-out через SUM(DISTINCT amount), если одинаковые суммы могут быть у разных заказов.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "sql-data-quality-b08",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Профилируй качество данных",
+        "body": "Минимальный data profiling включает completeness, uniqueness, validity, consistency и timeliness. Для каждого измерения задай бизнес-правило и допустимый порог. Например, order_id должен быть уникален в таблице заказов; created_at не должен быть в будущем; статус должен входить в разрешённый домен. Порог и исключения согласуются с владельцем данных.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "sql-data-quality-b09",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Фиксируй ограничения анализа",
+        "body": "В аналитическом выводе укажи период, фильтры, источник, дату обновления, исключения и известные gaps качества. Если часть строк не имеет валюты или статуса, покажи долю и способ обработки. Это делает вывод воспроизводимым и помогает не превращать техническое допущение в бизнес-факт.",
+        "section_type": "case-study"
+      }
+    },
+    {
+      "id": "sql-data-quality-b10",
+      "type": "worked_example",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Разобранный пример",
+        "context": "Отчёт показывает рост выручки, но бизнес не доверяет цифрам: заказы задваиваются после JOIN, отмены остаются в сумме, а часть записей не имеет customer_id. Аналитик должен проверить не только синтаксис SQL, но и семантику данных, grain, NULL и правила включения записей.",
+        "walkthrough": "Ошибка: SELECT SUM(o.total) FROM orders o JOIN order_items i ON i.order_id = o.id. Если у заказа три позиции, total заказа попадёт в сумму три раза. Варианты: сначала агрегировать items по order_id, если нужна сумма позиций, либо считать заказную сумму без размножения строк. Выбор зависит от определения выручки и источника истины.",
+        "takeaway": "Сравни решение с ограничениями и критериями из теории."
+      }
+    },
+    {
+      "id": "sql-data-quality-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "После JOIN orders с order_items сумма заказов выросла в несколько раз. Какую причину нужно проверить первой?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Формат имени столбца"
+          },
+          {
+            "id": "1",
+            "text": "Fan-out: одна запись orders размножилась на несколько строк items"
+          },
+          {
+            "id": "2",
+            "text": "Наличие ORDER BY"
+          },
+          {
+            "id": "3",
+            "text": "Цвет диаграммы"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-data-quality-checkpoint-1"
+    },
+    {
+      "id": "sql-data-quality-b12",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Как корректно проверить строки, где customer_id отсутствует?",
+        "options": [
+          {
+            "id": "0",
+            "text": "customer_id = NULL"
+          },
+          {
+            "id": "1",
+            "text": "customer_id IS NULL"
+          },
+          {
+            "id": "2",
+            "text": "customer_id == '' во всех СУБД"
+          },
+          {
+            "id": "3",
+            "text": "customer_id <> NULL"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-data-quality-checkpoint-2"
+    },
+    {
+      "id": "sql-data-quality-b13",
+      "type": "sql_lab",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Выручка по странам только для оплаченных заказов",
+        "prompt": "Для каждой страны выведи число оплаченных заказов и сумму total. Исключи pending и cancelled, отсортируй по country.",
+        "starter_sql": "SELECT c.country, COUNT(*) AS paid_orders, SUM(o.total) AS paid_total\nFROM customers c\nJOIN orders o ON o.customer_id = c.id\nWHERE o.status = 'paid'\nGROUP BY c.country\nORDER BY c.country;",
+        "dialect": "postgresql",
+        "dataset_id": "dataset-ba-training-v1",
+        "max_rows": 200,
+        "timeout_ms": 1800,
+        "readonly": true
+      },
+      "grader_ref": "sql-data-quality-sql-grader"
+    },
+    {
+      "id": "sql-data-quality-b14",
+      "type": "practice_submission",
+      "type_version": "1.0",
+      "payload": {
+        "title": "SQL Data Quality Check + краткий Data Quality Report",
+        "task": "Проанализируй учебные таблицы customers и orders в SQL Lab. Найди дубли на выбранном business key, проверь NULL и сравни число строк/сумму до и после JOIN. Напиши короткий data quality report с рисками метрики.",
+        "steps": [
+          "Определи бизнес-смысл метрики и grain таблиц.",
+          "Проверь уникальность ключей и количество строк.",
+          "Найди NULL, недопустимые значения и потенциальные дубликаты.",
+          "Сравни агрегаты до и после JOIN.",
+          "Запиши ограничения и способ корректной интерпретации результата."
+        ],
+        "common_mistakes": [
+          "Путать NULL и ноль.",
+          "Использовать COUNT(*) вместо COUNT(column), не учитывая NULL.",
+          "Лечить fan-out через SUM(DISTINCT) без проверки смысла.",
+          "Считать все одинаковые значения бизнес-дубликатами без согласованного ключа."
+        ],
+        "rubric": [
+          "Grain источников и результата указан.",
+          "NULL и дубликаты обработаны по явным правилам.",
+          "Проверены cardinality и fan-out после JOIN.",
+          "Отчёт содержит источники, фильтры, ограничения и интерпретацию."
+        ],
+        "minimum_characters": 30,
+        "allow_draft": true,
+        "allow_submit": true
+      },
+      "rubric_ref": "sql-data-quality-rubric"
+    },
+    {
+      "id": "sql-data-quality-b15",
+      "type": "glossary",
+      "type_version": "1.0",
+      "payload": {
+        "terms": [
+          {
+            "term": "Grain",
+            "definition": "Уровень детализации, который представляет одна строка набора данных."
+          },
+          {
+            "term": "Fan-out",
+            "definition": "Размножение строк после JOIN из-за соответствия одной записи нескольким записям другой таблицы."
+          },
+          {
+            "term": "Completeness",
+            "definition": "Полнота: степень наличия обязательных значений в данных."
+          },
+          {
+            "term": "Three-valued Logic",
+            "definition": "Логика SQL с результатами TRUE, FALSE и UNKNOWN, возникающими в том числе при сравнении с NULL."
+          }
+        ]
+      }
+    },
+    {
+      "id": "sql-data-quality-b16",
+      "type": "recap",
+      "type_version": "1.0",
+      "payload": {
+        "takeaways": [
+          "Сверяй агрегаты независимо: Для важной суммы подготовь контроль: сравни count, sum и distinct business keys до и после JOIN; рассчитай показатель на другом уровне; проверь выборку вручную на небольшой группе. Если результат расходится, найди этап, где меняется cardina",
+          "Профилируй качество данных: Минимальный data profiling включает completeness, uniqueness, validity, consistency и timeliness. Для каждого измерения задай бизнес-правило и допустимый порог. Например, order_id должен быть уникален в таблице заказов; created_at не должен",
+          "Фиксируй ограничения анализа: В аналитическом выводе укажи период, фильтры, источник, дату обновления, исключения и известные gaps качества. Если часть строк не имеет валюты или статуса, покажи долю и способ обработки. Это делает вывод воспроизводимым и помогает не прев"
+        ],
+        "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
+      }
+    }
+  ],
+  "recap": [
+    "Сверяй агрегаты независимо: Для важной суммы подготовь контроль: сравни count, sum и distinct business keys до и после JOIN; рассчитай показатель на другом уровне; проверь выборку вручную на небольшой группе. Если результат расходится, найди этап, где меняется cardina",
+    "Профилируй качество данных: Минимальный data profiling включает completeness, uniqueness, validity, consistency и timeliness. Для каждого измерения задай бизнес-правило и допустимый порог. Например, order_id должен быть уникален в таблице заказов; created_at не должен",
+    "Фиксируй ограничения анализа: В аналитическом выводе укажи период, фильтры, источник, дату обновления, исключения и известные gaps качества. Если часть строк не имеет валюты или статуса, покажи долю и способ обработки. Это делает вывод воспроизводимым и помогает не прев"
+  ],
+  "glossary_ref": "sql-data-quality-glossary"
+}

@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.system-design",
+  "package_version": "1.0.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "system-design",
+    "slug": "system-design",
+    "title": "System Analysis и UML",
+    "summary": "System context, sequence/activity/state diagrams, ERD, CRUD и спецификация поведения.",
+    "level": "intermediate",
+    "estimated_minutes": 205,
+    "learning_outcomes": [
+      "Определять границы системы и внешние зависимости.",
+      "Выбирать UML-диаграмму под аналитический вопрос.",
+      "Описывать сценарии обмена сообщениями и альтернативные ветви.",
+      "Моделировать данные, связи и жизненный цикл сущностей."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "system-design",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example"
+    ]
+  },
+  "modules": [
+    {
+      "id": "system-design",
+      "title": "System Analysis и UML",
+      "order": 1,
+      "description": "System context, sequence/activity/state diagrams, ERD, CRUD и спецификация поведения.",
+      "lessons": [
+        {
+          "id": "sys-context",
+          "file": "lessons/sys-context.json",
+          "order": 1,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "sys-sequence",
+          "file": "lessons/sys-sequence.json",
+          "order": 2,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "sys-data",
+          "file": "lessons/sys-data.json",
+          "order": 3,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "sys-state",
+          "file": "lessons/sys-state.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "sys-integration",
+          "file": "lessons/sys-integration.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "system-design-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Какой артефакт лучше всего показывает внешние системы и границы решения на высоком уровне?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Sequence diagram"
+          },
+          {
+            "id": "1",
+            "text": "System context diagram"
+          },
+          {
+            "id": "2",
+            "text": "Class diagram"
+          },
+          {
+            "id": "3",
+            "text": "State diagram"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Что моделирует фрагмент alt в Sequence Diagram?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Повторение сообщений заданное число раз"
+          },
+          {
+            "id": "1",
+            "text": "Необязательный участок без условий"
+          },
+          {
+            "id": "2",
+            "text": "Альтернативные ветви с guard conditions"
+          },
+          {
+            "id": "3",
+            "text": "Параллельное исполнение без условий"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Что означает связь User 1 — 0..* Workout в ERD?",
+        "options": [
+          {
+            "id": "0",
+            "text": "У пользователя должна быть ровно одна тренировка"
+          },
+          {
+            "id": "1",
+            "text": "У пользователя может быть ноль или много тренировок"
+          },
+          {
+            "id": "2",
+            "text": "Одна тренировка принадлежит многим пользователям"
+          },
+          {
+            "id": "3",
+            "text": "Тренировка не связана с пользователем"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Для чего в первую очередь нужна state diagram?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Для показа переходов между допустимыми состояниями сущности"
+          },
+          {
+            "id": "1",
+            "text": "Для описания физического размещения серверов"
+          },
+          {
+            "id": "2",
+            "text": "Для отображения состава команды"
+          },
+          {
+            "id": "3",
+            "text": "Для подсчёта SQL-агрегаций"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Что лучше сделать перед денормализацией модели данных?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Убрать все внешние ключи"
+          },
+          {
+            "id": "1",
+            "text": "Оценить измеренную проблему и понять последствия для согласованности данных"
+          },
+          {
+            "id": "2",
+            "text": "Дублировать все атрибуты во всех таблицах"
+          },
+          {
+            "id": "3",
+            "text": "Заменить ERD на BPMN"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "Система бронирования зависит от внешнего сервиса оплаты. Что обязательно показать на System Context Diagram?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Внутренние методы каждого класса"
+          },
+          {
+            "id": "1",
+            "text": "Границу системы бронирования и внешнего платёжного участника с их взаимодействием"
+          },
+          {
+            "id": "2",
+            "text": "Полный SQL каждого запроса"
+          },
+          {
+            "id": "3",
+            "text": "Цвета всех экранов"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "В Sequence Diagram ответ внешнего API может быть успешным или завершиться timeout. Как яснее показать альтернативы?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Две независимые диаграммы без связи"
+          },
+          {
+            "id": "1",
+            "text": "Combined Fragment alt с guards для success и timeout"
+          },
+          {
+            "id": "2",
+            "text": "Один сплошной message flow без условий"
+          },
+          {
+            "id": "3",
+            "text": "Class Diagram вместо сценария"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "Во время анализа выяснилось, что один статус заказа меняет права пользователя и доступность отмены. Что следует дополнительно моделировать?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только текстовое описание UI"
+          },
+          {
+            "id": "1",
+            "text": "Допустимые состояния, переходы, триггеры и связанные правила доступа/действий"
+          },
+          {
+            "id": "2",
+            "text": "Только физическую структуру серверов"
+          },
+          {
+            "id": "3",
+            "text": "Только список полей таблицы"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "sys-context-checkpoint-1",
+      "path": "private/assessments/sys-context-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-context-checkpoint-2",
+      "path": "private/assessments/sys-context-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-context-model-solution",
+      "path": "private/solutions/sys-context-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sys-sequence-checkpoint-1",
+      "path": "private/assessments/sys-sequence-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-sequence-checkpoint-2",
+      "path": "private/assessments/sys-sequence-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-sequence-model-solution",
+      "path": "private/solutions/sys-sequence-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sys-data-checkpoint-1",
+      "path": "private/assessments/sys-data-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-data-checkpoint-2",
+      "path": "private/assessments/sys-data-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-data-model-solution",
+      "path": "private/solutions/sys-data-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sys-state-checkpoint-1",
+      "path": "private/assessments/sys-state-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-state-checkpoint-2",
+      "path": "private/assessments/sys-state-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-state-model-solution",
+      "path": "private/solutions/sys-state-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "sys-integration-checkpoint-1",
+      "path": "private/assessments/sys-integration-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-integration-checkpoint-2",
+      "path": "private/assessments/sys-integration-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-integration-model-solution",
+      "path": "private/solutions/sys-integration-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "system-design-final-exam",
+      "path": "private/assessments/system-design-final-exam.json",
+      "kind": "assessment"
+    }
+  ]
+}

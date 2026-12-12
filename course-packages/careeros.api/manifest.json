@@ -1,0 +1,346 @@
+{
+  "schema_version": "1.0",
+  "package_id": "careeros.api",
+  "package_version": "1.0.0",
+  "locale": "ru-RU",
+  "course": {
+    "id": "api",
+    "slug": "api",
+    "title": "REST API и Integrations",
+    "summary": "HTTP semantics, resource design, OpenAPI, validation, auth, pagination, webhooks и retries.",
+    "level": "intermediate",
+    "estimated_minutes": 205,
+    "learning_outcomes": [
+      "Проектировать понятные REST endpoints и контракты.",
+      "Выбирать методы и HTTP-коды по семантике.",
+      "Описывать схемы запросов, ответов и ошибки.",
+      "Учитывать идемпотентность, повторные запросы и интеграционные сбои."
+    ],
+    "prerequisites": [],
+    "tags": [
+      "api",
+      "business-analysis",
+      "system-analysis"
+    ]
+  },
+  "compatibility": {
+    "min_learning_engine_version": "1.0.0",
+    "max_learning_engine_version": null,
+    "required_block_types": [
+      "callout",
+      "glossary",
+      "practice_submission",
+      "recap",
+      "rich_text",
+      "single_choice",
+      "worked_example"
+    ]
+  },
+  "modules": [
+    {
+      "id": "api",
+      "title": "REST API и Integrations",
+      "order": 1,
+      "description": "HTTP semantics, resource design, OpenAPI, validation, auth, pagination, webhooks и retries.",
+      "lessons": [
+        {
+          "id": "api-semantics",
+          "file": "lessons/api-semantics.json",
+          "order": 1,
+          "estimated_minutes": 35
+        },
+        {
+          "id": "api-contract",
+          "file": "lessons/api-contract.json",
+          "order": 2,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "api-resilience",
+          "file": "lessons/api-resilience.json",
+          "order": 3,
+          "estimated_minutes": 40
+        },
+        {
+          "id": "api-security-auth",
+          "file": "lessons/api-security-auth.json",
+          "order": 4,
+          "estimated_minutes": 45
+        },
+        {
+          "id": "api-webhooks-retries",
+          "file": "lessons/api-webhooks-retries.json",
+          "order": 5,
+          "estimated_minutes": 45
+        }
+      ]
+    }
+  ],
+  "final_assessment": {
+    "assessment_ref": "api-final-exam",
+    "title": "Итоговая проверка",
+    "question_count": 8,
+    "pass_threshold": 80,
+    "questions": [
+      {
+        "id": "q1",
+        "prompt": "Какое свойство означает, что повтор одинакового запроса не меняет итоговое состояние после первого успешного применения?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Pagination"
+          },
+          {
+            "id": "1",
+            "text": "Idempotency"
+          },
+          {
+            "id": "2",
+            "text": "Serialization"
+          },
+          {
+            "id": "3",
+            "text": "Authorization"
+          }
+        ]
+      },
+      {
+        "id": "q2",
+        "prompt": "Какой статус обычно подходит для успешно созданного ресурса?",
+        "options": [
+          {
+            "id": "0",
+            "text": "200 OK"
+          },
+          {
+            "id": "1",
+            "text": "201 Created"
+          },
+          {
+            "id": "2",
+            "text": "204 No Content"
+          },
+          {
+            "id": "3",
+            "text": "304 Not Modified"
+          }
+        ]
+      },
+      {
+        "id": "q3",
+        "prompt": "Чем 401 отличается от 403 в типичном HTTP API?",
+        "options": [
+          {
+            "id": "0",
+            "text": "401 — ошибка сервера, 403 — ошибка клиента"
+          },
+          {
+            "id": "1",
+            "text": "401 — проблема аутентификации, 403 — отказ в доступе"
+          },
+          {
+            "id": "2",
+            "text": "401 — ресурс не найден, 403 — конфликт"
+          },
+          {
+            "id": "3",
+            "text": "Разницы нет"
+          }
+        ]
+      },
+      {
+        "id": "q4",
+        "prompt": "Что особенно важно предусмотреть для webhook-получателя?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Игнорировать повторные события"
+          },
+          {
+            "id": "1",
+            "text": "Уникальный event id и дедупликацию повторных доставок"
+          },
+          {
+            "id": "2",
+            "text": "Использовать только GET"
+          },
+          {
+            "id": "3",
+            "text": "Не проверять источник события"
+          }
+        ]
+      },
+      {
+        "id": "q5",
+        "prompt": "Что должен описывать OpenAPI contract?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только URL endpoints"
+          },
+          {
+            "id": "1",
+            "text": "Операции, параметры, схемы, ответы, ошибки и security"
+          },
+          {
+            "id": "2",
+            "text": "Только SQL-схему"
+          },
+          {
+            "id": "3",
+            "text": "Только визуальный дизайн приложения"
+          }
+        ]
+      },
+      {
+        "id": "q6",
+        "prompt": "Клиент отправил POST /payments, соединение оборвалось до получения ответа. Как безопаснее обработать повтор?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Повторять запрос бесконечно без изменений"
+          },
+          {
+            "id": "1",
+            "text": "Использовать idempotency key и определить поведение повторного запроса на сервере"
+          },
+          {
+            "id": "2",
+            "text": "Заменить POST на GET"
+          },
+          {
+            "id": "3",
+            "text": "Считать, что платёж точно не создан"
+          }
+        ]
+      },
+      {
+        "id": "q7",
+        "prompt": "API принял запрос на долгую генерацию отчёта, но работа ещё не завершена. Какой ответ может корректно отразить асинхронное принятие?",
+        "options": [
+          {
+            "id": "0",
+            "text": "201 Created обязательно означает, что отчёт уже полностью готов"
+          },
+          {
+            "id": "1",
+            "text": "202 Accepted с идентификатором операции и способом проверить её статус"
+          },
+          {
+            "id": "2",
+            "text": "404 Not Found"
+          },
+          {
+            "id": "3",
+            "text": "304 Not Modified"
+          }
+        ]
+      },
+      {
+        "id": "q8",
+        "prompt": "Список записей часто меняется, пока клиент просматривает следующие страницы. Какое решение обычно устойчивее к сдвигу строк, чем offset pagination?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Cursor pagination с устойчивым ключом сортировки"
+          },
+          {
+            "id": "1",
+            "text": "Случайный порядок без сортировки"
+          },
+          {
+            "id": "2",
+            "text": "Удаление старых записей"
+          },
+          {
+            "id": "3",
+            "text": "Возврат всего набора без лимита"
+          }
+        ]
+      }
+    ]
+  },
+  "assets": [],
+  "private_resources": [
+    {
+      "id": "api-semantics-checkpoint-1",
+      "path": "private/assessments/api-semantics-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-semantics-checkpoint-2",
+      "path": "private/assessments/api-semantics-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-semantics-model-solution",
+      "path": "private/solutions/api-semantics-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "api-contract-checkpoint-1",
+      "path": "private/assessments/api-contract-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-contract-checkpoint-2",
+      "path": "private/assessments/api-contract-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-contract-model-solution",
+      "path": "private/solutions/api-contract-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "api-resilience-checkpoint-1",
+      "path": "private/assessments/api-resilience-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-resilience-checkpoint-2",
+      "path": "private/assessments/api-resilience-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-resilience-model-solution",
+      "path": "private/solutions/api-resilience-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "api-security-auth-checkpoint-1",
+      "path": "private/assessments/api-security-auth-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-security-auth-checkpoint-2",
+      "path": "private/assessments/api-security-auth-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-security-auth-model-solution",
+      "path": "private/solutions/api-security-auth-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "api-webhooks-retries-checkpoint-1",
+      "path": "private/assessments/api-webhooks-retries-checkpoint-1.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-webhooks-retries-checkpoint-2",
+      "path": "private/assessments/api-webhooks-retries-checkpoint-2.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-webhooks-retries-model-solution",
+      "path": "private/solutions/api-webhooks-retries-model-solution.json",
+      "kind": "model_solution"
+    },
+    {
+      "id": "api-final-exam",
+      "path": "private/assessments/api-final-exam.json",
+      "kind": "assessment"
+    }
+  ]
+}

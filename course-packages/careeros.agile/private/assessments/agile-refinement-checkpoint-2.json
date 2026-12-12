@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-refinement-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Видимый open question позволяет команде понять риск и договориться, кто и когда его разрешает.",
+  "pass_threshold": 1
+}

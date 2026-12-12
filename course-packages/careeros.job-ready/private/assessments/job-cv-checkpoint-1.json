@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-cv-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Такой заголовок честно обозначает формат работы и позволяет раскрыть реальный аналитический вклад.",
+  "pass_threshold": 1
+}

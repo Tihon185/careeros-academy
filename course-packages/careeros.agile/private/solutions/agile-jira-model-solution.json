@@ -1,0 +1,5 @@
+{
+  "solution_ref": "agile-jira-model-solution",
+  "model_solution": "Пример workflow: Backlog → Selected → In Progress → Review → Done, плюс отдельный flag/field Blocked с причиной и owner, если команда предпочитает не вводить отдельный статус. Для story, ожидающей API, link «is blocked by» к API contract task, owner интеграции, target date и workaround: mock/stub, если это допустимо.",
+  "practice_deliverable": "Jira backlog + workflow proposal"
+}

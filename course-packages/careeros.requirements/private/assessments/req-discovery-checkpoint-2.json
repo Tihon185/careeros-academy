@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-discovery-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Одно интервью — ценный источник, но не универсальное доказательство. Сохрани источник и проверь распространённость сценария.",
+  "pass_threshold": 1
+}

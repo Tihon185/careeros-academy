@@ -1,0 +1,5 @@
+{
+  "solution_ref": "port-evidence-model-solution",
+  "model_solution": "Consistency matrix: Requirement ID, BPMN element, Use Case/Story, API operation, Data entity, Test ID, Status, Issue. Пример: US-WORKOUT-03 говорит о сохранении подхода; sequence показывает POST /sets; ERD требует workout_id и exercise_id; AC описывает успешный ответ и невалидный вес; test case проверяет оба исхода. Любое расхождение отмечается с решением и датой.",
+  "practice_deliverable": "Traceability / consistency review"
+}

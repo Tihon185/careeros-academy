@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "lesson_id": "portfolio-quality-review",
+  "title": "Рецензирование аналитических артефактов и защита решений",
+  "sequence": 5,
+  "estimated_minutes": 45,
+  "learning_outcomes": [
+    "Как проверять документацию на полноту, согласованность и пригодность для передачи команде."
+  ],
+  "prerequisites": [],
+  "blocks": [
+    {
+      "id": "portfolio-quality-review-b01",
+      "type": "callout",
+      "type_version": "1.0",
+      "payload": {
+        "tone": "mission",
+        "title": "Миссия урока",
+        "body": "Портфолио содержит BRD, stories, BPMN и API specification, но документы могут противоречить друг другу. В интерфейсе поле optional, в API обязательное; BPMN показывает ручное согласование, а AC — автоматическое; одна story меняет статус, но не описывает последствия. Рецензирование помогает увидеть качество решения как единого набора артефактов."
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b02",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверяй не красоту документа, а его назначение",
+        "body": "Каждый артефакт должен помогать конкретному читателю принять решение или выполнить работу. BRD отвечает на бизнес-контекст и ожидаемый результат; story описывает потребность и ценность; AC задаёт проверяемое поведение; BPMN показывает flow; API specification фиксирует интерфейс. Не оценивай документ только по шаблону или объёму.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b03",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверяй полноту и однозначность",
+        "body": "Для требования проверь subject, action, object, conditions, constraints, source и acceptance evidence. Отмечай двусмысленные слова: быстро, удобно, поддерживать, корректно, автоматически. Но не заменяй каждое качественное свойство числом без контекста: threshold должен следовать из бизнес-потребности, технического ограничения или согласованного SLO.",
+        "section_type": "concept"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b04",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проводи cross-artifact consistency review",
+        "body": "Сверь значения, обязательность, статусы, роли, ошибки и переходы между документами. Один и тот же термин должен иметь согласованный смысл. Поле customer_id может быть optional в одном документе и required в другом; статус Pending может называться Processing в API; событие может не совпадать с диаграммой. Составь перечень расхождений и назначь источник истины для каждого решения.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b05",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверь тестируемость и трассируемость",
+        "body": "Для каждой критичной story должны существовать критерии, для каждого критерия — способ проверки. Для бизнес-правил нужны позитивные, негативные и граничные примеры. Traceability помогает понять, какие тесты и артефакты затрагивает изменение. Не стремись к механической связи «каждый документ со всеми»: связи должны быть семантически полезными.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b06",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проверь исключения и восстановление",
+        "body": "Просмотри timeout, duplicate submit, permission denied, пустое состояние, частичный сбой, отмену, повтор и восстановление. Уточни, кто получает уведомление, что сохраняется и может ли пользователь повторить действие безопасно. Отсутствие exception path часто переносит продуктовые решения на разработчиков и тестировщиков в момент реализации.",
+        "section_type": "deep-dive"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b07",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Оцени готовность к handover",
+        "body": "Новый участник команды должен понять scope, терминологию, зависимости, открытые вопросы, ограничения и критерии завершения без устного пересказа автора. Раздели confirmed decisions, assumptions, open questions и deferred scope. Добавь владельцев и дату ревизии для областей, которые могут быстро устаревать.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b08",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Проведи review как конструктивную обратную связь",
+        "body": "Формулируй замечание через наблюдение, риск и предложение. Вместо «схема плохая» напиши: «В ветке timeout не определено, может ли операция уже завершиться; есть риск повторного списания. Добавить проверку статуса и idempotency rule». Укажи severity и критерий закрытия. Отделяй обязательный дефект от stylistic suggestion.",
+        "section_type": "applied"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b09",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Собери review report и закрой цикл",
+        "body": "Итог включает scope review, критические дефекты, некритические улучшения, открытые вопросы, владельцев и результат повторной проверки. Не закрывай замечание только после редактирования текста: проверь, что согласованные артефакты и тесты обновлены согласованно. Храни version/change history, чтобы можно было восстановить решение.",
+        "section_type": "case-study"
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b10",
+      "type": "worked_example",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Разобранный пример",
+        "context": "Портфолио содержит BRD, stories, BPMN и API specification, но документы могут противоречить друг другу. В интерфейсе поле optional, в API обязательное; BPMN показывает ручное согласование, а AC — автоматическое; одна story меняет статус, но не описывает последствия. Рецензирование помогает увидеть качество решения как единого набора артефактов.",
+        "walkthrough": "Review finding: API POST /workouts/{id}/sets описывает 201 при успешном создании, но не определяет duplicate submit. Risk: повтор из-за плохой сети создаст две одинаковые записи. Severity: high. Recommendation: client-generated request ID или idempotency key, уникальность на стороне backend, определённый ответ для повторного запроса и тесты параллельной отправки. Closure evidence: обновлённый contract + AC + test case.",
+        "takeaway": "Сравни решение с ограничениями и критериями из теории."
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "В User Story поле optional, но в API contract оно required. Какое замечание наиболее точное?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Стилистическое предпочтение автора"
+          },
+          {
+            "id": "1",
+            "text": "Межартефактное противоречие, которое влияет на поведение и должно быть согласовано"
+          },
+          {
+            "id": "2",
+            "text": "Ошибку можно игнорировать, если UI работает"
+          },
+          {
+            "id": "3",
+            "text": "Нужно автоматически сделать поле required везде"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "portfolio-quality-review-checkpoint-1"
+    },
+    {
+      "id": "portfolio-quality-review-b12",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Как лучше написать review comment о неописанном timeout?",
+        "options": [
+          {
+            "id": "0",
+            "text": "«Документ неполный» без деталей"
+          },
+          {
+            "id": "1",
+            "text": "«При timeout неясно, завершилась ли операция; есть риск повтора. Уточнить статус, idempotency и recovery flow»"
+          },
+          {
+            "id": "2",
+            "text": "«Добавить больше текста»"
+          },
+          {
+            "id": "3",
+            "text": "«Разработчики разберутся»"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "portfolio-quality-review-checkpoint-2"
+    },
+    {
+      "id": "portfolio-quality-review-b13",
+      "type": "practice_submission",
+      "type_version": "1.0",
+      "payload": {
+        "title": "Artifact Review Report + Traceability/Consistency Matrix",
+        "task": "Проведи peer review собственного проекта: проверь BRD/Vision, stories/AC, BPMN/Sequence и API/data contract на согласованность. Составь минимум 8 review findings с severity, observation, impact, recommendation, owner и closure evidence. Отметь, какие замечания критичны для handover.",
+        "steps": [
+          "Определи scope и набор проверяемых артефактов.",
+          "Проверь однозначность, полноту и тестируемость требований.",
+          "Сверь правила и поля между BPMN, stories, API и data model.",
+          "Зафиксируй findings с риском, severity и рекомендацией.",
+          "Определи владельцев, evidence закрытия и повторную проверку."
+        ],
+        "common_mistakes": [
+          "Оценивать документ только по оформлению.",
+          "Смешивать critical defect и stylistic preference.",
+          "Писать замечания без контекста, последствий и ожидаемого исправления.",
+          "Закрывать finding после изменения одного файла, не проверяя связанные артефакты."
+        ],
+        "rubric": [
+          "Review scope и критерии проверки зафиксированы.",
+          "Найдены межартефактные противоречия и edge cases.",
+          "Каждый finding содержит observation, impact, recommendation и severity.",
+          "Есть owners и evidence для закрытия и повторной проверки."
+        ],
+        "minimum_characters": 30,
+        "allow_draft": true,
+        "allow_submit": true
+      },
+      "rubric_ref": "portfolio-quality-review-rubric"
+    },
+    {
+      "id": "portfolio-quality-review-b14",
+      "type": "glossary",
+      "type_version": "1.0",
+      "payload": {
+        "terms": [
+          {
+            "term": "Handover",
+            "definition": "Передача контекста и артефактов команде для дальнейшей реализации или сопровождения."
+          },
+          {
+            "term": "Consistency Review",
+            "definition": "Проверка согласованности правил и данных между несколькими артефактами."
+          },
+          {
+            "term": "Finding",
+            "definition": "Зафиксированное замечание review с наблюдением, риском и рекомендацией."
+          },
+          {
+            "term": "Closure Evidence",
+            "definition": "Проверяемое подтверждение того, что замечание исправлено и проверено."
+          }
+        ]
+      }
+    },
+    {
+      "id": "portfolio-quality-review-b15",
+      "type": "recap",
+      "type_version": "1.0",
+      "payload": {
+        "takeaways": [
+          "Оцени готовность к handover: Новый участник команды должен понять scope, терминологию, зависимости, открытые вопросы, ограничения и критерии завершения без устного пересказа автора. Раздели confirmed decisions, assumptions, open questions и deferred scope. Добавь владе",
+          "Проведи review как конструктивную обратную связь: Формулируй замечание через наблюдение, риск и предложение. Вместо «схема плохая» напиши: «В ветке timeout не определено, может ли операция уже завершиться; есть риск повторного списания. Добавить проверку статуса и idempotency rule». Укажи ",
+          "Собери review report и закрой цикл: Итог включает scope review, критические дефекты, некритические улучшения, открытые вопросы, владельцев и результат повторной проверки. Не закрывай замечание только после редактирования текста: проверь, что согласованные артефакты и тесты об"
+        ],
+        "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
+      }
+    }
+  ],
+  "recap": [
+    "Оцени готовность к handover: Новый участник команды должен понять scope, терминологию, зависимости, открытые вопросы, ограничения и критерии завершения без устного пересказа автора. Раздели confirmed decisions, assumptions, open questions и deferred scope. Добавь владе",
+    "Проведи review как конструктивную обратную связь: Формулируй замечание через наблюдение, риск и предложение. Вместо «схема плохая» напиши: «В ветке timeout не определено, может ли операция уже завершиться; есть риск повторного списания. Добавить проверку статуса и idempotency rule». Укажи ",
+    "Собери review report и закрой цикл: Итог включает scope review, критические дефекты, некритические улучшения, открытые вопросы, владельцев и результат повторной проверки. Не закрывай замечание только после редактирования текста: проверь, что согласованные артефакты и тесты об"
+  ],
+  "glossary_ref": "portfolio-quality-review-glossary"
+}

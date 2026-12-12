@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-contract-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Cursor продолжает выборку от стабильной позиции; при корректном ключе уменьшается риск пропусков/дубликатов из-за новых записей перед offset.",
+  "pass_threshold": 1
+}

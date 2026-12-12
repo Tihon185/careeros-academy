@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-state-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Команда отражает намерение, а событие — уже произошедший факт изменения состояния.",
+  "pass_threshold": 1
+}

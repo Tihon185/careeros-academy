@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "agile-jira-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Статус полезен, если он помогает участникам понимать ход работы и принимать разные действия.",
+  "pass_threshold": 1
+}

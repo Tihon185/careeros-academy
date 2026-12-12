@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "req-quality-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Traceability должна показывать путь от требования к наблюдаемой проверке.",
+  "pass_threshold": 1
+}

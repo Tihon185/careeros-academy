@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sys-sequence-model-solution",
+  "model_solution": "Для POST /workouts: Mobile → API: POST + Authorization + Idempotency-Key; API валидирует token и payload; при ошибке возвращает 401/422 без записи; при успехе сохраняет workout и возвращает 201 с id. Если клиент повторяет запрос после сетевого timeout, сервер по Idempotency-Key возвращает исходный результат, а не создаёт дубликат — если такая стратегия реализована и описана в контракте.",
+  "practice_deliverable": "Sequence Diagram с alt/opt fragments"
+}

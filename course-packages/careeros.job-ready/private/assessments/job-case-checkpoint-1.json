@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "job-case-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Пока метрика не определена операционно, нельзя понять, какую часть процесса нужно улучшать.",
+  "pass_threshold": 1
+}

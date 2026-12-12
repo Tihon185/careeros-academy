@@ -1,0 +1,12 @@
+{
+  "assessment_ref": "agile-refinement-order-1",
+  "kind": "ordering",
+  "correct_order_ids": [
+    "goal",
+    "explore",
+    "slice",
+    "ac",
+    "ready"
+  ],
+  "explanation": "Сначала команда понимает цель, затем раскрывает поведение, уменьшает объём, согласует проверяемые критерии и только после этого оценивает готовность."
+}

@@ -1,0 +1,5 @@
+{
+  "solution_ref": "sql-quality-model-solution",
+  "model_solution": "Контрольный набор проверок: COUNT(*) и COUNT(DISTINCT order_id); поиск дублей по предполагаемому бизнес-ключу; подсчёт NULL для критичных атрибутов; распределение status; сумма по валюте и периоду; сравнение total orders до/после join. Каждый anomaly фиксируй с примером записи, правилом, влиянием на отчёт и решением владельца данных.",
+  "practice_deliverable": "Data quality checks + описание grain"
+}

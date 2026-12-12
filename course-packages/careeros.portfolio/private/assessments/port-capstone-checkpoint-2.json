@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "port-capstone-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Целостность обеспечивается согласованностью и traceability между артефактами.",
+  "pass_threshold": 1
+}

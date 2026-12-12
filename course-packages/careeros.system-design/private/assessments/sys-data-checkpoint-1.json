@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-data-checkpoint-1",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Одна родительская запись Workout связана с множеством Set, а каждый Set хранит FK на одну Workout.",
+  "pass_threshold": 1
+}

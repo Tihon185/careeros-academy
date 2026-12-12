@@ -1,0 +1,5 @@
+{
+  "solution_ref": "bpmn-subprocess-model-solution",
+  "model_solution": "В сильной модели проверка заказа вынесена в embedded subprocess. Оплата и резервирование остаются отдельными задачами с результатами. Timeout направляет процесс в альтернативную обработку. При отказе склада запускается compensation платежа; при отказе возврата создаётся escalation на финансовую операционную роль. У каждой ветки есть конечный статус заказа, сообщение клиенту и ответственная сторона.",
+  "practice_deliverable": "BPMN Model with subprocess, exception and compensation paths"
+}

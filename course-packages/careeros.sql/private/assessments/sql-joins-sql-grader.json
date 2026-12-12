@@ -1,0 +1,15 @@
+{
+  "assessment_ref": "sql-joins-sql-grader",
+  "kind": "sql_result",
+  "expected_rows": [
+    [
+      3,
+      "Mila"
+    ],
+    [
+      5,
+      "Owen"
+    ]
+  ],
+  "comparison": "unordered_rows"
+}

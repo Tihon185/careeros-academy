@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "api-contract-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "Consumer должен однозначно понимать формат, смысл и условия наличия даты.",
+  "pass_threshold": 1
+}

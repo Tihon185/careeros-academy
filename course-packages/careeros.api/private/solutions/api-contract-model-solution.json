@@ -1,0 +1,5 @@
+{
+  "solution_ref": "api-contract-model-solution",
+  "model_solution": "Для GET /workouts: query params limit (1..100), cursor (opaque), sort (createdAt desc по умолчанию); response содержит items, nextCursor, hasMore. Сортировка должна быть стабильной, например createdAt DESC + id DESC. В OpenAPI schema укажи required fields, date-time format, security scheme и 400/401/403/429/500 responses. Ориентируйся на версию OAS, принятую проектом.",
+  "practice_deliverable": "API contract / OpenAPI fragment"
+}

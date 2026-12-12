@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sys-sequence-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Timeout не доказывает, что сервер не выполнил операцию; повтор может создать дубликат без защиты.",
+  "pass_threshold": 1
+}

@@ -1,0 +1,5 @@
+{
+  "solution_ref": "port-capstone-model-solution",
+  "model_solution": "Финальный пакет может включать: Vision & Scope, stakeholder map, BPMN As-Is/To-Be, 8–12 stories с AC, business rules/NFR, system context и sequence diagram, ERD, API contract, test scenarios, risk & decision log. Для каждого артефакта укажи purpose, version и связь с другими элементами.",
+  "practice_deliverable": "Integrated BA/SA portfolio case"
+}

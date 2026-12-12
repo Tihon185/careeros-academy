@@ -1,0 +1,5 @@
+{
+  "solution_ref": "api-security-auth-model-solution",
+  "model_solution": "Пример для GET /orders/{id}: authentication обязательна; customer может читать заказ, если order.customer_id = subject.id; support agent может читать заказ только при наличии permission orders:read в назначенном scope. При отсутствии authentication возвращается 401; при запрете доступа — согласованный безопасный 403 или 404. Ответ содержит только разрешённые поля; токены не логируются; попытки отказанного доступа фиксируются без секретов.",
+  "practice_deliverable": "API Access Matrix + Security Acceptance Criteria"
+}

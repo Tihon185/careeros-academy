@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-data-quality-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "1",
+  "explanation": "NULL проверяется через IS NULL. Обычные сравнения с NULL дают UNKNOWN, а не TRUE.",
+  "pass_threshold": 1
+}

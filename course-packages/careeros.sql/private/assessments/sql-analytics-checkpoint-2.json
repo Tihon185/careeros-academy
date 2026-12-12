@@ -1,0 +1,7 @@
+{
+  "assessment_ref": "sql-analytics-checkpoint-2",
+  "kind": "single_choice",
+  "correct_option_id": "0",
+  "explanation": "Если значения сортировки одинаковы, дополнительный уникальный ключ задаёт стабильный порядок строк.",
+  "pass_threshold": 1
+}
