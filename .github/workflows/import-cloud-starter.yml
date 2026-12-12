@@ -123,6 +123,14 @@ jobs:
           if source == original:
               raise SystemExit("TypeScript patch made no changes.")
           path.write_text(source, encoding="utf-8")
+          config_path = Path("vite.config.ts")
+          config = config_path.read_text(encoding="utf-8")
+          old_config = "server:{port:5173}, build:"
+          new_config = "server:{port:5173}, worker:{format:'es'}, build:"
+          if config.count(old_config) != 1:
+              raise SystemExit("Expected Vite server/build configuration was not found exactly once.")
+          config_path.write_text(config.replace(old_config, new_config, 1), encoding="utf-8")
+          print("Configured Vite workers to use ES module output.")
           print("Applied explicit icon imports and SQL result state type.")
           PY
 
