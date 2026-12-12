@@ -15,7 +15,6 @@ concurrency:
 
 jobs:
   import-and-validate:
-    if: github.event.deleted == false
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -50,8 +49,10 @@ jobs:
           forbidden_suffixes = {".pem", ".key", ".p12", ".pfx"}
           with ZipFile(archive) as zf:
               members = zf.infolist()
-              if not members:
-                  raise SystemExit("Archive is empty.")
+              if not members or len(members) > 5000:
+                  raise SystemExit("Archive is empty or contains too many files.")
+              if sum(x.file_size for x in members) > 100 * 1024 * 1024:
+                  raise SystemExit("Archive exceeds the 100 MB unpacked size limit.")
               for info in members:
                   name = info.filename
                   p = PurePosixPath(name)
@@ -88,7 +89,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: npm
 
       - name: Install Python dependencies
         run: |
