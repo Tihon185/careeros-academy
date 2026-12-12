@@ -1,0 +1,71 @@
+name: CareerOS Academy CI
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "CareerOS_Academy_Cloud_Starter_v1.0.zip"
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+      - name: Compile backend
+        run: python -m compileall -q backend/app
+      - name: Run backend tests
+        env:
+          PYTHONPATH: backend
+        run: pytest -q backend/tests
+
+  frontend-and-sql-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install frontend and SQL runtime dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build frontend
+        run: npm run build
+      - name: Check SQL runner syntax
+        run: node --check backend/app/sql_runner.mjs
+      - name: Execute isolated PostgreSQL SQL runner smoke test
+        run: |
+          node --input-type=module <<'JS'
+          import { spawnSync } from 'node:child_process';
+          const payload = JSON.stringify({
+            datasetSql: "CREATE TABLE smoke_items(id integer PRIMARY KEY, label text); INSERT INTO smoke_items VALUES (1, 'ready'), (2, 'done');",
+            query: "SELECT id, label FROM smoke_items ORDER BY id"
+          });
+          const result = spawnSync('node', ['backend/app/sql_runner.mjs'], { input: payload, encoding: 'utf8' });
+          if (result.status !== 0) throw new Error(result.stderr || 'SQL runner exited non-zero');
+          const output = JSON.parse(result.stdout);
+          if (output.error || output.row_count !== 2 || output.rows[0][1] !== 'ready') {
+            throw new Error(`Unexpected SQL runner output: ${result.stdout}`);
+          }
+          console.log('PGlite SQL runner smoke test passed');
+          JS
+
+  docker-image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: careeros-academy:ci
