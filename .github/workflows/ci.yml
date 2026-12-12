@@ -3,8 +3,17 @@ name: CareerOS Academy CI
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - "CareerOS_Academy_Cloud_Starter_v1.0.zip"
+    paths:
+      - "backend/**"
+      - "frontend/**"
+      - "course-packages/**"
+      - "packages/**"
+      - "supabase/**"
+      - "Dockerfile"
+      - "package.json"
+      - "package-lock.json"
+      - "vite.config.ts"
+      - "tsconfig.json"
   pull_request:
     branches: [main]
 
