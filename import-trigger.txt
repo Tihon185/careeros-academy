@@ -1,1 +1,1 @@
-Re-run CareerOS Cloud Starter import after applying the TypeScript fixes discovered by the first CI run.
+Retry CareerOS import with Vite worker format set to ES modules.
