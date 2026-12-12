@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "CareerOS_Academy_Cloud_Starter_v1.0.zip"
+      - "import-trigger.txt"
 
 permissions:
   contents: write
@@ -88,7 +89,44 @@ jobs:
 
           shutil.rmtree(target)
           archive.unlink()
+          Path("import-trigger.txt").unlink(missing_ok=True)
           print("CareerOS source tree extracted successfully.")
+          PY
+
+
+      - name: Apply TypeScript fixes from first CI run
+        shell: bash
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          path = Path("frontend/src/components/CoursePlayer.tsx")
+          source = path.read_text(encoding="utf-8")
+          original = source
+
+          source, import_count = re.subn(
+              r"import \\{([^}]+)\\} from 'lucide-react';",
+              lambda m: "import {" + ",".join(
+                  sorted(set(m.group(1).split(",") + ["Brain", "Layers"]))
+              ) + "} from 'lucide-react';",
+              source,
+              count=1,
+          )
+          source, state_count = re.subn(
+              r"setResult\\(current=>current\\?\\.pending\\?",
+              "setResult((current: any)=>current?.pending?",
+              source,
+              count=1,
+          )
+          if import_count != 1 or state_count != 1:
+              raise SystemExit(
+                  f"Expected one import and one SQL result setter; got import={import_count}, setter={state_count}"
+              )
+          if source == original:
+              raise SystemExit("TypeScript patch made no changes.")
+          path.write_text(source, encoding="utf-8")
+          print("Applied explicit icon imports and SQL result state type.")
           PY
 
       - name: Set up Node
