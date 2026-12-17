@@ -401,7 +401,7 @@ async function signInAsStudent(page) {
 }
 
 async function openRequirementsCourse(page) {
-  await page.getByRole('button', { name: 'Мои курсы' }).click();
+  await page.locator('.sidebar .nav-item').nth(1).click();
   await expect(page.getByRole('heading', { name: 'Мои курсы' })).toBeVisible();
   await page.getByRole('button', { name: /Requirements Engineering/ }).click();
   await expect(page.getByRole('heading', { name: 'Requirements Engineering' })).toBeVisible();
@@ -440,7 +440,7 @@ test('student completes interactive lessons, SQL/BPMN labs and final exam', asyn
   await expect(secondLessonRow).toBeDisabled();
   await firstLessonRow.click();
 
-  await expect(page.getByRole('heading', { name: 'Discovery и problem framing' })).toBeVisible();
+  await expect(page.locator('.lesson-title-area h1')).toHaveText('Discovery и problem framing');
   expect(JSON.stringify(harness.state.lastLessonPayload)).not.toMatch(/correct_option_id|correct_option_ids|correct_pairs|correct_order_ids/);
 
   await page.locator('#block-mission-brief').getByRole('button', { name: /Прочитал/ }).click();
@@ -565,15 +565,11 @@ test('dashboard, roadmap and lesson view fit desktop, tablet and mobile widths',
     dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
     expect(dimensions.scroll, 'course roadmap overflows at ' + viewport.width + 'px').toBeLessThanOrEqual(dimensions.client + 2);
 
-    if (viewport.width !== 390) {
-      await page.locator('.lesson-row').nth(0).click();
-      dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
-      expect(dimensions.scroll, 'lesson player overflows at ' + viewport.width + 'px').toBeLessThanOrEqual(dimensions.client + 2);
-      await page.locator('.lesson-sidebar').getByRole('button', { name: /К программе курса/ }).click();
-    } else {
-      await expect(page.locator('.lesson-row').nth(0)).toBeEnabled();
-    }
-    await page.locator('.sidebar').getByRole('button', { name: /Обзор/ }).click();
+    await page.locator('.lesson-row').nth(0).click();
+    dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
+    expect(dimensions.scroll, 'lesson player overflows at ' + viewport.width + 'px').toBeLessThanOrEqual(dimensions.client + 2);
+    await page.locator('.lesson-sidebar').getByRole('button', { name: /К программе курса/ }).click();
+    await page.locator('.sidebar .nav-item').nth(0).click();
   }
   expect(harness.state.unknownApiRequests).toEqual([]);
 });

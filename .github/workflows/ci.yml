@@ -71,8 +71,8 @@ jobs:
         with:
           name: careeros-learner-e2e-results
           path: |
-            test-results/
-            playwright-report/
+            tests/e2e/test-results/
+            tests/e2e/playwright-report/
           if-no-files-found: ignore
       - name: Check SQL runner syntax
         run: node --check backend/app/sql_runner.mjs
