@@ -49,62 +49,45 @@ Course text and lesson definitions live in `course-packages/` and packaged ZIPs 
 - `render.yaml` — always-on Starter service blueprint.
 - `render-free.yaml` — free preview blueprint (cold starts; not production).
 
-## Local development (Windows, without Docker)
+## Local development on Windows (without Docker)
 
-Use this mode for the first real launch on your PC. It runs Vite and FastAPI in two terminals; Vite forwards API requests to FastAPI.
+The easiest option is the bundled launcher:
 
-### Prerequisites
+1. Install **Node.js 22 LTS** and **Python 3.12**.
+2. Double-click `run.bat` in the repository root.
+3. On the first run, it creates `.env` and opens it in Notepad. Fill in the four required Supabase/Owner values, save and close Notepad.
+4. Double-click `run.bat` again. It installs dependencies, opens separate backend/frontend console windows and launches `http://localhost:5173`.
 
-- Node.js 22 and npm 10 or newer.
-- Python 3.12.
-- A Supabase project with the migration from `supabase/migrations/0001_platform_core.sql` already applied.
+The launcher never overwrites an existing `.env`. It also refuses to start while example placeholders remain. Close the two service console windows to stop the application.
 
-### 1. Configure the local environment
+### Supabase setup required before the first full sign-in
 
-In the repository root, run:
-
-```powershell
-Copy-Item .env.example .env
-```
-
-Open `.env` and set the real values for `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` and `CAREEROS_OWNER_EMAIL`. Set `APP_URL=http://localhost:5173` and keep `ENVIRONMENT=development`.
+- Apply `supabase/migrations/0001_platform_core.sql` in the Supabase SQL Editor.
+- Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` and `CAREEROS_OWNER_EMAIL` in the root `.env`.
+- Set `APP_URL=http://localhost:5173` and keep `ENVIRONMENT=development`.
+- Add `http://localhost:5173/auth/callback` to Supabase Authentication → URL Configuration → Redirect URLs.
+- Create/confirm the Supabase Auth user whose email exactly matches `CAREEROS_OWNER_EMAIL`.
 
 The secret key belongs only in this root `.env` file. Do not put it in a `VITE_...` variable, frontend file, GitHub or chat. Python loads the root `.env` automatically; values already set in the terminal take precedence.
 
-In Supabase Authentication → URL Configuration, add `http://localhost:5173/auth/callback` to the allowed Redirect URLs. Create/confirm the Auth user whose email matches `CAREEROS_OWNER_EMAIL`.
+### Manual start (alternative)
 
-### 2. Start the backend
-
-Open the first PowerShell terminal in the repository root:
+Backend terminal:
 
 ```powershell
 py -3.12 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt
-uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000
 ```
 
-Keep this terminal open. The API should answer at `http://127.0.0.1:10000/api/health`.
-
-### 3. Start the frontend
-
-Open a second PowerShell terminal in the repository root:
+Frontend terminal:
 
 ```powershell
 npm install
 npm run dev
 ```
 
-Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to the backend on port 10000.
-
-If PowerShell blocks virtual-environment activation, run the venv Python directly instead:
-` .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt `
-then
-` .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000 `.
-
-### What must exist in Supabase
-
-The application is invitation-only. The first Owner account must already exist in Supabase Auth and its email must exactly match `CAREEROS_OWNER_EMAIL`. The migration, Auth email/password provider, and redirect URL must be configured before the complete sign-in and learning flow can work.
+Open `http://localhost:5173`. Vite forwards `/api/*` requests to FastAPI on port 10000.
 
 ## Cloud deployment
 

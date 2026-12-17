@@ -59,6 +59,15 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build frontend
         run: npm run build
+      - name: Package Windows launcher bundle
+        run: git archive --format=zip --output=careeros-academy-windows-launch.zip HEAD
+      - name: Upload Windows launcher bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: careeros-academy-windows-launch
+          path: careeros-academy-windows-launch.zip
+          if-no-files-found: error
+          retention-days: 7
       - name: Install Playwright test runner
         run: npm install --no-save --package-lock=false @playwright/test
       - name: Install Chromium for browser tests

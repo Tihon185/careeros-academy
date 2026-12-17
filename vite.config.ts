@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   server: {
     port: 5173,
+    strictPort: true,
     proxy: {
       '/api': {
         target: 'http://127.0.0.1:10000',
@@ -12,8 +13,8 @@ export default defineConfig({
       },
     },
   },
-  // The SQL editor runs PGlite inside a Web Worker. Prebundle it up-front so
-  // Vite does not restart the page when the worker first imports this package.
+  // Keep PGlite out of dependency optimization: Vite must preserve its .wasm
+  // and .data asset URLs for the browser SQL Worker.
   optimizeDeps: {
     exclude: ['@electric-sql/pglite'],
   },
