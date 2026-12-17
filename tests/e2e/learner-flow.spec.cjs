@@ -538,7 +538,7 @@ test('student completes interactive lessons, SQL/BPMN labs and final exam', asyn
   await expect(page.locator('.exam-banner').getByRole('button', { name: 'Начать экзамен' })).toBeEnabled();
 
   await page.locator('.exam-banner').getByRole('button', { name: 'Начать экзамен' }).click();
-  await expect(page.getByRole('heading', { name: 'Итоговая проверка' })).toBeVisible();
+  await expect(page.locator('.exam-modal').getByRole('heading', { name: 'Итоговая проверка' })).toBeVisible();
   await page.locator('.exam-question').nth(0).getByRole('button', { name: 'Цель и критерий успеха' }).click();
   await page.locator('.exam-question').nth(1).getByRole('button', { name: 'Сопоставить несколько источников свидетельств' }).click();
   await page.getByRole('button', { name: 'Отправить экзамен' }).click();
