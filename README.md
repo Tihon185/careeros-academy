@@ -49,28 +49,62 @@ Course text and lesson definitions live in `course-packages/` and packaged ZIPs 
 - `render.yaml` — always-on Starter service blueprint.
 - `render-free.yaml` — free preview blueprint (cold starts; not production).
 
-## Local development (optional)
+## Local development (Windows, without Docker)
 
-The deployed product does not require Python on a student's computer. Python is needed only if a developer chooses to run the backend locally.
+Use this mode for the first real launch on your PC. It runs Vite and FastAPI in two terminals; Vite forwards API requests to FastAPI.
 
-### Backend
+### Prerequisites
 
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r backend/requirements.txt -r backend/requirements-dev.txt
-PYTHONPATH=backend uvicorn app.main:app --reload --app-dir backend
+- Node.js 22 and npm 10 or newer.
+- Python 3.12.
+- A Supabase project with the migration from `supabase/migrations/0001_platform_core.sql` already applied.
+
+### 1. Configure the local environment
+
+In the repository root, run:
+
+```powershell
+Copy-Item .env.example .env
 ```
 
-### Frontend
+Open `.env` and set the real values for `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` and `CAREEROS_OWNER_EMAIL`. Set `APP_URL=http://localhost:5173` and keep `ENVIRONMENT=development`.
 
-```bash
+The secret key belongs only in this root `.env` file. Do not put it in a `VITE_...` variable, frontend file, GitHub or chat. Python loads the root `.env` automatically; values already set in the terminal take precedence.
+
+In Supabase Authentication → URL Configuration, add `http://localhost:5173/auth/callback` to the allowed Redirect URLs. Create/confirm the Auth user whose email matches `CAREEROS_OWNER_EMAIL`.
+
+### 2. Start the backend
+
+Open the first PowerShell terminal in the repository root:
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt
+uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000
+```
+
+Keep this terminal open. The API should answer at `http://127.0.0.1:10000/api/health`.
+
+### 3. Start the frontend
+
+Open a second PowerShell terminal in the repository root:
+
+```powershell
 npm install
 npm run dev
 ```
 
-For the combined Docker deployment, the frontend is built and served by the FastAPI container; no separate frontend service is required.
+Open `http://localhost:5173` in your browser. Vite proxies `/api/*` requests to the backend on port 10000.
+
+If PowerShell blocks virtual-environment activation, run the venv Python directly instead:
+` .\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt -r backend/requirements-dev.txt `
+then
+` .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000 `.
+
+### What must exist in Supabase
+
+The application is invitation-only. The first Owner account must already exist in Supabase Auth and its email must exactly match `CAREEROS_OWNER_EMAIL`. The migration, Auth email/password provider, and redirect URL must be configured before the complete sign-in and learning flow can work.
 
 ## Cloud deployment
 
@@ -131,7 +165,7 @@ The source bundle has been checked with:
 - All 40 recap blocks now contain three complete, concise takeaways; the duplicated legacy `lesson.recap` arrays are synchronised.
 - SQL sandbox concurrency: at most two isolated PostgreSQL runner processes per API process; excess requests receive HTTP 429 after the queue timeout.
 
-The full Vite type-check/production bundle and Docker image have **not** been built in this environment because `registry.npmjs.org` DNS resolution failed (`EAI_AGAIN`) and Docker is unavailable here. The GitHub Actions workflow and Render Docker build perform those checks after the repository is pushed to an environment with npm registry access. A `package-lock.json` also remains to be generated and committed from an environment with npm registry access. Do not treat this release as production-deployed until those remote checks pass and the Supabase/Render smoke tests are completed.
+The production Vite build, Docker image build and Chromium learner journey passed in GitHub Actions run [50049970162](https://github.com/Tihon185/careeros-academy/actions/runs/50049970162) on commit `4e1d6acf032bf719668d1a9a0c5045f592c71441`. The branch received a documentation-only commit after that run; the local-development launch adjustments are being validated by CI separately. A `package-lock.json` is not committed yet, so local `npm install` resolves dependencies from `package.json`. This does not mean the service is deployed: live Supabase configuration and hosting smoke tests remain release gates.
 
 ## Product requirements baseline
 
