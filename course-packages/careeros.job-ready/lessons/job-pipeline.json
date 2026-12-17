@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Professional fit and legal work eligibility are separate filters. Check contract type, location, language and work authorisation before investing in an application.",
-          "Review the search funnel weekly: qualified roles, applications, replies, screenings and interviews. Compare BA and SA tracks to find where conversion drops.",
-          "Give every active application a next action and date. Use one reasonable follow-up, then close or archive stale applications instead of leaving them unresolved."
+          "Профессиональное соответствие и право на работу — разные фильтры. Проверь тип договора, локацию, язык и work authorisation до отклика.",
+          "Еженедельно анализируй воронку: подходящие вакансии, отклики, ответы, screening и интервью. Сравни BA и SA направления, чтобы найти этап потери конверсии.",
+          "Для каждого активного отклика назначь следующее действие и дату. Сделай один разумный follow-up, затем закрой или архивируй устаревшие заявки."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Professional fit and legal work eligibility are separate filters. Check contract type, location, language and work authorisation before investing in an application.",
-    "Review the search funnel weekly: qualified roles, applications, replies, screenings and interviews. Compare BA and SA tracks to find where conversion drops.",
-    "Give every active application a next action and date. Use one reasonable follow-up, then close or archive stale applications instead of leaving them unresolved."
+    "Профессиональное соответствие и право на работу — разные фильтры. Проверь тип договора, локацию, язык и work authorisation до отклика.",
+    "Еженедельно анализируй воронку: подходящие вакансии, отклики, ответы, screening и интервью. Сравни BA и SA направления, чтобы найти этап потери конверсии.",
+    "Для каждого активного отклика назначь следующее действие и дату. Сделай один разумный follow-up, затем закрой или архивируй устаревшие заявки."
   ],
   "glossary_ref": "job-pipeline-glossary"
 }

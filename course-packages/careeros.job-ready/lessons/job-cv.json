@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Tailor the order and emphasis of your CV to BA or SA roles without changing facts or overstating responsibility.",
-          "Describe projects through concrete work products and scope: problem statements, stories, BPMN, API inventories or data models. State your actual contribution.",
-          "Be ready to explain every CV claim: the input, your options, decision, validation and result. Remove or rephrase anything you cannot support."
+          "Адаптируй порядок и акценты CV под BA или SA роль, не меняя факты и не преувеличивая свою ответственность.",
+          "Описывай проекты через конкретные артефакты и scope: problem statement, stories, BPMN, API inventory или модель данных. Указывай личный вклад.",
+          "Будь готов объяснить каждый тезис CV: исходные данные, варианты, решение, проверка и результат. Удали или переформулируй то, что не можешь подтвердить."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Tailor the order and emphasis of your CV to BA or SA roles without changing facts or overstating responsibility.",
-    "Describe projects through concrete work products and scope: problem statements, stories, BPMN, API inventories or data models. State your actual contribution.",
-    "Be ready to explain every CV claim: the input, your options, decision, validation and result. Remove or rephrase anything you cannot support."
+    "Адаптируй порядок и акценты CV под BA или SA роль, не меняя факты и не преувеличивая свою ответственность.",
+    "Описывай проекты через конкретные артефакты и scope: problem statement, stories, BPMN, API inventory или модель данных. Указывай личный вклад.",
+    "Будь готов объяснить каждый тезис CV: исходные данные, варианты, решение, проверка и результат. Удали или переформулируй то, что не можешь подтвердить."
   ],
   "glossary_ref": "job-cv-glossary"
 }

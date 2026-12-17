@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Define acceptance criteria for normal, error, boundary and retry scenarios. Use concrete examples or Given/When/Then to make expected behaviour testable.",
-          "Compare options by value, cost, risk, compatibility and time. State the MVP choice, deferred scope and evidence that would make you revisit it.",
-          "End with a structured summary: goal, assumptions, decision, scenarios, data/API, risks, MVP and open questions. Adapt when the interviewer changes a constraint."
+          "Определи acceptance criteria для нормального сценария, ошибок, границ и повторов. Используй конкретные примеры или Given/When/Then для проверяемого поведения.",
+          "Сравни варианты по ценности, стоимости, риску, совместимости и срокам. Обозначь MVP, отложенный scope и данные, при которых решение стоит пересмотреть.",
+          "Заверши структурированным итогом: цель, допущения, решение, сценарии, данные/API, риски, MVP и открытые вопросы. Адаптируй ответ при изменении условий."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Define acceptance criteria for normal, error, boundary and retry scenarios. Use concrete examples or Given/When/Then to make expected behaviour testable.",
-    "Compare options by value, cost, risk, compatibility and time. State the MVP choice, deferred scope and evidence that would make you revisit it.",
-    "End with a structured summary: goal, assumptions, decision, scenarios, data/API, risks, MVP and open questions. Adapt when the interviewer changes a constraint."
+    "Определи acceptance criteria для нормального сценария, ошибок, границ и повторов. Используй конкретные примеры или Given/When/Then для проверяемого поведения.",
+    "Сравни варианты по ценности, стоимости, риску, совместимости и срокам. Обозначь MVP, отложенный scope и данные, при которых решение стоит пересмотреть.",
+    "Заверши структурированным итогом: цель, допущения, решение, сценарии, данные/API, риски, MVP и открытые вопросы. Адаптируй ответ при изменении условий."
   ],
   "glossary_ref": "job-technical-interview-glossary"
 }

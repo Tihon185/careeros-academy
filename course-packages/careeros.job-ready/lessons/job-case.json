@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Timebox an interview case. Clarify the goal, map the current process, propose a target, assess risks and finish with metrics and validation rather than modelling everything.",
-          "Prioritise unknowns that could change the solution, such as a mandatory SLA, legal constraint or authoritative data source. Record lower-impact questions for later.",
-          "Explain cause and effect behind each recommendation. Summarise what you learned and how it supports the next decision instead of listing tools."
+          "Ограничь кейс по времени. Уточни цель, опиши текущий процесс, предложи целевой вариант, оцени риски и заверши метриками и проверкой.",
+          "Приоритизируй неизвестные, которые могут изменить решение: обязательный SLA, юридическое ограничение или авторитетный источник данных. Остальные вопросы зафиксируй отдельно.",
+          "Объясняй причинно-следственную связь каждой рекомендации. Подводи итог, какие факты получены и как они влияют на следующее решение, вместо перечня инструментов."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Timebox an interview case. Clarify the goal, map the current process, propose a target, assess risks and finish with metrics and validation rather than modelling everything.",
-    "Prioritise unknowns that could change the solution, such as a mandatory SLA, legal constraint or authoritative data source. Record lower-impact questions for later.",
-    "Explain cause and effect behind each recommendation. Summarise what you learned and how it supports the next decision instead of listing tools."
+    "Ограничь кейс по времени. Уточни цель, опиши текущий процесс, предложи целевой вариант, оцени риски и заверши метриками и проверкой.",
+    "Приоритизируй неизвестные, которые могут изменить решение: обязательный SLA, юридическое ограничение или авторитетный источник данных. Остальные вопросы зафиксируй отдельно.",
+    "Объясняй причинно-следственную связь каждой рекомендации. Подводи итог, какие факты получены и как они влияют на следующее решение, вместо перечня инструментов."
   ],
   "glossary_ref": "job-case-glossary"
 }

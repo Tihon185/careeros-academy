@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Check work authorisation, contract, location and language separately from technical fit. Do not assume a vacancy includes relocation or document support.",
-          "Map each vacancy requirement to truthful evidence in your projects, skills and artefacts. Adapt emphasis in the CV without keyword stuffing or unsupported claims.",
-          "Track role, company, source, requirements, eligibility, CV version, status and follow-up. Measure stage conversion to identify where the search process needs work."
+          "Проверяй work authorisation, договор, локацию и язык отдельно от технического соответствия. Не считай, что вакансия предусматривает релокацию или помощь с документами.",
+          "Свяжи каждое требование вакансии с подтверждаемым опытом, навыком или артефактом. Меняй акценты CV без keyword stuffing и неподтверждённых заявлений.",
+          "Веди учёт роли, компании, источника, требований, eligibility, версии CV, статуса и follow-up. Анализируй конверсию этапов и находи слабое место поиска."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Check work authorisation, contract, location and language separately from technical fit. Do not assume a vacancy includes relocation or document support.",
-    "Map each vacancy requirement to truthful evidence in your projects, skills and artefacts. Adapt emphasis in the CV without keyword stuffing or unsupported claims.",
-    "Track role, company, source, requirements, eligibility, CV version, status and follow-up. Measure stage conversion to identify where the search process needs work."
+    "Проверяй work authorisation, договор, локацию и язык отдельно от технического соответствия. Не считай, что вакансия предусматривает релокацию или помощь с документами.",
+    "Свяжи каждое требование вакансии с подтверждаемым опытом, навыком или артефактом. Меняй акценты CV без keyword stuffing и неподтверждённых заявлений.",
+    "Веди учёт роли, компании, источника, требований, eligibility, версии CV, статуса и follow-up. Анализируй конверсию этапов и находи слабое место поиска."
   ],
   "glossary_ref": "job-vacancy-analysis-glossary"
 }
