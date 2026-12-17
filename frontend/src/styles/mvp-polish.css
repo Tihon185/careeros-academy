@@ -196,3 +196,24 @@
     max-width: 100%;
   }
 }
+
+
+/* Keep the compact top bar within the content track on phones. */
+@media (max-width: 560px) {
+  .topbar {
+    justify-content: flex-end;
+    padding-inline: 12px;
+    min-width: 0;
+  }
+  .breadcrumb {
+    display: none;
+  }
+  .topbar-actions {
+    min-width: 0;
+    gap: 7px;
+  }
+  .search-box {
+    width: 120px;
+    min-width: 0;
+  }
+}

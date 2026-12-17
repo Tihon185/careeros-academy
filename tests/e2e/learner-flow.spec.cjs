@@ -490,6 +490,8 @@ test('student completes interactive lessons, SQL/BPMN labs and final exam', asyn
   await expect(practice.getByText(/Сильное решение отделяет проблему/)).toBeVisible();
 
   const sql = page.locator('#block-sql-practice');
+  await sql.getByRole('button', { name: 'Подключить БД' }).click();
+  await expect(sql.getByText('Учебная PostgreSQL база готова')).toBeVisible();
   await sql.locator('textarea.sql-editor').fill('SELECT id, name FROM students ORDER BY id;');
   await sql.getByRole('button', { name: /Run query/ }).click();
   await expect(sql.getByText('Expected result')).toBeVisible({ timeout: 20_000 });
@@ -566,8 +568,28 @@ test('dashboard, roadmap and lesson view fit desktop, tablet and mobile widths',
     expect(dimensions.scroll, 'course roadmap overflows at ' + viewport.width + 'px').toBeLessThanOrEqual(dimensions.client + 2);
 
     await page.locator('.lesson-row').nth(0).click();
-    dimensions = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
-    expect(dimensions.scroll, 'lesson player overflows at ' + viewport.width + 'px').toBeLessThanOrEqual(dimensions.client + 2);
+    dimensions = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+      offenders: [...document.querySelectorAll('body *')].map((el) => {
+        const rect = el.getBoundingClientRect();
+        return {
+          tag: el.tagName,
+          id: el.id,
+          className: typeof el.className === 'string' ? el.className : '',
+          left: Math.round(rect.left),
+          right: Math.round(rect.right),
+          width: Math.round(rect.width),
+          scrollWidth: el.scrollWidth,
+          clientWidth: el.clientWidth,
+        };
+      }).filter((el) => el.right > window.innerWidth + 1 || el.left < -1 || el.scrollWidth > el.clientWidth + 12)
+        .sort((a, b) => b.right - a.right).slice(0, 15),
+    }));
+    expect(
+      dimensions.scroll,
+      'lesson player overflows at ' + viewport.width + 'px: ' + JSON.stringify(dimensions.offenders),
+    ).toBeLessThanOrEqual(dimensions.client + 2);
     await page.locator('.lesson-sidebar').getByRole('button', { name: /К программе курса/ }).click();
     await page.locator('.sidebar .nav-item').nth(0).click();
   }
