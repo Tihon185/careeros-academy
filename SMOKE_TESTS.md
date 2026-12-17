@@ -85,4 +85,6 @@ The GitHub Actions browser suite runs the React application in Chromium against 
 - BPMN Modeler initialisation, XML export and mocked structural validation.
 - Final exam availability and submission, plus responsive overflow checks at 1440, 1024, 768 and 390 CSS pixels.
 
-These are browser integration tests with mocked network dependencies. They do **not** prove live Supabase Auth, SMTP invitations, database persistence, RLS or production deployment. Keep sections A–H above pending until the same scenarios pass against a separate staging Supabase project and deployed staging URL.
+Latest automated run: **3/3 Playwright tests passed** on commit `4e1d6acf032bf719668d1a9a0c5045f592c71441` (GitHub Actions run 50049970162). The actual SQL Worker loaded PGlite, ran the sample SELECT and received the grader result. The BPMN Modeler initialised and exported XML. All four viewport checks passed without horizontal overflow.
+
+These are browser integration tests with mocked network dependencies. They do **not** prove live Supabase Auth, SMTP invitation delivery, real PostgreSQL persistence, RLS or production deployment. Notes/progress reload in this suite use deterministic in-memory fixtures. Keep sections A–H above pending until the same scenarios pass against a separate staging Supabase project and deployed staging URL.
