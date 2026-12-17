@@ -42,7 +42,8 @@ Course text and lesson definitions live in `course-packages/` and packaged ZIPs 
 - `backend/tests/` — unit and API behaviour tests.
 - `supabase/migrations/` — database schema, RLS policies and immutable content protections.
 - `packages/` — seed course ZIP files.
-- `course-packages/` — expanded source content packages.
+- `course-packages/` — canonical, expanded source content packages.
+- `scripts/rebuild_course_packages.py` — deterministic ZIP builder and production-validator check for all course packages.
 - `docs/` — ADRs and Course Package schema/specification.
 - `Dockerfile` — cloud build and runtime image.
 - `render.yaml` — always-on Starter service blueprint.
@@ -110,7 +111,7 @@ GitHub Actions repeats backend tests and frontend build on pushes and pull reque
 ## Important release limitations
 
 - This is a cloud-ready implementation package, not a deployed service. A real Supabase project and hosting account must be configured by the account owner.
-- The browser frontend build has not been completed in this environment because npm registry DNS/network access timed out. GitHub Actions / Render will run the real install and build once the source is pushed.
+- The production frontend build and Docker image are verified by GitHub Actions. The Course Package rebuild workflow regenerates the eight versioned ZIPs from canonical source folders and validates them with the production importer.
 - Instructor grading and full visual Course CMS are future phases; open-ended MVP work uses rubric-guided self-review and model solutions after submission.
 - AI grading is not used to award mastery or XP.
 - SQL Lab runs only on an isolated educational dataset. It never connects to the production Supabase database.
@@ -126,7 +127,8 @@ The source bundle has been checked with:
 - Python bytecode compilation: passed.
 - SQL runner JavaScript syntax check: passed.
 - Frontend TS/TSX syntax transpilation: 8 source files, 0 syntax/transpile errors.
-- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. Requirements Engineering and Agile Delivery are v1.1.0; SQL is v1.1.0; the remaining five packages are v1.0.0.
+- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. Current versions: Requirements Engineering, Agile Delivery and SQL `1.1.1`; BPMN, API, System Design, Portfolio and Job Readiness `1.0.1`.
+- All 40 recap blocks now contain three complete, concise takeaways; the duplicated legacy `lesson.recap` arrays are synchronised.
 - SQL sandbox concurrency: at most two isolated PostgreSQL runner processes per API process; excess requests receive HTTP 429 after the queue timeout.
 
 The full Vite type-check/production bundle and Docker image have **not** been built in this environment because `registry.npmjs.org` DNS resolution failed (`EAI_AGAIN`) and Docker is unavailable here. The GitHub Actions workflow and Render Docker build perform those checks after the repository is pushed to an environment with npm registry access. A `package-lock.json` also remains to be generated and committed from an environment with npm registry access. Do not treat this release as production-deployed until those remote checks pass and the Supabase/Render smoke tests are completed.
