@@ -240,9 +240,9 @@
     }
   ],
   "recap": [
-    "Учитывай rate limits и abuse cases: Для login, password reset, OTP, поиска и дорогих операций определяй ограничения частоты, окна, ключ группировки и реакцию на превышение. Rate limit может зависеть от пользователя, IP, API key или endpoint. Не проектируй одну глобальную квот",
-    "Встрой security в acceptance criteria: Для каждого сценария сформулируй allow и deny cases: действующий token с нужным scope, просроченный token, отсутствующий permission, чужой resource ID, отозванная сессия и повторный запрос. Критерий должен задавать наблюдаемое поведение, а ",
-    "Зафиксируй ответственность и данные: Определи владельца authentication provider, кто управляет ролями, где хранятся секреты, как отзывается доступ и кто реагирует на инцидент. В документации укажи классификацию данных, минимально необходимый объём ответа, логирование без секре"
+    "Set rate limits for sensitive or expensive actions such as login, password reset, OTP and search. Define the window, grouping key and response to excess traffic.",
+    "Specify both allow and deny cases: valid scope, expired token, missing permission, foreign resource ID, revoked session and replay. Tests must verify observable outcomes.",
+    "Document ownership of the identity provider, role lifecycle, secret storage, access revocation and incident response. Return and log only the data each flow needs."
   ],
   "glossary_ref": "api-security-auth-glossary"
 }

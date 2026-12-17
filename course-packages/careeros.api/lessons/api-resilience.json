@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Наблюдаемость помогает отличить бизнес-ошибку от технической: Для интеграции нужны correlation id, структурированные логи, метрики latency/error rate/timeout, tracing и понятные alert thresholds. В аналитическом артефакте укажи, как поддержка найдёт конкретный запрос, какие данные нельзя логировать и ",
-    "Кейс: внешний сервис недоступен: Если провайдер уведомлений временно не отвечает, система может поставить сообщение в очередь и повторить позже. Если же сервис проверки платежа недоступен, бизнес может быть вынужден приостановить оформление, а не считать платёж успешным. О",
-    "Backoff не заменяет верхнюю границу: Экспоненциальная задержка снижает частоту повторов, а jitter помогает не синхронизировать множество клиентов. Но обязательны max attempts, overall deadline и классификация ошибок. Для 4xx повтор обычно бессмысленен без изменения запроса, дл"
+    "Use correlation IDs, structured logs, latency and error metrics, traces and alert thresholds to diagnose integrations. Never log secrets or unnecessary personal data.",
+    "Choose fallback by business consequence: notifications may queue for retry, while an unavailable payment check must not be treated as a successful payment.",
+    "Combine exponential backoff and jitter with maximum attempts, an overall deadline and error classification. Retrying deterministic 4xx responses rarely helps."
   ],
   "glossary_ref": "api-resilience-glossary"
 }

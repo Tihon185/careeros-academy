@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "State model выявляет недопустимые переходы: Перечисли состояния сущности, событие перехода, guard condition, действие и конечное состояние. Для заказа Draft → Submitted может требовать заполненные обязательные поля, а Submitted → Cancelled — проверку статуса оплаты. Отдельно опиши по",
-    "Кейс: удаление упражнения из каталога: Пользователь уже использовал упражнение в истории тренировок. Если удалить запись упражнения физически, исторические тренировки могут потерять смысл или нарушить FK. Возможны soft delete, архивирование, snapshot названия в записи подхода ил",
-    "Проверь модель на аномалии обновления: Если адрес клиента повторяется в каждой записи заказа, изменение адреса требует обновить много строк и может оставить противоречивые значения. Если вынести адрес в таблицу клиента, появится другая проблема: исторический заказ может должен с"
+    "Model entity states, events, guards, actions and valid outcomes. Define conditions for transitions such as Submitted to Cancelled, including payment checks.",
+    "When a record is referenced by history, physical deletion may destroy meaning or break relations. Consider archiving or storing a historical snapshot.",
+    "Normalize repeated facts to prevent update anomalies, but preserve snapshots when historical values must remain true even after the source changes."
   ],
   "glossary_ref": "sys-data-glossary"
 }

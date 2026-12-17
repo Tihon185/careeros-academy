@@ -240,9 +240,9 @@
     }
   ],
   "recap": [
-    "События могут приходить не по порядку: Событие payment.succeeded может прийти после payment.refunded или после более нового status update. Используй sequence/version, occurred_at и актуальный запрос состояния, если контракт это допускает. Не делай timestamp единственным правилом",
-    "Нужна наблюдаемость полного цикла: Логируй correlation ID, event ID, источник, время приёма, результат проверки подписи, попытки, состояние обработки и причину отказа. Секреты и полные чувствительные payloads в лог не попадают. Метрики: delivery lag, retry rate, duplicate ra",
-    "Согласуй операционную процедуру: Зафиксируй replay безопасно ли повторно обработать событие, кто может запустить replay, как проверяется результат, сколько хранятся event records и как расследуются расхождения. Для финансового события нужен reconciliation process: сверка л"
+    "Webhook events can arrive late or out of order. Use event versions or sequence data and consult the authoritative resource state when the contract allows it.",
+    "Track each delivery with correlation and event IDs, signature result, receive time, attempts, processing state and failure reason. Keep secrets and sensitive payloads out of logs.",
+    "Define who can replay events, how replay safety is checked, how long event records are retained and how reconciliation resolves mismatches."
   ],
   "glossary_ref": "api-webhooks-retries-glossary"
 }

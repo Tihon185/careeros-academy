@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Ошибки должны быть частью сценария: Статус HTTP сообщает класс результата, но сам по себе редко объясняет бизнес-причину. Контракт ошибки должен включать стабильный code, понятное message и при необходимости details или correlation id. Клиенту важно отличать неверные данные, ",
-    "Кейс: повтор POST после тайм-аута: Клиент отправил POST /orders, сервер создал заказ, но ответ не дошёл. Клиент повторил запрос и получил второй заказ. Решение начинается с определения семантики: операция должна быть идемпотентной по ключу запроса или клиент должен уметь узн",
-    "Не выводи бизнес-статус только из HTTP-кода: HTTP 202 означает, что запрос принят к обработке, но сама бизнес-операция ещё может выполняться. Для асинхронной операции укажи идентификатор job/resource, способ получить статус, допустимые состояния и срок хранения результата. HTTP 200 не"
+    "Make error responses actionable with a stable code, safe message and optional details or correlation ID. Distinguish invalid input, denied access, conflict and service failure.",
+    "A timeout does not prove that a POST failed. Define idempotency keys and deduplication behaviour so retrying create or payment operations cannot duplicate work.",
+    "HTTP 202 means accepted, not completed. Return a job or resource ID and document status lookup, lifecycle states and result retention for asynchronous operations."
   ],
   "glossary_ref": "api-semantics-glossary"
 }

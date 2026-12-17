@@ -240,9 +240,9 @@
     }
   ],
   "recap": [
-    "Обработай terminal и exceptional states: Завершённые состояния обычно не должны возвращаться в активный цикл без отдельного бизнес-сценария. Cancelled, Rejected и Expired могут быть terminal, но различаться причиной и последствиями. Отдельно опиши timeout, manual review, failed pa",
-    "Свяжи модель состояний с данными и API: Если API возвращает status, контракт должен перечислять возможные значения и правила переходов, а не только строковый тип. Модель данных должна хранить достаточно для аудита: текущий state, время, источник перехода и при необходимости истор",
-    "Проверь полноту через таблицу переходов: Составь таблицу current state × event/command → guard → action → next state. Для каждого состояния проверь входящие и исходящие переходы, недопустимые команды, повтор события и восстановление после ошибки. Затем сопоставь таблицу с диаграмм"
+    "Define terminal and exceptional states explicitly. Cancelled, Rejected and Expired may be final, while timeout or manual review can require separate recovery paths.",
+    "If an API exposes status, document allowed values and transitions. Persist enough history to identify when, why and from which source a state changed.",
+    "Use a transition table: current state, event, guard, action and next state. Test invalid commands, duplicate events and recovery after failures."
   ],
   "glossary_ref": "sys-state-glossary"
 }

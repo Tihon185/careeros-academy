@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Повтор запроса требует анализа идемпотентности: Сетевой тайм-аут не всегда означает, что операция не выполнилась: сервер мог сохранить данные, а ответ потерялся. Повтор платежа или создания заказа способен породить дубликат. В sequence diagram покажи request identifier или idempotency ke",
-    "Кейс: двойное нажатие на кнопку сохранения: Пользователь дважды нажимает «Сохранить», потому что интерфейс не показал быстрый отклик. Если backend безусловно создаёт новую запись на каждый POST, появятся дубликаты. В sequence diagram покажи UI, API, доменный сервис и хранилище; добав",
-    "Указывай границу ответственности за валидацию: Клиент может проверить обязательность поля для удобства, но сервер повторно проверяет правила, потому что запрос может прийти напрямую или из старой версии приложения. Доменный сервис применяет бизнес-правила, база данных защищает инвариант"
+    "Show request IDs or idempotency keys when a response may be lost after the server commits. A retry must not create a duplicate order or payment.",
+    "For double-click or retry scenarios, show UI feedback and server-side deduplication. Model the UI, API, domain service and storage responsibilities separately.",
+    "Client validation improves usability, but the server must enforce rules. The domain service applies business logic and the database protects critical invariants."
   ],
   "glossary_ref": "sys-sequence-glossary"
 }
