@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sys-context-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sys-context-micro-check",
+      "payload": {
+        "statement": "System context diagram показывает систему, внешних участников и взаимодействия, но не детализирует внутреннюю реализацию компонентов.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-context-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Отметь, где проходят персональные данные, токены, платёжные сведения и административные операции. Границы доверия помогают увидеть, где нужны authentication, authorization, consent, audit и минимизация данных. Это ещё не threat model, но context diagram показывает места, где нужно задавать вопросы безопасности.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "sys-context-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Какой вопрос является главным для system context diagram?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Какие методы есть у каждого класса?"
+          },
+          {
+            "id": "1",
+            "text": "Где граница системы и с кем она взаимодействует?"
+          },
+          {
+            "id": "2",
+            "text": "Как расположены кнопки на экране?"
+          },
+          {
+            "id": "3",
+            "text": "Какие SQL-индексы нужно создать?"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sys-context-checkpoint-1"
     },
     {
       "id": "sys-context-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Для Amp внешними участниками могут быть пользователь, сервис push-уведомлений и магазин приложений. Контекст не должен изображать внутренние классы приложения.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sys-context-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Какой вопрос является главным для system context diagram?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Какие методы есть у каждого класса?"
-          },
-          {
-            "id": "1",
-            "text": "Где граница системы и с кем она взаимодействует?"
-          },
-          {
-            "id": "2",
-            "text": "Как расположены кнопки на экране?"
-          },
-          {
-            "id": "3",
-            "text": "Какие SQL-индексы нужно создать?"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sys-context-checkpoint-1"
     },
     {
       "id": "sys-context-b14",

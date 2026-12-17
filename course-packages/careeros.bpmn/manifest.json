@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.bpmn",
-  "package_version": "1.0.1",
+  "package_version": "1.0.2",
   "locale": "ru-RU",
   "course": {
     "id": "bpmn",
@@ -34,7 +34,8 @@
       "recap",
       "rich_text",
       "single_choice",
-      "worked_example"
+      "worked_example",
+      "true_false"
     ]
   },
   "modules": [
@@ -366,6 +367,31 @@
     {
       "id": "bpmn-final-exam",
       "path": "private/assessments/bpmn-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-collab-micro-check",
+      "path": "private/assessments/bpmn-collab-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-events-micro-check",
+      "path": "private/assessments/bpmn-events-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-improve-micro-check",
+      "path": "private/assessments/bpmn-improve-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-subprocess-micro-check",
+      "path": "private/assessments/bpmn-subprocess-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-kpi-micro-check",
+      "path": "private/assessments/bpmn-kpi-micro-check.json",
       "kind": "assessment"
     }
   ]

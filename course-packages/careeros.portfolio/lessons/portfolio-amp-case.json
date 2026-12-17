@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "portfolio-amp-case-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "portfolio-amp-case-micro-check",
+      "payload": {
+        "statement": "Для самостоятельного продукта без подтверждённых метрик роста корректно обозначать гипотезы и только те результаты, которые действительно проверены.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "portfolio-amp-case-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Если у тебя нет реальных пользователей и аналитики, не придумывай рост retention или экономию времени. Вместо этого укажи проведённые проверки: тестовые сценарии, ручная валидация, проверки API, SQL queries, feedback от конкретного тестирования — только если оно действительно было. Отдельно укажи proposed success metrics, которые следовало бы измерять после запуска.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "portfolio-amp-case-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "В самостоятельном MVP нет подтверждённых данных о росте retention. Как корректно показать это в портфолио?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Указать реалистичную выдуманную цифру"
+          },
+          {
+            "id": "1",
+            "text": "Указать, что метрика не измерялась, и предложить план её измерения"
+          },
+          {
+            "id": "2",
+            "text": "Написать «retention improved» без числа"
+          },
+          {
+            "id": "3",
+            "text": "Убрать все ограничения проекта"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "portfolio-amp-case-checkpoint-1"
     },
     {
       "id": "portfolio-amp-case-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Case summary: Amp — independent Android workout diary MVP. Problem hypothesis: lifters may lose context about previous working weights when tracking sessions in notes. My contribution: independently defined initial scope, documented user flows and requirements, designed screens and specified core data/API behavior. Evidence: story + AC for adding a set, BPMN/sequence for saving a workout, data entities Workout/Exercise/Set and negative test cases. Validation status: feature-level checks completed; broader user outcome metrics not yet established.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "portfolio-amp-case-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "В самостоятельном MVP нет подтверждённых данных о росте retention. Как корректно показать это в портфолио?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Указать реалистичную выдуманную цифру"
-          },
-          {
-            "id": "1",
-            "text": "Указать, что метрика не измерялась, и предложить план её измерения"
-          },
-          {
-            "id": "2",
-            "text": "Написать «retention improved» без числа"
-          },
-          {
-            "id": "3",
-            "text": "Убрать все ограничения проекта"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "portfolio-amp-case-checkpoint-1"
     },
     {
       "id": "portfolio-amp-case-b12",

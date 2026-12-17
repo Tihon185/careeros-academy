@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.agile",
-  "package_version": "1.1.1",
+  "package_version": "1.1.2",
   "locale": "ru-RU",
   "course": {
     "id": "agile",
@@ -34,7 +34,8 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "ordering"
+      "ordering",
+      "true_false"
     ]
   },
   "modules": [
@@ -347,6 +348,31 @@
       "id": "agile-refinement-order-1",
       "kind": "assessment",
       "path": "private/assessments/agile-refinement-order-1.json"
+    },
+    {
+      "id": "agile-refinement-micro-check",
+      "path": "private/assessments/agile-refinement-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-jira-micro-check",
+      "path": "private/assessments/agile-jira-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-change-micro-check",
+      "path": "private/assessments/agile-change-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-story-mapping-micro-check",
+      "path": "private/assessments/agile-story-mapping-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-flow-metrics-micro-check",
+      "path": "private/assessments/agile-flow-metrics-micro-check.json",
+      "kind": "assessment"
     }
   ]
 }

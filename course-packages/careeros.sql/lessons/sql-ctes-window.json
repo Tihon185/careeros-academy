@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sql-ctes-window-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sql-ctes-window-micro-check",
+      "payload": {
+        "statement": "ROW_NUMBER с неуникальным ORDER BY при совпадающих значениях сортировки гарантирует одинаковый порядок строк между запусками.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-ctes-window-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "SUM(amount) OVER (PARTITION BY customer_id ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) считает накопительную сумму. Для скользящего окна задают ограниченную рамку. Важно понимать разницу ROWS и RANGE и учитывать порядок: без явного frame некоторые СУБД используют диапазон по значению сортировки, что может неожиданно объединить строки с одинаковыми ключами.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "sql-ctes-window-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Нужно сохранить все строки заказов и добавить общий spend клиента в каждую строку. Что лучше использовать?",
+        "options": [
+          {
+            "id": "0",
+            "text": "GROUP BY customer_id без исходных заказов"
+          },
+          {
+            "id": "1",
+            "text": "SUM(total) OVER (PARTITION BY customer_id)"
+          },
+          {
+            "id": "2",
+            "text": "DISTINCT по total"
+          },
+          {
+            "id": "3",
+            "text": "COUNT(*) без OVER"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-ctes-window-checkpoint-1"
     },
     {
       "id": "sql-ctes-window-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "WITH ranked_orders AS (SELECT id, customer_id, created_at, total, ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC, id DESC) AS rn FROM orders) SELECT customer_id, id, created_at, total FROM ranked_orders WHERE rn = 1; Сначала каждой строке назначается позиция внутри клиента, затем внешний запрос оставляет первую.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sql-ctes-window-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Нужно сохранить все строки заказов и добавить общий spend клиента в каждую строку. Что лучше использовать?",
-        "options": [
-          {
-            "id": "0",
-            "text": "GROUP BY customer_id без исходных заказов"
-          },
-          {
-            "id": "1",
-            "text": "SUM(total) OVER (PARTITION BY customer_id)"
-          },
-          {
-            "id": "2",
-            "text": "DISTINCT по total"
-          },
-          {
-            "id": "3",
-            "text": "COUNT(*) без OVER"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sql-ctes-window-checkpoint-1"
     },
     {
       "id": "sql-ctes-window-b12",

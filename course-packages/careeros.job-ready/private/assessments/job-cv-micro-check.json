@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Тип опыта нужно обозначать честно: personal или learning project, а не коммерческую занятость; технологии не меняют характер опыта.",
+  "pass_threshold": 1
+}

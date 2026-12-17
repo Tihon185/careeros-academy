@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "api-webhooks-retries-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "api-webhooks-retries-micro-check",
+      "payload": {
+        "statement": "Повторная доставка webhook с тем же event_id не должна повторно создавать бизнес-эффект.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "api-webhooks-retries-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Событие payment.succeeded может прийти после payment.refunded или после более нового status update. Используй sequence/version, occurred_at и актуальный запрос состояния, если контракт это допускает. Не делай timestamp единственным правилом сортировки без гарантии уникальности и синхронизации часов. Для переходов нужна state machine и политика разрешения устаревших событий.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "api-webhooks-retries-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Один и тот же webhook пришёл дважды почти одновременно. Как надёжнее всего предотвратить двойной бизнес-эффект?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Сравнивать только timestamp в приложении"
+          },
+          {
+            "id": "1",
+            "text": "Использовать уникальный event ID и атомарную запись обработанного события"
+          },
+          {
+            "id": "2",
+            "text": "Игнорировать все события, пришедшие быстрее секунды"
+          },
+          {
+            "id": "3",
+            "text": "Удалять второй HTTP-запрос на frontend"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-webhooks-retries-checkpoint-1"
     },
     {
       "id": "api-webhooks-retries-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Провайдер прислал event_id=evt_77 payment.succeeded. API проверяет подпись, атомарно создаёт запись webhook_events с уникальным event_id и сохраняет payload reference. Worker получает событие, проверяет state transition и обновляет payment. Повторный evt_77 обнаруживает конфликт уникальности и не выполняет бизнес-эффект повторно; доставка подтверждается согласно контракту.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "api-webhooks-retries-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Один и тот же webhook пришёл дважды почти одновременно. Как надёжнее всего предотвратить двойной бизнес-эффект?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Сравнивать только timestamp в приложении"
-          },
-          {
-            "id": "1",
-            "text": "Использовать уникальный event ID и атомарную запись обработанного события"
-          },
-          {
-            "id": "2",
-            "text": "Игнорировать все события, пришедшие быстрее секунды"
-          },
-          {
-            "id": "3",
-            "text": "Удалять второй HTTP-запрос на frontend"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "api-webhooks-retries-checkpoint-1"
     },
     {
       "id": "api-webhooks-retries-b12",

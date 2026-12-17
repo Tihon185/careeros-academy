@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "api-resilience-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "api-resilience-micro-check",
+      "payload": {
+        "statement": "Authentication подтверждает личность или субъект запроса, а authorization определяет доступные ему действия и ресурсы.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "api-resilience-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Проверяй подпись по исходному телу запроса, timestamp/окно допустимости и секрет провайдера согласно его протоколу. Храни event ID или idempotency key и обрабатывай повторно доставленное событие без повторного бизнес-эффекта. Сохраняй статус обработки и возможность безопасного replay для расследования.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "api-resilience-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Поставщик повторно прислал webhook с тем же event_id. Какое поведение требуется?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Повторить финансовую операцию"
+          },
+          {
+            "id": "1",
+            "text": "Распознать дубликат и не повторять бизнес-эффект"
+          },
+          {
+            "id": "2",
+            "text": "Удалить журнал событий"
+          },
+          {
+            "id": "3",
+            "text": "Игнорировать подпись"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-resilience-checkpoint-1"
     },
     {
       "id": "api-resilience-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Если webhook доставки приходит повторно, принимающая система проверяет event id и не применяет бизнес-эффект второй раз. Ответ 2xx подтверждает приём, а бизнес-обработка может быть асинхронной.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "api-resilience-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Поставщик повторно прислал webhook с тем же event_id. Какое поведение требуется?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Повторить финансовую операцию"
-          },
-          {
-            "id": "1",
-            "text": "Распознать дубликат и не повторять бизнес-эффект"
-          },
-          {
-            "id": "2",
-            "text": "Удалить журнал событий"
-          },
-          {
-            "id": "3",
-            "text": "Игнорировать подпись"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "api-resilience-checkpoint-1"
     },
     {
       "id": "api-resilience-b14",

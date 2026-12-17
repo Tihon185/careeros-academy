@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "portfolio-quality-review-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "portfolio-quality-review-micro-check",
+      "payload": {
+        "statement": "Если поле указано как optional в User Story, но как required в API contract, противоречие можно игнорировать, потому что документы описывают разные уровни.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "portfolio-quality-review-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Новый участник команды должен понять scope, терминологию, зависимости, открытые вопросы, ограничения и критерии завершения без устного пересказа автора. Раздели confirmed decisions, assumptions, open questions и deferred scope. Добавь владельцев и дату ревизии для областей, которые могут быстро устаревать.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "portfolio-quality-review-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "В User Story поле optional, но в API contract оно required. Какое замечание наиболее точное?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Стилистическое предпочтение автора"
+          },
+          {
+            "id": "1",
+            "text": "Межартефактное противоречие, которое влияет на поведение и должно быть согласовано"
+          },
+          {
+            "id": "2",
+            "text": "Ошибку можно игнорировать, если UI работает"
+          },
+          {
+            "id": "3",
+            "text": "Нужно автоматически сделать поле required везде"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "portfolio-quality-review-checkpoint-1"
     },
     {
       "id": "portfolio-quality-review-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Review finding: API POST /workouts/{id}/sets описывает 201 при успешном создании, но не определяет duplicate submit. Risk: повтор из-за плохой сети создаст две одинаковые записи. Severity: high. Recommendation: client-generated request ID или idempotency key, уникальность на стороне backend, определённый ответ для повторного запроса и тесты параллельной отправки. Closure evidence: обновлённый contract + AC + test case.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "portfolio-quality-review-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "В User Story поле optional, но в API contract оно required. Какое замечание наиболее точное?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Стилистическое предпочтение автора"
-          },
-          {
-            "id": "1",
-            "text": "Межартефактное противоречие, которое влияет на поведение и должно быть согласовано"
-          },
-          {
-            "id": "2",
-            "text": "Ошибку можно игнорировать, если UI работает"
-          },
-          {
-            "id": "3",
-            "text": "Нужно автоматически сделать поле required везде"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "portfolio-quality-review-checkpoint-1"
     },
     {
       "id": "portfolio-quality-review-b12",

@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "port-capstone-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "port-capstone-micro-check",
+      "payload": {
+        "statement": "Артефакты в одном capstone могут использовать разные ключевые идентификаторы и термины без последствий, если каждый документ понятен отдельно.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "port-capstone-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "На защите могут спросить, почему выбрана такая граница системы, как обрабатывается исключение, кто владеет данными, что будет при повторном запросе и как измеряется успех. Готовь не только документы, но и rationale: какие варианты рассматривал, что неизвестно, какой риск самый существенный.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "port-capstone-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Какой артефакт отвечает на вопрос «как проверить, что решение ведёт себя правильно»?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только Vision"
+          },
+          {
+            "id": "1",
+            "text": "Набор test scenarios/acceptance checks, связанный с требованиями"
+          },
+          {
+            "id": "2",
+            "text": "Только stakeholder map"
+          },
+          {
+            "id": "3",
+            "text": "Список использованных инструментов"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "port-capstone-checkpoint-1"
     },
     {
       "id": "port-capstone-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Для процесса обработки обращений пакет может включать As-Is/To-Be BPMN, роли, правила маршрутизации, ERD обращений, API создания/обновления и AC для эскалации.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "port-capstone-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Какой артефакт отвечает на вопрос «как проверить, что решение ведёт себя правильно»?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Только Vision"
-          },
-          {
-            "id": "1",
-            "text": "Набор test scenarios/acceptance checks, связанный с требованиями"
-          },
-          {
-            "id": "2",
-            "text": "Только stakeholder map"
-          },
-          {
-            "id": "3",
-            "text": "Список использованных инструментов"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "port-capstone-checkpoint-1"
     },
     {
       "id": "port-capstone-b14",

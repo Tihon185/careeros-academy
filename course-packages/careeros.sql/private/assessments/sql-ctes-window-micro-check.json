@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Для детерминированного порядка добавь уникальный tie-breaker; иначе порядок строк с равными значениями не гарантирован.",
+  "pass_threshold": 1
+}

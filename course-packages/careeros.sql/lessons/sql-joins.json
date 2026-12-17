@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sql-joins-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sql-joins-micro-check",
+      "payload": {
+        "statement": "После LEFT JOIN количество строк в результате всегда равно числу строк левой таблицы.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-joins-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "COUNT(*) считает строки результата, а COUNT(column) — только строки, где выражение не NULL. После LEFT JOIN COUNT(*) может дать 1 для клиента без заказа, потому что строка клиента сохраняется. COUNT(order.id) даст 0, если order.id не NULL для реальных заказов. Это типичная причина неверного отчёта.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "sql-joins-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Нужно вывести всех клиентов, включая тех, у кого нет заказов. Какой JOIN выбрать?",
+        "options": [
+          {
+            "id": "0",
+            "text": "INNER JOIN"
+          },
+          {
+            "id": "1",
+            "text": "LEFT JOIN от customers к orders"
+          },
+          {
+            "id": "2",
+            "text": "CROSS JOIN"
+          },
+          {
+            "id": "3",
+            "text": "RIGHT JOIN от orders к customers без смены таблиц"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-joins-checkpoint-1"
     },
     {
       "id": "sql-joins-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Чтобы найти клиентов без заказов, используй LEFT JOIN Orders и фильтр WHERE Orders.id IS NULL. Чтобы сохранить клиентов с любым количеством заказов, не переноси фильтр по Orders.status в WHERE без понимания эффекта.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sql-joins-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Нужно вывести всех клиентов, включая тех, у кого нет заказов. Какой JOIN выбрать?",
-        "options": [
-          {
-            "id": "0",
-            "text": "INNER JOIN"
-          },
-          {
-            "id": "1",
-            "text": "LEFT JOIN от customers к orders"
-          },
-          {
-            "id": "2",
-            "text": "CROSS JOIN"
-          },
-          {
-            "id": "3",
-            "text": "RIGHT JOIN от orders к customers без смены таблиц"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sql-joins-checkpoint-1"
     },
     {
       "id": "sql-joins-b14",

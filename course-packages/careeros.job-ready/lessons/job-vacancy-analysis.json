@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "job-vacancy-analysis-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "job-vacancy-analysis-micro-check",
+      "payload": {
+        "statement": "Если вакансия называется Junior BA, её обязанности и обязательные требования можно не анализировать отдельно.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "job-vacancy-analysis-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Требования к праву на работу, виду договора, локации и графику — отдельный фильтр от профессионального fit. Вакансия может требовать уже существующее право на трудоустройство или не предусматривать помощь с документами. Не делай вывод о возможности работать по одному описанию роли; условия пребывания и разрешения проверяются отдельно по официальным источникам и с работодателем.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "job-vacancy-analysis-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "В вакансии Junior BA title, но 70% обязанностей — API contracts, SQL и интеграции. Как лучше классифицировать её?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Считать чисто бизнес-ролью по названию"
+          },
+          {
+            "id": "1",
+            "text": "Оценивать фактический scope как роль с сильным System Analysis уклоном"
+          },
+          {
+            "id": "2",
+            "text": "Игнорировать описание и отправлять любое CV"
+          },
+          {
+            "id": "3",
+            "text": "Считать вакансию неподходящей только из-за title"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-vacancy-analysis-checkpoint-1"
     },
     {
       "id": "job-vacancy-analysis-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Вакансия A: workshops, stakeholder interviews, BPMN, UAT, English B2 — BA focus. Вакансия B: API specifications, SQL, JSON, sequence diagrams, integrations — SA focus. Для каждой создаётся отдельный evidence map: Amp story/AC/BPMN для A; API contract, data model и SQL examples для B. Отдельно проверяются language requirements, work authorization, location и contract type; professional fit не смешивается с legal eligibility.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "job-vacancy-analysis-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "В вакансии Junior BA title, но 70% обязанностей — API contracts, SQL и интеграции. Как лучше классифицировать её?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Считать чисто бизнес-ролью по названию"
-          },
-          {
-            "id": "1",
-            "text": "Оценивать фактический scope как роль с сильным System Analysis уклоном"
-          },
-          {
-            "id": "2",
-            "text": "Игнорировать описание и отправлять любое CV"
-          },
-          {
-            "id": "3",
-            "text": "Считать вакансию неподходящей только из-за title"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "job-vacancy-analysis-checkpoint-1"
     },
     {
       "id": "job-vacancy-analysis-b12",

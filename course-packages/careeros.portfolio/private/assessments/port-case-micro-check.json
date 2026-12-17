@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "true",
+  "explanation": "Читателю важно понять problem, роль автора, обоснование решений и evidence; один финальный скриншот этого не доказывает.",
+  "pass_threshold": 1
+}

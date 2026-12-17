@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "true",
+  "explanation": "Sequence Flow не пересекает границы Pool; обмен между участниками моделируется Message Flow.",
+  "pass_threshold": 1
+}

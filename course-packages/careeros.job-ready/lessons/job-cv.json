@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "job-cv-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "job-cv-micro-check",
+      "payload": {
+        "statement": "Самостоятельный учебный проект допустимо описать как коммерческую работу в компании, если в нём использовались реальные технологии.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "job-cv-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Independent Project, Freelance Project, University Project и Commercial Employment — разные форматы. Укажи период и характер участия только так, как было на самом деле. Можно показать ответственность Business Analyst в проекте, но нельзя называть самостоятельный MVP работой в компании или приписывать себе командную разработку.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "job-cv-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Как лучше назвать самостоятельно выполненный проект, который не был коммерческой работой в компании?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Commercial employment"
+          },
+          {
+            "id": "1",
+            "text": "Independent product project / self-directed project"
+          },
+          {
+            "id": "2",
+            "text": "Senior BA role"
+          },
+          {
+            "id": "3",
+            "text": "Client employment без клиента"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-cv-checkpoint-1"
     },
     {
       "id": "job-cv-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Вместо «Worked as BA for one year» при отсутствии подтверждаемой занятости лучше: «Independent Business Analysis Projects — translated product ideas into requirements, user flows, BPMN models and API specifications». Период указывается только если он достоверен.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "job-cv-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Как лучше назвать самостоятельно выполненный проект, который не был коммерческой работой в компании?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Commercial employment"
-          },
-          {
-            "id": "1",
-            "text": "Independent product project / self-directed project"
-          },
-          {
-            "id": "2",
-            "text": "Senior BA role"
-          },
-          {
-            "id": "3",
-            "text": "Client employment без клиента"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "job-cv-checkpoint-1"
     },
     {
       "id": "job-cv-b14",

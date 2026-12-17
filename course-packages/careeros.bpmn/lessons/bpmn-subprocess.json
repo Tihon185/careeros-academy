@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "bpmn-subprocess-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "bpmn-subprocess-micro-check",
+      "payload": {
+        "statement": "Compensation в BPMN означает технический откат уже выполненного действия так, будто оно никогда не происходило.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "bpmn-subprocess-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "В BPMN transaction subprocess может описывать транзакционную область с протоколом успеха или отмены. Прежде чем применять этот элемент, выясни, соответствует ли он реальной бизнес-транзакции и модели ответственности. Не смешивай его с технической ACID-транзакцией базы данных: диаграмма процесса описывает бизнес-поведение и взаимодействие участников.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "bpmn-subprocess-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Платёж уже списан, но резервирование товара завершилось ошибкой. Какой механизм отразит возврат денег как отдельное действие?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Обычный Sequence Flow назад к оплате"
+          },
+          {
+            "id": "1",
+            "text": "Compensation handler для операции возврата"
+          },
+          {
+            "id": "2",
+            "text": "Удаление задачи оплаты с диаграммы"
+          },
+          {
+            "id": "3",
+            "text": "Message Flow внутри одного Pool"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "bpmn-subprocess-checkpoint-1"
     },
     {
       "id": "bpmn-subprocess-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "В заказе платёж успешно авторизован, но склад отклонил резерв. Процесс запускает compensation для возврата платежа, освобождает временный резерв, уведомляет клиента и завершает заказ статусом Payment Reversed. Если платёжный провайдер недоступен, компенсация не исчезает: создаётся retry policy или ручная задача с ответственным владельцем.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "bpmn-subprocess-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Платёж уже списан, но резервирование товара завершилось ошибкой. Какой механизм отразит возврат денег как отдельное действие?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Обычный Sequence Flow назад к оплате"
-          },
-          {
-            "id": "1",
-            "text": "Compensation handler для операции возврата"
-          },
-          {
-            "id": "2",
-            "text": "Удаление задачи оплаты с диаграммы"
-          },
-          {
-            "id": "3",
-            "text": "Message Flow внутри одного Pool"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "bpmn-subprocess-checkpoint-1"
     },
     {
       "id": "bpmn-subprocess-b12",

@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "job-technical-interview-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "job-technical-interview-micro-check",
+      "payload": {
+        "statement": "Сильный ответ на case interview отделяет факты от предположений и показывает, как проверить предложенное решение.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "job-technical-interview-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Сформулируй критерии для нормального сценария, отказа, boundary и повторного действия. Используй concrete examples и Given/When/Then там, где это делает условие понятнее. Покажи связь между требованием, поведением и доказательством прохождения. Не путай тест-кейс с технической реализацией: AC описывает ожидаемый результат, а не конкретный код.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "job-technical-interview-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Интервьюер просит спроектировать бронирование, но не уточняет правила отмены и оплаты. Какой первый шаг лучше?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Сразу выбрать базу и написать SQL"
+          },
+          {
+            "id": "1",
+            "text": "Уточнить бизнес-цель, участников, ключевые сценарии и рисковые ограничения, явно отметить assumptions"
+          },
+          {
+            "id": "2",
+            "text": "Назвать любой знакомый фреймворк"
+          },
+          {
+            "id": "3",
+            "text": "Предположить, что отмена всегда бесплатная"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-technical-interview-checkpoint-1"
     },
     {
       "id": "job-technical-interview-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Кейс: резервирование места на занятии. Ответ начинается с вопросов: кто бронирует, есть ли лимит мест, когда резерв становится подтверждённым, можно ли отменить, как ведётся оплата? Далее фиксируется assumption: бронь удерживает место 10 минут. Flow: select slot → create pending reservation → payment → confirm or release. Системные риски: двойное бронирование, timeout оплаты, повторный submit. Решение включает уникальное ограничение на активное место/слот, idempotency key и AC для истечения резерва.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "job-technical-interview-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Интервьюер просит спроектировать бронирование, но не уточняет правила отмены и оплаты. Какой первый шаг лучше?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Сразу выбрать базу и написать SQL"
-          },
-          {
-            "id": "1",
-            "text": "Уточнить бизнес-цель, участников, ключевые сценарии и рисковые ограничения, явно отметить assumptions"
-          },
-          {
-            "id": "2",
-            "text": "Назвать любой знакомый фреймворк"
-          },
-          {
-            "id": "3",
-            "text": "Предположить, что отмена всегда бесплатная"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "job-technical-interview-checkpoint-1"
     },
     {
       "id": "job-technical-interview-b12",

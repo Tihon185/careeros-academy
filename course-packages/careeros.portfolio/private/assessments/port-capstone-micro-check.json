@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Capstone должен быть согласованным набором; разные ID и термины создают проблемы трассируемости и связности.",
+  "pass_threshold": 1
+}

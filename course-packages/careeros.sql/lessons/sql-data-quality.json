@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sql-data-quality-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sql-data-quality-micro-check",
+      "payload": {
+        "statement": "В SQL для поиска отсутствующих значений используют условие IS NULL, а не сравнение = NULL.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-data-quality-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Для важной суммы подготовь контроль: сравни count, sum и distinct business keys до и после JOIN; рассчитай показатель на другом уровне; проверь выборку вручную на небольшой группе. Если результат расходится, найди этап, где меняется cardinality. Не пытайся исправить fan-out через SUM(DISTINCT amount), если одинаковые суммы могут быть у разных заказов.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "sql-data-quality-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "После JOIN orders с order_items сумма заказов выросла в несколько раз. Какую причину нужно проверить первой?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Формат имени столбца"
+          },
+          {
+            "id": "1",
+            "text": "Fan-out: одна запись orders размножилась на несколько строк items"
+          },
+          {
+            "id": "2",
+            "text": "Наличие ORDER BY"
+          },
+          {
+            "id": "3",
+            "text": "Цвет диаграммы"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-data-quality-checkpoint-1"
     },
     {
       "id": "sql-data-quality-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Ошибка: SELECT SUM(o.total) FROM orders o JOIN order_items i ON i.order_id = o.id. Если у заказа три позиции, total заказа попадёт в сумму три раза. Варианты: сначала агрегировать items по order_id, если нужна сумма позиций, либо считать заказную сумму без размножения строк. Выбор зависит от определения выручки и источника истины.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sql-data-quality-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "После JOIN orders с order_items сумма заказов выросла в несколько раз. Какую причину нужно проверить первой?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Формат имени столбца"
-          },
-          {
-            "id": "1",
-            "text": "Fan-out: одна запись orders размножилась на несколько строк items"
-          },
-          {
-            "id": "2",
-            "text": "Наличие ORDER BY"
-          },
-          {
-            "id": "3",
-            "text": "Цвет диаграммы"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sql-data-quality-checkpoint-1"
     },
     {
       "id": "sql-data-quality-b12",

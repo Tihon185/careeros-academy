@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sys-data-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sys-data-micro-check",
+      "payload": {
+        "statement": "Связь one-to-many между тренировкой и подходами означает, что каждый подход принадлежит ровно одной тренировке.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-data-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Нормализация помогает избежать аномалий обновления и дублирования фактов. Но snapshot значения может быть оправдан, если нужно сохранить историческое состояние, например название упражнения на момент тренировки, даже если каталог позже переименуется. Это осознанное решение, которое нужно документировать.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "sys-data-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Одна тренировка может содержать много подходов, а каждый подход принадлежит ровно одной тренировке. Какая связь?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Workout 1:N Set"
+          },
+          {
+            "id": "1",
+            "text": "Workout N:M Set"
+          },
+          {
+            "id": "2",
+            "text": "Workout 1:1 Set"
+          },
+          {
+            "id": "3",
+            "text": "Set 1:N Workout"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sys-data-checkpoint-1"
     },
     {
       "id": "sys-data-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Заказ может иметь статусы Draft, Submitted, Paid, Cancelled. Переход Paid → Draft должен быть запрещён, если бизнес-процесс не предусматривает возврат к черновику.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sys-data-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Одна тренировка может содержать много подходов, а каждый подход принадлежит ровно одной тренировке. Какая связь?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Workout 1:N Set"
-          },
-          {
-            "id": "1",
-            "text": "Workout N:M Set"
-          },
-          {
-            "id": "2",
-            "text": "Workout 1:1 Set"
-          },
-          {
-            "id": "3",
-            "text": "Set 1:N Workout"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sys-data-checkpoint-1"
     },
     {
       "id": "sys-data-b14",

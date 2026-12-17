@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "api-contract-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "api-contract-micro-check",
+      "payload": {
+        "statement": "Cursor pagination использует позицию продолжения, чтобы клиент мог запрашивать следующую страницу на основе стабильной точки в наборе результатов.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "api-contract-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Offset pagination проще, но при часто меняющихся данных записи могут пропускаться или повторяться между страницами. Cursor pagination использует устойчивый ключ/позицию и обычно лучше подходит для больших изменяющихся наборов. Опиши сортировку, стабильный tie-breaker, page size limits и поведение next cursor.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "api-contract-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Почему cursor pagination часто предпочтительнее offset для активно меняющегося списка?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Она гарантирует отсутствие ошибок в любом API"
+          },
+          {
+            "id": "1",
+            "text": "Она может устойчивее продолжать выборку от последней позиции при вставках"
+          },
+          {
+            "id": "2",
+            "text": "Она не требует сортировки"
+          },
+          {
+            "id": "3",
+            "text": "Она автоматически шифрует данные"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-contract-checkpoint-1"
     },
     {
       "id": "api-contract-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "GET /workouts?limit=20&cursor=abc может вернуть items и nextCursor. Ошибка валидации может содержать code, message и fieldErrors, чтобы клиент мог корректно подсветить поля.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "api-contract-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Почему cursor pagination часто предпочтительнее offset для активно меняющегося списка?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Она гарантирует отсутствие ошибок в любом API"
-          },
-          {
-            "id": "1",
-            "text": "Она может устойчивее продолжать выборку от последней позиции при вставках"
-          },
-          {
-            "id": "2",
-            "text": "Она не требует сортировки"
-          },
-          {
-            "id": "3",
-            "text": "Она автоматически шифрует данные"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "api-contract-checkpoint-1"
     },
     {
       "id": "api-contract-b14",

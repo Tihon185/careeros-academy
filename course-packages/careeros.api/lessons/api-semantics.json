@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "api-semantics-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "api-semantics-micro-check",
+      "payload": {
+        "statement": "Повтор GET-запроса не должен менять состояние ресурса на сервере.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "api-semantics-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "201 Created подходит для успешного создания ресурса; 200 OK — для успешного ответа с представлением; 204 No Content — для успешного действия без тела; 400 — некорректный запрос; 401 — отсутствующая/недействительная аутентификация; 403 — аутентифицированный субъект не имеет прав; 404 — ресурс не найден. Точный контракт ошибки должен быть документирован.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "api-semantics-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Клиент отправляет GET /workouts/42. Какое поведение соответствует семантике GET?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Создать новую тренировку"
+          },
+          {
+            "id": "1",
+            "text": "Вернуть представление тренировки без изменения её состояния"
+          },
+          {
+            "id": "2",
+            "text": "Удалить тренировку"
+          },
+          {
+            "id": "3",
+            "text": "Изменить статус тренировки на завершённый"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-semantics-checkpoint-1"
     },
     {
       "id": "api-semantics-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "POST /orders создаёт заказ и может вернуть 201 Created с Location. GET /orders/{id} читает его. PATCH /orders/{id} меняет отдельные поля, а PUT обычно представляет полную замену ресурса.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "api-semantics-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Клиент отправляет GET /workouts/42. Какое поведение соответствует семантике GET?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Создать новую тренировку"
-          },
-          {
-            "id": "1",
-            "text": "Вернуть представление тренировки без изменения её состояния"
-          },
-          {
-            "id": "2",
-            "text": "Удалить тренировку"
-          },
-          {
-            "id": "3",
-            "text": "Изменить статус тренировки на завершённый"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "api-semantics-checkpoint-1"
     },
     {
       "id": "api-semantics-b14",

@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sql-analytics-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sql-analytics-micro-check",
+      "payload": {
+        "statement": "Window function добавляет расчёт по окну, сохраняя строки результата, в отличие от GROUP BY, который агрегирует строки в группы.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-analytics-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Оконная функция вычисляет значение по окну строк, не схлопывая строки как GROUP BY. PARTITION BY задаёт группу, ORDER BY — порядок внутри неё, frame определяет набор строк для некоторых функций. ROW_NUMBER, RANK, DENSE_RANK и SUM() OVER решают разные задачи; tie-breaker важен, если порядок должен быть детерминированным.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "sql-analytics-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Что отличает оконную функцию от обычной группировки?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Она всегда удаляет дубликаты"
+          },
+          {
+            "id": "1",
+            "text": "Она вычисляет значения по окну, сохраняя исходные строки результата"
+          },
+          {
+            "id": "2",
+            "text": "Она работает только с текстовыми данными"
+          },
+          {
+            "id": "3",
+            "text": "Она запрещает ORDER BY"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-analytics-checkpoint-1"
     },
     {
       "id": "sql-analytics-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Чтобы получить последний заказ каждого клиента, можно применить ROW_NUMBER() OVER (PARTITION BY customer_id ORDER BY created_at DESC), а затем оставить row_number = 1.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sql-analytics-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Что отличает оконную функцию от обычной группировки?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Она всегда удаляет дубликаты"
-          },
-          {
-            "id": "1",
-            "text": "Она вычисляет значения по окну, сохраняя исходные строки результата"
-          },
-          {
-            "id": "2",
-            "text": "Она работает только с текстовыми данными"
-          },
-          {
-            "id": "3",
-            "text": "Она запрещает ORDER BY"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sql-analytics-checkpoint-1"
     },
     {
       "id": "sql-analytics-b14",

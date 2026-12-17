@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "После аутентификации сервер всё равно проверяет authorization и права на конкретный объект; подмена ID не должна давать доступ.",
+  "pass_threshold": 1
+}

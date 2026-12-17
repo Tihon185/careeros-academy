@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "agile-flow-metrics-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "agile-flow-metrics-micro-check",
+      "payload": {
+        "statement": "Throughput показывает число элементов работы, завершённых за заданный интервал, а не объём незавершённой работы.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "agile-flow-metrics-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Cumulative Flow Diagram показывает накопительное число задач по состояниям во времени. Расширение полосы определённого статуса может сигнализировать накопление очереди или блокировку. Диаграмма не объясняет причину сама по себе: нужно проверить изменения спроса, доступность reviewers, зависимости и правила переходов.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "agile-flow-metrics-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "WIP в колонке Review постоянно растёт, а cycle time увеличивается. Какое действие наиболее полезно для проверки гипотезы?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Начать больше задач одновременно"
+          },
+          {
+            "id": "1",
+            "text": "Измерить очередь и время review, затем проверить capacity и правила завершения"
+          },
+          {
+            "id": "2",
+            "text": "Удалить старые карточки из доски"
+          },
+          {
+            "id": "3",
+            "text": "Сравнить только story points разных разработчиков"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "agile-flow-metrics-checkpoint-1"
     },
     {
       "id": "agile-flow-metrics-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "За четыре недели команда закрыла 32 work items, но 11 дней в среднем задачи ждали review. Вместо требования «работать быстрее» команда вводит WIP limit=3 для review, ротацию reviewer и явные критерии готовности. Через следующий сопоставимый период сравниваются p50/p85 cycle time, throughput и defect/reopen rate. Если скорость улучшилась ценой роста дефектов, эксперимент не считается успешным.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "agile-flow-metrics-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "WIP в колонке Review постоянно растёт, а cycle time увеличивается. Какое действие наиболее полезно для проверки гипотезы?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Начать больше задач одновременно"
-          },
-          {
-            "id": "1",
-            "text": "Измерить очередь и время review, затем проверить capacity и правила завершения"
-          },
-          {
-            "id": "2",
-            "text": "Удалить старые карточки из доски"
-          },
-          {
-            "id": "3",
-            "text": "Сравнить только story points разных разработчиков"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "agile-flow-metrics-checkpoint-1"
     },
     {
       "id": "agile-flow-metrics-b12",

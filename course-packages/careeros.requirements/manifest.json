@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.requirements",
-  "package_version": "1.1.1",
+  "package_version": "1.1.2",
   "locale": "ru-RU",
   "course": {
     "id": "requirements",
@@ -34,7 +34,8 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "matching"
+      "matching",
+      "true_false"
     ]
   },
   "modules": [
@@ -347,6 +348,31 @@
       "id": "req-quality-match-1",
       "kind": "assessment",
       "path": "private/assessments/req-quality-match-1.json"
+    },
+    {
+      "id": "req-discovery-micro-check",
+      "path": "private/assessments/req-discovery-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-quality-micro-check",
+      "path": "private/assessments/req-quality-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-decomposition-micro-check",
+      "path": "private/assessments/req-decomposition-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-change-impact-micro-check",
+      "path": "private/assessments/req-change-impact-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-validation-micro-check",
+      "path": "private/assessments/req-validation-micro-check.json",
+      "kind": "assessment"
     }
   ]
 }

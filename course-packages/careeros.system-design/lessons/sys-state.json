@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sys-state-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sys-state-micro-check",
+      "payload": {
+        "statement": "Команда CancelOrder и событие OrderCancelled обозначают одно и то же: запрос пользователя и подтверждённый системный факт.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-state-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Завершённые состояния обычно не должны возвращаться в активный цикл без отдельного бизнес-сценария. Cancelled, Rejected и Expired могут быть terminal, но различаться причиной и последствиями. Отдельно опиши timeout, manual review, failed payment и partial completion. Не используй один общий Failed, если от причины зависит восстановление или ответственность.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "sys-state-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Для перехода заказа из Pending Payment в Paid требуется подтверждение провайдера и совпадение суммы. Где лучше описать проверку суммы?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Как guard condition перехода"
+          },
+          {
+            "id": "1",
+            "text": "Как название Lane"
+          },
+          {
+            "id": "2",
+            "text": "Как сообщение UI без серверной проверки"
+          },
+          {
+            "id": "3",
+            "text": "Как случайный ID заказа"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sys-state-checkpoint-1"
     },
     {
       "id": "sys-state-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Order lifecycle: Draft → Pending Payment → Paid → Reserved → Shipped → Delivered. Отдельные ветки: Pending Payment → Expired; Paid → Refund Pending → Refunded; Paid → Manual Review при несовпадении суммы. Cancel запрещён после Shipped, если не существует отдельного return flow. API POST /orders/{id}/cancel возвращает понятную ошибку, если переход недопустим для текущего состояния.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sys-state-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Для перехода заказа из Pending Payment в Paid требуется подтверждение провайдера и совпадение суммы. Где лучше описать проверку суммы?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Как guard condition перехода"
-          },
-          {
-            "id": "1",
-            "text": "Как название Lane"
-          },
-          {
-            "id": "2",
-            "text": "Как сообщение UI без серверной проверки"
-          },
-          {
-            "id": "3",
-            "text": "Как случайный ID заказа"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sys-state-checkpoint-1"
     },
     {
       "id": "sys-state-b12",

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.sql",
-  "package_version": "1.1.1",
+  "package_version": "1.1.2",
   "locale": "ru-RU",
   "course": {
     "id": "sql",
@@ -34,7 +34,8 @@
       "rich_text",
       "single_choice",
       "sql_lab",
-      "worked_example"
+      "worked_example",
+      "true_false"
     ]
   },
   "modules": [
@@ -373,6 +374,31 @@
     {
       "id": "sql-final-exam",
       "path": "private/assessments/sql-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-joins-micro-check",
+      "path": "private/assessments/sql-joins-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-analytics-micro-check",
+      "path": "private/assessments/sql-analytics-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-quality-micro-check",
+      "path": "private/assessments/sql-quality-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-ctes-window-micro-check",
+      "path": "private/assessments/sql-ctes-window-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-data-quality-micro-check",
+      "path": "private/assessments/sql-data-quality-micro-check.json",
       "kind": "assessment"
     }
   ]

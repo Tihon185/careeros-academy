@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "bpmn-collab-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "bpmn-collab-micro-check",
+      "payload": {
+        "statement": "Sequence Flow задаёт порядок внутри процесса, а Message Flow показывает обмен сообщениями между разными участниками (Pools).",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "bpmn-collab-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Если внутреннее поведение платёжного провайдера не анализируется, покажи его как свернутый participant. Укажи сообщения, которые магазин отправляет и получает. Не моделируй внутренние проверки провайдера по предположениям: это ложная детализация.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "bpmn-collab-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Как правильно показать запрос магазина к внешнему платёжному провайдеру?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Sequence Flow между pools"
+          },
+          {
+            "id": "1",
+            "text": "Message Flow между участниками"
+          },
+          {
+            "id": "2",
+            "text": "Lane внутри pool магазина"
+          },
+          {
+            "id": "3",
+            "text": "Association вместо message flow"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "bpmn-collab-checkpoint-1"
     },
     {
       "id": "bpmn-collab-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Клиент, интернет-магазин и платёжный провайдер — отдельные участники. Внутренние шаги обработки заказа располагаются в pool магазина; запрос и ответ платёжного провайдера связываются message flow.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "bpmn-collab-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Как правильно показать запрос магазина к внешнему платёжному провайдеру?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Sequence Flow между pools"
-          },
-          {
-            "id": "1",
-            "text": "Message Flow между участниками"
-          },
-          {
-            "id": "2",
-            "text": "Lane внутри pool магазина"
-          },
-          {
-            "id": "3",
-            "text": "Association вместо message flow"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "bpmn-collab-checkpoint-1"
     },
     {
       "id": "bpmn-collab-b14",

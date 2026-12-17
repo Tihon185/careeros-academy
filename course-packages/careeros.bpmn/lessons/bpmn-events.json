@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "bpmn-events-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "bpmn-events-micro-check",
+      "payload": {
+        "statement": "Inclusive Gateway в BPMN выбирает ровно одну ветвь из нескольких доступных альтернатив.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "bpmn-events-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Error связан с обработкой исключения внутри границ процесса/subprocess; escalation поднимает ситуацию на более высокий уровень; signal может быть broadcast-событием; message адресует коммуникацию участнику. Не подменяй типы ради похожей пиктограммы. Всегда определяй, кто инициирует событие, кто его ловит и какой поток продолжится.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "bpmn-events-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Процесс должен продолжиться по тому событию, которое наступит первым: ответ провайдера или тайм-аут. Какой gateway подходит?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Parallel gateway"
+          },
+          {
+            "id": "1",
+            "text": "Event-based gateway"
+          },
+          {
+            "id": "2",
+            "text": "Inclusive gateway"
+          },
+          {
+            "id": "3",
+            "text": "Complex gateway"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "bpmn-events-checkpoint-1"
     },
     {
       "id": "bpmn-events-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "При ожидании оплаты заказ может завершиться успешно по message event или перейти в отмену по timer event. Если таймер прикреплён к задаче ожидания и interrupting, ожидание прекращается.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "bpmn-events-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Процесс должен продолжиться по тому событию, которое наступит первым: ответ провайдера или тайм-аут. Какой gateway подходит?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Parallel gateway"
-          },
-          {
-            "id": "1",
-            "text": "Event-based gateway"
-          },
-          {
-            "id": "2",
-            "text": "Inclusive gateway"
-          },
-          {
-            "id": "3",
-            "text": "Complex gateway"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "bpmn-events-checkpoint-1"
     },
     {
       "id": "bpmn-events-b14",

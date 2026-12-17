@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "LEFT JOIN сохраняет unmatched строки слева, но может увеличить число строк при нескольких совпадениях справа (fan-out).",
+  "pass_threshold": 1
+}

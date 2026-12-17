@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "req-quality-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "req-quality-micro-check",
+      "payload": {
+        "statement": "Traceability должна позволять проследить связь между бизнес-целью, требованием, реализацией и способом проверки.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "req-quality-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Связь нужна не ради таблицы. Она показывает, какая цель оправдывает требование, какой сценарий его реализует и каким тестом проверяется. При изменении правила можно найти связанные stories, API, модели данных и тесты. Поддерживай двунаправленность там, где она полезна: от цели к тесту и от теста обратно к источнику требования.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "req-quality-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Что лучше всего связывает требование с его проверкой?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Имя разработчика"
+          },
+          {
+            "id": "1",
+            "text": "Ссылка на acceptance criteria/test case с ожидаемым результатом"
+          },
+          {
+            "id": "2",
+            "text": "Цвет карточки в Jira"
+          },
+          {
+            "id": "3",
+            "text": "Дата создания документа"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "req-quality-checkpoint-1"
     },
     {
       "id": "req-quality-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Слабо: «Система должна быстро открывать историю». Лучше: «Для пользователя с историей до 500 записей экран истории должен отображаться не более чем за 2 секунды в 95% запросов при согласованной тестовой нагрузке». Числа должны подтверждаться бизнесом и технической командой.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "req-quality-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Что лучше всего связывает требование с его проверкой?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Имя разработчика"
-          },
-          {
-            "id": "1",
-            "text": "Ссылка на acceptance criteria/test case с ожидаемым результатом"
-          },
-          {
-            "id": "2",
-            "text": "Цвет карточки в Jira"
-          },
-          {
-            "id": "3",
-            "text": "Дата создания документа"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "req-quality-checkpoint-1"
     },
     {
       "id": "req-quality-b14",

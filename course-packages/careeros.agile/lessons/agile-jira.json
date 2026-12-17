@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "agile-jira-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "agile-jira-micro-check",
+      "payload": {
+        "statement": "Статус Blocked полезен для управления только тогда, когда понятны причина блокировки, зависимость и следующий шаг.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "agile-jira-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "У зависимости есть тип, причина, блокирующая сторона, владелец, дата/условие и план эскалации. Link «blocks/is blocked by» сам по себе не управляет риском. Аналитик выясняет, что произойдёт при задержке, и есть ли workaround или возможность параллельной работы.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "agile-jira-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Карточка находится в статусе Blocked. Какой минимум информации нужен для управления блокировкой?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только красный цвет"
+          },
+          {
+            "id": "1",
+            "text": "Причина, владелец, зависимость и следующий шаг"
+          },
+          {
+            "id": "2",
+            "text": "Количество комментариев"
+          },
+          {
+            "id": "3",
+            "text": "Имя автора доски"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "agile-jira-checkpoint-1"
     },
     {
       "id": "agile-jira-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Story может находиться в Blocked, если ждёт API от внешней команды. В задаче фиксируются причина, dependency owner, ожидаемая дата и обходной вариант, если он допустим.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "agile-jira-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Карточка находится в статусе Blocked. Какой минимум информации нужен для управления блокировкой?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Только красный цвет"
-          },
-          {
-            "id": "1",
-            "text": "Причина, владелец, зависимость и следующий шаг"
-          },
-          {
-            "id": "2",
-            "text": "Количество комментариев"
-          },
-          {
-            "id": "3",
-            "text": "Имя автора доски"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "agile-jira-checkpoint-1"
     },
     {
       "id": "agile-jira-b14",

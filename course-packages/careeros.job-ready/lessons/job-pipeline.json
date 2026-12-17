@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "job-pipeline-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "job-pipeline-micro-check",
+      "payload": {
+        "statement": "Число отправленных откликов само по себе достаточно, чтобы оценить эффективность поиска работы.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "job-pipeline-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "После каждого этапа фиксируй вопросы, где возникла сложность, и конкретный gap. Ищи повторяющиеся темы: SQL, API, stakeholder communication, English fluency, domain knowledge. Меняй один-два элемента стратегии за раз, чтобы понимать, что повлияло на результат.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "job-pipeline-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Вакансия называется Junior BA, но требует польский C1 как обязательный. Что сделать?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Игнорировать языковое требование"
+          },
+          {
+            "id": "1",
+            "text": "Отметить критичный gap и проверить, допускает ли работодатель исключения"
+          },
+          {
+            "id": "2",
+            "text": "Автоматически считать вакансию подходящей"
+          },
+          {
+            "id": "3",
+            "text": "Отправить CV без анализа"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-pipeline-checkpoint-1"
     },
     {
       "id": "job-pipeline-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Вакансия с обязательным польским C1 может быть низким приоритетом, даже если остальные требования подходят. Роль в международной команде с английским B2 и SQL/API может быть более реалистичной целью.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "job-pipeline-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Вакансия называется Junior BA, но требует польский C1 как обязательный. Что сделать?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Игнорировать языковое требование"
-          },
-          {
-            "id": "1",
-            "text": "Отметить критичный gap и проверить, допускает ли работодатель исключения"
-          },
-          {
-            "id": "2",
-            "text": "Автоматически считать вакансию подходящей"
-          },
-          {
-            "id": "3",
-            "text": "Отправить CV без анализа"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "job-pipeline-checkpoint-1"
     },
     {
       "id": "job-pipeline-b14",

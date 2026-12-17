@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Это ближе к lead time; cycle time обычно считают от начала активной работы над элементом до его завершения.",
+  "pass_threshold": 1
+}

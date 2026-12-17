@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sys-integration-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sys-integration-micro-check",
+      "payload": {
+        "statement": "Полученный timeout доказывает, что удалённый сервис не выполнил операцию.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-integration-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Нехватка денег, запрет операции и невалидные данные — бизнес-результаты; timeout, недоступность сервиса и повреждённый ответ — технические проблемы. Разные ошибки требуют разных сообщений, retry policy и владельцев. Для каждого типа укажи, можно ли повторять запрос, нужно ли менять данные и какой статус увидит пользователь.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "sys-integration-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "После отправки платежа клиент получил timeout. Какой вывод наиболее корректен?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Платёж точно не создан"
+          },
+          {
+            "id": "1",
+            "text": "Нужно проверить итог операции; безопасный повтор требует idempotency mechanism"
+          },
+          {
+            "id": "2",
+            "text": "Следует повторить запрос бесконечно"
+          },
+          {
+            "id": "3",
+            "text": "Можно удалить запись платежа локально"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sys-integration-checkpoint-1"
     },
     {
       "id": "sys-integration-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Mobile → Order API → Payment Provider. Order API создаёт PaymentAttempt с уникальным idempotency key, получает timeout и сохраняет Pending Confirmation. Клиент видит «проверяем статус», а backend уточняет результат через callback или status query. При повторном запросе с тем же ключом возвращается существующая операция, а не создаётся новый платёж.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sys-integration-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "После отправки платежа клиент получил timeout. Какой вывод наиболее корректен?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Платёж точно не создан"
-          },
-          {
-            "id": "1",
-            "text": "Нужно проверить итог операции; безопасный повтор требует idempotency mechanism"
-          },
-          {
-            "id": "2",
-            "text": "Следует повторить запрос бесконечно"
-          },
-          {
-            "id": "3",
-            "text": "Можно удалить запись платежа локально"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sys-integration-checkpoint-1"
     },
     {
       "id": "sys-integration-b12",

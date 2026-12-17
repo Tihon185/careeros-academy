@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "req-validation-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "req-validation-micro-check",
+      "payload": {
+        "statement": "Verification проверяет соответствие спецификации формальным требованиям, а validation — решает ли предлагаемое решение реальную задачу пользователей.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "req-validation-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Low-fidelity wireframe помогает проверить структуру, навигацию и ожидания пользователя до дорогой разработки. Помечай ограничения прототипа: неработающие кнопки, тестовые данные, непроверенные интеграции. Не позволяй stakeholder воспринимать визуальный макет как финальный контракт поведения или техническую архитектуру.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "req-validation-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Спецификация формально однозначна, но пользователи говорят, что процесс не соответствует их работе. Какой тип проверки выявит основную проблему?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только spellcheck документа"
+          },
+          {
+            "id": "1",
+            "text": "Validation через реальные сценарии, walkthrough или observation"
+          },
+          {
+            "id": "2",
+            "text": "Проверка количества страниц BRD"
+          },
+          {
+            "id": "3",
+            "text": "Повторная оценка story points"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "req-validation-checkpoint-1"
     },
     {
       "id": "req-validation-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "Для регистрации нового клиента макет показывает только happy path. На walkthrough support уточняет, что часть клиентов уже существует с другим email, а финансовый отдел требует ручную проверку при несовпадении реквизитов. Validation обнаруживает duplicate detection и manual review. Они превращаются в business rules, alternative flows и acceptance criteria.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "req-validation-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Спецификация формально однозначна, но пользователи говорят, что процесс не соответствует их работе. Какой тип проверки выявит основную проблему?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Только spellcheck документа"
-          },
-          {
-            "id": "1",
-            "text": "Validation через реальные сценарии, walkthrough или observation"
-          },
-          {
-            "id": "2",
-            "text": "Проверка количества страниц BRD"
-          },
-          {
-            "id": "3",
-            "text": "Повторная оценка story points"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "req-validation-checkpoint-1"
     },
     {
       "id": "req-validation-b12",

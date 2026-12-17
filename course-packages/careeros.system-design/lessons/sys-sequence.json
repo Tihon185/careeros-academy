@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sys-sequence-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sys-sequence-micro-check",
+      "payload": {
+        "statement": "В sequence diagram фрагмент alt применяется для моделирования альтернативных ветвей сценария.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-sequence-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Если клиент не получил ответ, это не означает, что операция не была выполнена. Для create/update важно определить idempotency strategy, correlation/request ID, дедупликацию или безопасный ключ операции. Диаграмма должна показать, что произойдёт при повторе после timeout и как клиент поймёт итоговый статус.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "sys-sequence-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "В sequence diagram нужно показать альтернативу 401 Unauthorized и 201 Created. Какой fragment подходит?",
+        "options": [
+          {
+            "id": "0",
+            "text": "loop"
+          },
+          {
+            "id": "1",
+            "text": "alt"
+          },
+          {
+            "id": "2",
+            "text": "par"
+          },
+          {
+            "id": "3",
+            "text": "ref"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sys-sequence-checkpoint-1"
     },
     {
       "id": "sys-sequence-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "При сохранении тренировки UI отправляет команду backend; backend проверяет права и бизнес-правила, сохраняет данные и возвращает результат. Отдельная ветвь alt обрабатывает конфликт версии или ошибку валидации.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sys-sequence-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "В sequence diagram нужно показать альтернативу 401 Unauthorized и 201 Created. Какой fragment подходит?",
-        "options": [
-          {
-            "id": "0",
-            "text": "loop"
-          },
-          {
-            "id": "1",
-            "text": "alt"
-          },
-          {
-            "id": "2",
-            "text": "par"
-          },
-          {
-            "id": "3",
-            "text": "ref"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sys-sequence-checkpoint-1"
     },
     {
       "id": "sys-sequence-b14",

@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "sql-quality-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "sql-quality-micro-check",
+      "payload": {
+        "statement": "Если сумма заказов выросла после JOIN, первой проверкой должна быть кратность строк и grain соединения.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-quality-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Отсутствующий email может быть допустимым состоянием для гостевого клиента, но нарушением для активного подписчика. Неправильный статус может означать ошибку данных или позднее обновление интеграции. Сначала определи правило и временной контекст; затем классифицируй отклонение и его влияние.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "sql-quality-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "После JOIN сумма заказов увеличилась, хотя исходная таблица orders не менялась. Что проверить первым?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Цвет дашборда"
+          },
+          {
+            "id": "1",
+            "text": "Кардинальность JOIN и размножение строк"
+          },
+          {
+            "id": "2",
+            "text": "Название CTE"
+          },
+          {
+            "id": "3",
+            "text": "Ширину столбца"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "sql-quality-checkpoint-1"
     },
     {
       "id": "sql-quality-b08",
@@ -129,35 +177,6 @@
         "walkthrough": "Если у заказа несколько позиций, JOIN Orders → OrderItems создаёт несколько строк на заказ. SUM(Orders.total) после такого JOIN может задвоить сумму; нужно агрегировать позиции отдельно или считать на правильном grain.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "sql-quality-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "После JOIN сумма заказов увеличилась, хотя исходная таблица orders не менялась. Что проверить первым?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Цвет дашборда"
-          },
-          {
-            "id": "1",
-            "text": "Кардинальность JOIN и размножение строк"
-          },
-          {
-            "id": "2",
-            "text": "Название CTE"
-          },
-          {
-            "id": "3",
-            "text": "Ширину столбца"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "sql-quality-checkpoint-1"
     },
     {
       "id": "sql-quality-b14",

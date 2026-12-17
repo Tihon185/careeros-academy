@@ -50,6 +50,25 @@
       }
     },
     {
+      "id": "api-security-auth-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "api-security-auth-micro-check",
+      "payload": {
+        "statement": "Успешная authentication сама по себе гарантирует пользователю доступ к любому объекту в системе.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "api-security-auth-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +97,35 @@
         "body": "Для login, password reset, OTP, поиска и дорогих операций определяй ограничения частоты, окна, ключ группировки и реакцию на превышение. Rate limit может зависеть от пользователя, IP, API key или endpoint. Не проектируй одну глобальную квоту без анализа shared NAT и легитимных всплесков. Описывай 429, Retry-After, мониторинг и безопасную деградацию.",
         "section_type": "applied"
       }
+    },
+    {
+      "id": "api-security-auth-b11",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Пользователь вошёл в систему, но пытается получить чужой order через изменение ID в URL. Что должна проверить система?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Только наличие валидного access token"
+          },
+          {
+            "id": "1",
+            "text": "Право субъекта на конкретный ресурс и действие"
+          },
+          {
+            "id": "2",
+            "text": "Только наличие роли customer"
+          },
+          {
+            "id": "3",
+            "text": "Только длину order ID"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-security-auth-checkpoint-1"
     },
     {
       "id": "api-security-auth-b08",
@@ -109,35 +157,6 @@
         "walkthrough": "GET /api/orders/ord_912. Сервис проверяет access token, получает subject_id=usr_15, затем загружает order и сравнивает order.customer_id с subject_id или проверяет отдельное support permission. Если право отсутствует, данные заказа не возвращаются. Нельзя полагаться на скрытие кнопки в UI или на непредсказуемость ID.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "api-security-auth-b11",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Пользователь вошёл в систему, но пытается получить чужой order через изменение ID в URL. Что должна проверить система?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Только наличие валидного access token"
-          },
-          {
-            "id": "1",
-            "text": "Право субъекта на конкретный ресурс и действие"
-          },
-          {
-            "id": "2",
-            "text": "Только наличие роли customer"
-          },
-          {
-            "id": "3",
-            "text": "Только длину order ID"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "api-security-auth-checkpoint-1"
     },
     {
       "id": "api-security-auth-b12",
