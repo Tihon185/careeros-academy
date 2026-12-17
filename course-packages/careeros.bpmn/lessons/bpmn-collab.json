@@ -278,18 +278,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "A lane groups work by role or responsibility inside a participant. Use separate pools for independent participants that exchange messages, not for every team or step.",
-          "Model an external payment provider as a separate participant. Show requests and callbacks as message flows, with clear ownership on each side of the boundary.",
-          "Review every task and handoff: identify who acts, who owns the result and who receives the message. Do not assign external partners' internal deadlines to your team."
+          "Lane группирует действия по роли или ответственности внутри участника. Отдельные pools нужны для независимых участников, обменивающихся сообщениями, а не для каждой команды.",
+          "Внешнего платёжного провайдера моделируй отдельным участником. Покажи запросы и callback как message flow и обозначь ответственность каждой стороны.",
+          "Проверь каждую задачу и передачу: кто выполняет действие, отвечает за результат и получает сообщение. Не назначай своей команде сроки внутренних операций партнёра."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "A lane groups work by role or responsibility inside a participant. Use separate pools for independent participants that exchange messages, not for every team or step.",
-    "Model an external payment provider as a separate participant. Show requests and callbacks as message flows, with clear ownership on each side of the boundary.",
-    "Review every task and handoff: identify who acts, who owns the result and who receives the message. Do not assign external partners' internal deadlines to your team."
+    "Lane группирует действия по роли или ответственности внутри участника. Отдельные pools нужны для независимых участников, обменивающихся сообщениями, а не для каждой команды.",
+    "Внешнего платёжного провайдера моделируй отдельным участником. Покажи запросы и callback как message flow и обозначь ответственность каждой стороны.",
+    "Проверь каждую задачу и передачу: кто выполняет действие, отвечает за результат и получает сообщение. Не назначай своей команде сроки внутренних операций партнёра."
   ],
   "glossary_ref": "bpmn-collab-glossary"
 }

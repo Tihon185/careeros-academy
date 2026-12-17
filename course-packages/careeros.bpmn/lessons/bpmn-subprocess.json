@@ -258,18 +258,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Use a BPMN transaction subprocess only when its success and cancellation protocol reflects a real business transaction. Define the compensation boundary explicitly.",
-          "Trace success, business rejection and technical failure through the model. Check reachability, intermediate states and a valid end state for every path.",
-          "Make compensation ownership explicit: who triggers it, which participant performs it, how the result is recorded and what happens if compensation also fails."
+          "Используй BPMN transaction subprocess только тогда, когда протокол успеха и отмены отражает реальную бизнес-транзакцию. Явно определи границу compensation.",
+          "Пройди по модели три сценария: успех, бизнес-отказ и техническая ошибка. Проверь достижимость элементов, промежуточные состояния и корректный конечный статус.",
+          "Определи владельца compensation: кто запускает действие, какой участник его выполняет, как фиксируется результат и что происходит при неудаче самой компенсации."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Use a BPMN transaction subprocess only when its success and cancellation protocol reflects a real business transaction. Define the compensation boundary explicitly.",
-    "Trace success, business rejection and technical failure through the model. Check reachability, intermediate states and a valid end state for every path.",
-    "Make compensation ownership explicit: who triggers it, which participant performs it, how the result is recorded and what happens if compensation also fails."
+    "Используй BPMN transaction subprocess только тогда, когда протокол успеха и отмены отражает реальную бизнес-транзакцию. Явно определи границу compensation.",
+    "Пройди по модели три сценария: успех, бизнес-отказ и техническая ошибка. Проверь достижимость элементов, промежуточные состояния и корректный конечный статус.",
+    "Определи владельца compensation: кто запускает действие, какой участник его выполняет, как фиксируется результат и что происходит при неудаче самой компенсации."
   ],
   "glossary_ref": "bpmn-subprocess-glossary"
 }

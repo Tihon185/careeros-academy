@@ -278,18 +278,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "A To-Be model should express a testable hypothesis and explain how a change affects the process metric. Add a guardrail to protect service quality.",
-          "Focus on the dominant wait or bottleneck. Reducing a short activity has little effect on lead time while a much longer approval queue remains.",
-          "Automation changes responsibilities as well as steps. Show who monitors exceptions, corrects misrouting and owns the final process outcome."
+          "Модель To-Be должна содержать проверяемую гипотезу и объяснять, как изменение повлияет на метрику процесса. Добавь guardrail для защиты качества сервиса.",
+          "Сосредоточься на главном ожидании или bottleneck. Ускорение короткой операции почти не повлияет на lead time, если длинная очередь согласования останется.",
+          "Автоматизация меняет не только шаги, но и ответственность. Покажи, кто следит за исключениями, исправляет ошибочную маршрутизацию и отвечает за итог."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "A To-Be model should express a testable hypothesis and explain how a change affects the process metric. Add a guardrail to protect service quality.",
-    "Focus on the dominant wait or bottleneck. Reducing a short activity has little effect on lead time while a much longer approval queue remains.",
-    "Automation changes responsibilities as well as steps. Show who monitors exceptions, corrects misrouting and owns the final process outcome."
+    "Модель To-Be должна содержать проверяемую гипотезу и объяснять, как изменение повлияет на метрику процесса. Добавь guardrail для защиты качества сервиса.",
+    "Сосредоточься на главном ожидании или bottleneck. Ускорение короткой операции почти не повлияет на lead time, если длинная очередь согласования останется.",
+    "Автоматизация меняет не только шаги, но и ответственность. Покажи, кто следит за исключениями, исправляет ошибочную маршрутизацию и отвечает за итог."
   ],
   "glossary_ref": "bpmn-improve-glossary"
 }

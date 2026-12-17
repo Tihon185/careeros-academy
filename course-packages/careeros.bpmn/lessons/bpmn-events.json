@@ -278,18 +278,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Every exception path must reach a meaningful business or technical outcome. Define what happens to completed work, data, ownership and possible retries after a timeout.",
-          "Use an event-based gateway when the next path depends on which event happens first, such as a partner response, timeout or rejection.",
-          "Check every branch for its final status, notification, next owner and retry rules. Ensure tokens terminate correctly and parallel branches are synchronised."
+          "Каждая exception path должна завершаться понятным бизнес- или техническим результатом. Определи судьбу данных, выполненной работы, ответственности и повторов после timeout.",
+          "Используй event-based gateway, когда дальнейший поток зависит от события, которое наступит первым: ответа партнёра, таймера или отказа.",
+          "Для каждой ветви укажи итоговый статус, уведомление, следующего владельца и правила retry. Проверь завершение токенов и синхронизацию параллельных ветвей."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Every exception path must reach a meaningful business or technical outcome. Define what happens to completed work, data, ownership and possible retries after a timeout.",
-    "Use an event-based gateway when the next path depends on which event happens first, such as a partner response, timeout or rejection.",
-    "Check every branch for its final status, notification, next owner and retry rules. Ensure tokens terminate correctly and parallel branches are synchronised."
+    "Каждая exception path должна завершаться понятным бизнес- или техническим результатом. Определи судьбу данных, выполненной работы, ответственности и повторов после timeout.",
+    "Используй event-based gateway, когда дальнейший поток зависит от события, которое наступит первым: ответа партнёра, таймера или отказа.",
+    "Для каждой ветви укажи итоговый статус, уведомление, следующего владельца и правила retry. Проверь завершение токенов и синхронизацию параллельных ветвей."
   ],
   "glossary_ref": "bpmn-events-glossary"
 }

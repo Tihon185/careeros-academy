@@ -258,18 +258,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Balance speed with quality: pair cycle time or SLA with resolution quality, reopen rate or defect measures to avoid harmful local optimisation.",
-          "For each To-Be change, connect the mechanism to an expected metric movement. Compare it with an As-Is baseline rather than claiming improvement by design alone.",
-          "Pilot the change on a controlled segment before scaling. Compare similar periods and review side effects, user feedback and data quality."
+          "Балансируй скорость и качество: сопоставляй cycle time или SLA с resolution quality, reopen rate или дефектами, чтобы не оптимизировать одну метрику в ущерб другой.",
+          "Для каждого изменения To-Be свяжи механизм с ожидаемым движением метрики. Сравнивай результат с baseline As-Is, а не заявляй эффект заранее.",
+          "Перед масштабированием проведи пилот на ограниченном сегменте. Сравни сопоставимые периоды и оцени побочные эффекты, обратную связь и качество данных."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Balance speed with quality: pair cycle time or SLA with resolution quality, reopen rate or defect measures to avoid harmful local optimisation.",
-    "For each To-Be change, connect the mechanism to an expected metric movement. Compare it with an As-Is baseline rather than claiming improvement by design alone.",
-    "Pilot the change on a controlled segment before scaling. Compare similar periods and review side effects, user feedback and data quality."
+    "Балансируй скорость и качество: сопоставляй cycle time или SLA с resolution quality, reopen rate или дефектами, чтобы не оптимизировать одну метрику в ущерб другой.",
+    "Для каждого изменения To-Be свяжи механизм с ожидаемым движением метрики. Сравнивай результат с baseline As-Is, а не заявляй эффект заранее.",
+    "Перед масштабированием проведи пилот на ограниченном сегменте. Сравни сопоставимые периоды и оцени побочные эффекты, обратную связь и качество данных."
   ],
   "glossary_ref": "bpmn-kpi-glossary"
 }
