@@ -231,9 +231,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Оцени готовность к handover: Новый участник команды должен понять scope, терминологию, зависимости, открытые вопросы, ограничения и критерии завершения без устного пересказа автора. Раздели confirmed decisions, assumptions, open questions и deferred scope. Добавь владе",
-          "Проведи review как конструктивную обратную связь: Формулируй замечание через наблюдение, риск и предложение. Вместо «схема плохая» напиши: «В ветке timeout не определено, может ли операция уже завершиться; есть риск повторного списания. Добавить проверку статуса и idempotency rule». Укажи ",
-          "Собери review report и закрой цикл: Итог включает scope review, критические дефекты, некритические улучшения, открытые вопросы, владельцев и результат повторной проверки. Не закрывай замечание только после редактирования текста: проверь, что согласованные артефакты и тесты об"
+          "A good handover explains scope, terms, dependencies, open questions, constraints and completion criteria. Separate confirmed decisions from assumptions and deferred work.",
+          "Give feedback as observation, risk and recommendation. For example, an undefined timeout path can cause duplicate charges; propose a status check and idempotency rule.",
+          "A review report lists critical issues, improvements, owners and open questions. Close findings only after affected artefacts and tests are updated and rechecked."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

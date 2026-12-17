@@ -231,9 +231,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Добавь проверку результата без выдуманных метрик: Если у тебя нет реальных пользователей и аналитики, не придумывай рост retention или экономию времени. Вместо этого укажи проведённые проверки: тестовые сценарии, ручная валидация, проверки API, SQL queries, feedback от конкретного тестиров",
-          "Сделай выводы и next steps: Закрой кейс разделами: что было решено, какие риски остались, что ты сделал бы следующим и какую информацию хотел бы получить от пользователей/бизнеса. Покажи, как новые данные могут изменить приоритеты или архитектурное решение. Не предста",
-          "Подготовь версию для интервью: Сделай короткий 2–3 минутный walkthrough и расширенную 8–10 минутную версию. Начни с проблемы, затем расскажи свою роль, ключевое решение, артефакт, компромисс и результат/статус. Подготовь ответы: почему такой scope, как выявлял требования"
+          "Do not invent retention, revenue or time-saving metrics. Report the tests and evidence you actually have, and state what remains unverified.",
+          "Close the case with decisions made, remaining risks, next steps and data needed. Explain how new evidence could change priorities or architecture.",
+          "Prepare a short and a detailed interview walkthrough: problem, role, decision, artefact, trade-off and verified result or current status."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

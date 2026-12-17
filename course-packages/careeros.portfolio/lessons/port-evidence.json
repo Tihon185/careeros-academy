@@ -251,9 +251,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Удаляй чувствительные и чужие данные: Перед публикацией убери реальные имена, email, телефоны, финансовые показатели, ключи API, внутренние URL и закрытые документы. Для учебного проекта используй синтетические данные и подпиши их как демонстрационные. Не публикуй work product ",
-          "Выбери доказательства по компетенциям: Для requirements подойдут problem statement, user stories, AC и change impact. Для BPMN — модель с объяснёнными событиями, gateway и exception paths. Для system analysis — context, sequence, ERD и API contract. Для SQL — постановка вопроса,",
-          "Оформи артефакты для читателя: Каждая диаграмма должна иметь название, легенду при необходимости, границу процесса, роли и понятный уровень детализации. Для длинного документа добавь оглавление и короткий executive summary. Используй одинаковые названия сущностей в текст"
+          "Remove personal, confidential and third-party data before publishing. Use synthetic data when needed and label it as illustrative; never expose keys or private documents.",
+          "Choose evidence that demonstrates specific skills: requirements, BPMN, system analysis, SQL or API design. Explain the decision behind each artefact.",
+          "Make artefacts readable with titles, scope, legends and consistent names. Add a short summary so reviewers can understand the point without a guided walkthrough."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
