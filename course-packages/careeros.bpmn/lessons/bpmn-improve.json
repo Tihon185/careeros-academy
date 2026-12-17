@@ -287,9 +287,9 @@
     }
   ],
   "recap": [
-    "To-Be должен содержать проверяемую гипотезу: Для каждого изменения укажи предполагаемый механизм эффекта: например, автоматическое назначение по категории должно уменьшить ручную маршрутизацию. Затем выбери метрику результата и guardrail, который защищает качество: время назначения пл",
-    "Числовой пример анализа узкого места: Предположим, заявка проходит регистрацию 5 минут, проверку 8 минут и ожидание согласования в среднем 18 часов. Ускорение регистрации с 5 до 2 минут почти не меняет полный lead time, если согласование остаётся основным ожиданием. Это не озна",
-    "После To-Be пересмотри роли и контроль: Автоматизация маршрутизации может уменьшить ручную работу, но также создать риск ошибочного назначения. В целевой модели покажи, кто мониторит исключения, как исправляется классификация, где хранится история решения и какой сотрудник может "
+    "A To-Be model should express a testable hypothesis and explain how a change affects the process metric. Add a guardrail to protect service quality.",
+    "Focus on the dominant wait or bottleneck. Reducing a short activity has little effect on lead time while a much longer approval queue remains.",
+    "Automation changes responsibilities as well as steps. Show who monitors exceptions, corrects misrouting and owns the final process outcome."
   ],
   "glossary_ref": "bpmn-improve-glossary"
 }

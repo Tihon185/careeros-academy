@@ -287,9 +287,9 @@
     }
   ],
   "recap": [
-    "Lane показывает ответственность, а не отдельную систему: Lane обычно группирует действия по роли, подразделению или ответственности внутри участника. Не создавай lane для каждого шага и не превращай каждую команду в отдельный pool без причины. Если внешний поставщик самостоятельно выполняет проце",
-    "Кейс: заказ и внешний платёжный провайдер: В процессе оформления заказа клиент нажимает «Оплатить», наш backend отправляет запрос провайдеру, а провайдер возвращает результат или уведомляет отдельным callback. Наш процесс и процесс провайдера — разные участники; границы ответственно",
-    "Проверь модель на владельца каждого действия: Пройди каждую задачу и спроси: кто выполняет действие, кто отвечает за результат, кто получает сообщение и кто может изменить состояние? Если действие нарисовано в pool внешнего партнёра, наша команда не должна обещать его внутренний срок и"
+    "A lane groups work by role or responsibility inside a participant. Use separate pools for independent participants that exchange messages, not for every team or step.",
+    "Model an external payment provider as a separate participant. Show requests and callbacks as message flows, with clear ownership on each side of the boundary.",
+    "Review every task and handoff: identify who acts, who owns the result and who receives the message. Do not assign external partners' internal deadlines to your team."
   ],
   "glossary_ref": "bpmn-collab-glossary"
 }

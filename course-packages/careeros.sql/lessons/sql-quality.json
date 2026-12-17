@@ -276,9 +276,9 @@
     }
   ],
   "recap": [
-    "Data quality issue должен быть воспроизводимым: Для каждого дефекта укажи поле или связь, правило, число/долю нарушений, примеры идентификаторов и влияние на downstream отчёт или процесс. Разделяй дефект источника, ошибку трансформации и неверное бизнес-определение. Прежде чем исправлять",
-    "Кейс: отчёт по продажам завышает выручку: Проверь порядок анализа: определение revenue, статусы заказов, возвраты, валюта и налог; затем grain и joins; затем дубликаты, NULL и временное окно. Не начинай с ручного удаления подозрительных строк. Сравни сумму на уровне order header с ",
-    "Сформулируй data-quality rule как проверку: Правило «у заказа должен быть клиент» можно превратить в anti-join или проверку отсутствующих FK. Правило «сумма заказа неотрицательна» — в range/constraint check. Для уникальности нужны ключ и граница: уникален ли email глобально, внутри t"
+    "Document each data defect with its rule, affected field or relation, count, sample IDs and downstream impact. Separate source issues from transformation and definition errors.",
+    "Trace inflated revenue through its definition, order statuses, refunds, currency, grain, JOINs and time window. Compare order-level totals before removing rows.",
+    "A data-quality rule needs a clear key, scope and condition. Translate it into a reproducible SQL check or database constraint."
   ],
   "glossary_ref": "sql-quality-glossary"
 }

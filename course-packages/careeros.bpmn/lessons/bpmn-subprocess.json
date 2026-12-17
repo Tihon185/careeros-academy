@@ -267,9 +267,9 @@
     }
   ],
   "recap": [
-    "Транзакционные границы и согласованность: В BPMN transaction subprocess может описывать транзакционную область с протоколом успеха или отмены. Прежде чем применять этот элемент, выясни, соответствует ли он реальной бизнес-транзакции и модели ответственности. Не смешивай его с техни",
-    "Читай модель по сценариям: Проведи по диаграмме минимум три трассы: успешное завершение, бизнес-отказ и техническое исключение. Для каждой запиши стартовое событие, выполненные задачи, точки решения, события и конечный статус. Это выявляет недостижимые элементы, неза",
-    "Проверяй границы ответственности: Компенсация может выполняться другим участником, например платёжным провайдером или складом. Покажи message flow и владельца действия, если это важно для анализа. Уточни, кто инициирует компенсацию, как фиксируется её результат, что происхо"
+    "Use a BPMN transaction subprocess only when its success and cancellation protocol reflects a real business transaction. Define the compensation boundary explicitly.",
+    "Trace success, business rejection and technical failure through the model. Check reachability, intermediate states and a valid end state for every path.",
+    "Make compensation ownership explicit: who triggers it, which participant performs it, how the result is recorded and what happens if compensation also fails."
   ],
   "glossary_ref": "bpmn-subprocess-glossary"
 }

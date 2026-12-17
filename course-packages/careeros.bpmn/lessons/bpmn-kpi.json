@@ -267,9 +267,9 @@
     }
   ],
   "recap": [
-    "Не оптимизируй одну метрику в ущерб другой: Сокращение времени обработки может привести к большему числу повторных обращений или отказов. Для balanced scorecard используй ведущие и защитные метрики: cycle time вместе с resolution quality, SLA вместе с reopen rate, throughput вместе с",
-    "Сравнивай As-Is и To-Be проверяемо: В To-Be укажи, какой механизм изменяет показатель: автоматическая проверка убирает ручное ожидание, параллельная работа сокращает критический путь, единая очередь уменьшает потерю заявок. Для каждого изменения запиши гипотезу, ожидаемое нап",
-    "Проведи пилот и измерь эффект: Перед масштабированием можно проверить решение на ограниченном сегменте. Сравни сопоставимые периоды или группы, учитывая сезонность и изменение состава обращений. Проверь побочные эффекты, обратную связь пользователей и качество данных. Ес"
+    "Balance speed with quality: pair cycle time or SLA with resolution quality, reopen rate or defect measures to avoid harmful local optimisation.",
+    "For each To-Be change, connect the mechanism to an expected metric movement. Compare it with an As-Is baseline rather than claiming improvement by design alone.",
+    "Pilot the change on a controlled segment before scaling. Compare similar periods and review side effects, user feedback and data quality."
   ],
   "glossary_ref": "bpmn-kpi-glossary"
 }

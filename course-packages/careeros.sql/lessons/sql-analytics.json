@@ -276,9 +276,9 @@
     }
   ],
   "recap": [
-    "RANK, DENSE_RANK и ROW_NUMBER отвечают на разные вопросы: ROW_NUMBER назначает уникальный порядковый номер строке; при равенстве sort key порядок без дополнительного tie-breaker не гарантирован. RANK даёт одинаковое место равным значениям и пропускает следующие номера. DENSE_RANK также объединяет ",
-    "Практика: последний заказ по каждому клиенту: Сначала зафиксируй, что считается последним: максимальная дата создания, дата оплаты или дата завершения? При одинаковом timestamp нужен tie-breaker, например уникальный order id, если правило допускает выбирать его. Затем присвой ROW_NUMBE",
-    "Разделяй вычисление и фильтрацию по этапам: Оконные функции вычисляются после этапов WHERE и GROUP BY и не фильтруются напрямую в WHERE того же уровня запроса в PostgreSQL. Поэтому типичный шаблон — вычислить row_number в CTE или подзапросе, затем отфильтровать rn во внешнем SELECT. "
+    "ROW_NUMBER assigns unique row numbers; RANK leaves gaps after ties, while DENSE_RANK gives tied values the same rank without gaps.",
+    "Define what “latest” means before ranking: created, paid or completed time may differ. Add a deterministic tie-breaker when timestamps match.",
+    "Calculate a window value in a CTE or subquery, then filter it in the outer query. PostgreSQL does not allow filtering that window alias in the same WHERE clause."
   ],
   "glossary_ref": "sql-analytics-glossary"
 }
