@@ -231,9 +231,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Расположи релизы по ценности и риску: Проведи release slicing горизонтальными линиями по карте. Первый срез должен завершать основной путь с минимальным набором условий. Следующие добавляют альтернативы, автоматизацию, удобство и масштабирование. Учитывай зависимости, complianc",
-          "Проверь stories на независимость и тестируемость: После карты декомпозируй selected slice в stories, acceptance criteria и задачи. Проверь, понятны ли границы, есть ли данные для проверки, нет ли скрытых cross-team dependencies. INVEST — полезная эвристика, но не механический сертификат ка",
-          "Поддерживай карту при изменении понимания: Story Map не заменяет backlog и не является раз и навсегда утверждённым планом. Обновляй карту после discovery, usability feedback и delivery learnings. Архивируй устаревшие истории, записывай решения и связывай stories с outcomes. Карта до"
+          "Shape releases as coherent slices through the primary user journey. Add edge cases and automation later according to value, risk and dependencies.",
+          "Use INVEST as a review heuristic: stories should be understandable, negotiable, valuable, estimable, small and testable in context.",
+          "Update the Story Map after discovery, feedback and delivery learning. Link stories to outcomes and archive items that no longer represent user value."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

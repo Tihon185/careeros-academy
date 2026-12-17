@@ -231,9 +231,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Используй cumulative flow diagram: Cumulative Flow Diagram показывает накопительное число задач по состояниям во времени. Расширение полосы определённого статуса может сигнализировать накопление очереди или блокировку. Диаграмма не объясняет причину сама по себе: нужно прове",
-          "Применяй метрики как диагностический инструмент: Если cycle time растёт, раздели данные по этапам, классам обслуживания, типам задач и причинам блокировки. Если throughput падает, проверь размер work items и доступность ресурсов, а не делай вывод о снижении усилий людей. Flow metrics поле",
-          "Сформулируй эксперимент улучшения: Выбери один bottleneck, сформулируй гипотезу, intervention и guardrail. Например, ограничить WIP в review и назначить ротацию reviewer. Измерь baseline и результат на сопоставимом интервале; проверь, не ухудшились ли defect rate или качеств"
+          "A cumulative flow diagram reveals growing queues and blocked states, but not their cause. Investigate work-item age, handoffs and policies behind the widening band.",
+          "Use cycle time, throughput and WIP to diagnose the system. Segment by work type and blockers; do not infer individual effort from delivery counts.",
+          "An improvement experiment needs one bottleneck, a testable hypothesis, an intervention, a baseline and a quality guardrail. Compare results over similar periods."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

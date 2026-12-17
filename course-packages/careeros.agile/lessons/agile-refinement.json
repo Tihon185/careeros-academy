@@ -283,9 +283,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Story slicing должен сохранять end-to-end ценность: Разбивай по варианту использования, бизнес-правилу, каналу или минимально полезному сценарию, а не только по техническому слою. Сначала можно поддержать один тип пользователя или один формат данных, затем расширять. Не оставляй все ошибки, ",
-          "Пример: слишком большая story: «Как менеджер, я хочу управлять всеми пользователями компании» объединяет поиск, создание, блокировку, роли, импорт и аудит. Раздели по законченной цели: просмотреть список, пригласить пользователя, изменить роль, заблокировать доступ. Пров",
-          "Refinement снижает неопределённость, а не обещает точность: На refinement команда обсуждает смысл, границы, неизвестное, зависимости и критерии. Оценка — это прогноз в условиях неопределённости, не контракт на точную продолжительность. Если обсуждение выявило неизвестную интеграцию или доменное прав"
+          "Slice stories by end-to-end user value, business rule or useful scenario, not only by technical layer. Keep each slice testable and releasable.",
+          "Break broad user management into finished goals such as view users, invite a person, change a role and revoke access. Add audit and import flows separately.",
+          "Refinement reduces uncertainty around scope, dependencies and acceptance. Estimates are forecasts, not delivery contracts; investigate unknown integrations before committing."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
