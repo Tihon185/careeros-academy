@@ -251,9 +251,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Граница системы — управляемое решение о scope: Система может использовать внешний сервис, но это не означает, что его функции входят в scope вашего продукта. Укажи, что контролирует ваша команда, что предоставляет поставщик, какие данные передаются и кто отвечает за ошибку. Для спорной ",
-          "Кейс: определить, кто владеет данными: Приложение хранит профиль пользователя, а внешний identity provider подтверждает его идентичность. Не смешивай владение учётной записью с владением бизнес-профилем: провайдер может выдавать устойчивый идентификатор и claims, но приложение о",
-          "Проверь скрытые внешние зависимости: Помимо очевидных API, у системы могут быть аналитические SDK, push-провайдеры, файловое хранилище, почтовый сервис, платежи, карты или корпоративная SSO. Для каждой зависимости оцени, блокирует ли она ключевой сценарий, какие данные получае"
+          "Define system scope, external participants, data flows and ownership. Using a supplier does not automatically make its internal functions part of your product.",
+          "An identity provider verifies identity; the application owns its business profile and domain rules. Document stable IDs, claims and what the app stores.",
+          "Map hidden dependencies such as analytics, push, storage, email and SSO. Assess which data they receive and whether their failure blocks a critical journey."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

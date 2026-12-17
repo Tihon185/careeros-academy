@@ -231,9 +231,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Разделяй технические и бизнес-ошибки: Нехватка денег, запрет операции и невалидные данные — бизнес-результаты; timeout, недоступность сервиса и повреждённый ответ — технические проблемы. Разные ошибки требуют разных сообщений, retry policy и владельцев. Для каждого типа укажи, ",
-          "Учитывай consistency и события: При асинхронной интеграции данные разных сервисов могут обновляться не одновременно. Опиши, какое состояние пользователь увидит в переходный момент, когда оно считается окончательным и как разрешаются повторные/запоздавшие события. Если соб",
-          "Зафиксируй ownership и SLA интерфейса: Интеграционный контракт включает owner, endpoint/event, схему данных, auth, timeout, retry, rate limit, error model, versioning и support contact. Если SLA неизвестен, пометь как open question и запроси подтверждение. Границы ответственност"
+          "Separate business failures from technical failures. Invalid data or denied operations need different handling from timeouts and unavailable services.",
+          "With eventual consistency, describe what users see while systems are out of sync, when a state becomes final and how delayed or repeated events are resolved.",
+          "An integration contract names the owner, interface, schema, auth, timeouts, retries, limits, errors and support contact. Record an unknown SLA as an open question."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
