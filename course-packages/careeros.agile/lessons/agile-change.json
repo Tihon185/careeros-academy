@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Decision log сохраняет логику компромиссов: Для существенного решения фиксируй контекст, варианты, критерии, принятое решение, последствия, дату и владельца. Это помогает новым участникам понять, почему выбрали конкретный вариант, и пересмотреть его при изменении условий. Не превраща",
-    "Кейс: новое поле в API посреди спринта: Поле выглядит небольшим изменением, но нужно узнать, обязательно ли оно, как вычисляется, кто его владелец, влияет ли на существующих клиентов и миграцию данных. Проверь acceptance criteria, схему response, SDK, интеграционные тесты, analyt",
-    "Отделяй urgent defect от новой возможности: Критичный дефект может требовать немедленной реакции, тогда как новая возможность обычно проходит приоритизацию по value, risk, effort и зависимости. Но само слово urgent не должно автоматически обходить процесс. Уточни влияние на пользоват"
+    "Decision log records context, options, criteria, rationale, consequences, date and owner. Revisit the decision when its assumptions or constraints change.",
+    "Before adding an API field mid-sprint, check its business need, owner, schema, existing clients, migration, tests, analytics and backward compatibility.",
+    "Urgency alone does not bypass prioritisation. Separate critical defects from new features and assess user impact, risk, effort and dependencies."
   ],
   "glossary_ref": "agile-change-glossary"
 }

@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Backlog — не склад пожеланий: Элемент backlog должен иметь контекст, цель, приоритет, связи и актуальное состояние. Дублирующиеся или давно не подтверждённые записи повышают шум и скрывают важную работу. Во время refinement проверь актуальность, зависимости и готовность",
-    "Кейс: задача застряла в In Review: Сначала выясни смысл статуса: ждёт code review, аналитической проверки, тестирования или решения заказчика? Если статус объединяет разные типы ожидания, команда не увидит bottleneck. Можно добавить чёткие переходы и владельцев, но не нужно ",
-    "Definition of Done и acceptance criteria не одно и то же: Acceptance Criteria относятся к конкретному поведению истории: что должно происходить в её сценарии. Definition of Done — общий стандарт завершённости инкремента: review, тесты, документация, безопасность и другие обязательные проверки кома"
+    "A useful backlog item has context, outcome, priority, dependencies and a current owner. Remove duplicates and revisit stale requests during refinement.",
+    "Clarify what an In Review status actually means and who owns the wait. Split distinct review or approval stages when one status hides the bottleneck.",
+    "Acceptance Criteria define one story's behaviour; Definition of Done is the team's shared quality bar for every completed increment."
   ],
   "glossary_ref": "agile-jira-glossary"
 }
