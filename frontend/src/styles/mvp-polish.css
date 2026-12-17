@@ -148,3 +148,51 @@
   background: linear-gradient(90deg, #8b75e8, #bbaeff);
   transition: width .28s ease;
 }
+
+
+/* Narrow lesson player: keep intrinsic controls inside the available grid track. */
+@media (max-width: 560px) {
+  .page-content,
+  .learning-layout,
+  .lesson-sidebar,
+  .lesson-main,
+  .lesson-content-stream,
+  .learning-block-wrap,
+  .content-card {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .lesson-top-meta {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+  .matching-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+    min-width: 0;
+  }
+  .matching-source,
+  .matching-row select {
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+  }
+  .matching-arrow {
+    display: none;
+  }
+  .ordering-row {
+    min-width: 0;
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+  }
+  .answer-option {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .sql-workspace,
+  .sql-editor,
+  .bpmn-canvas-wrap {
+    min-width: 0;
+    max-width: 100%;
+  }
+}

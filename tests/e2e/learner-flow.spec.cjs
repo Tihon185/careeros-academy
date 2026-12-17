@@ -448,11 +448,11 @@ test('student completes interactive lessons, SQL/BPMN labs and final exam', asyn
 
   const falseTrue = page.locator('#block-tf-check');
   const xpBeforeWrongAnswer = harness.state.xp;
-  await falseTrue.getByRole('button', { name: 'Верно' }).click();
+  await falseTrue.getByRole('button', { name: 'Верно', exact: true }).click();
   await falseTrue.getByRole('button', { name: 'Проверить ответ' }).click();
   await expect(falseTrue.getByText(/Пока неверно/)).toBeVisible();
   expect(harness.state.xp).toBe(xpBeforeWrongAnswer);
-  await falseTrue.getByRole('button', { name: 'Неверно' }).click();
+  await falseTrue.getByRole('button', { name: 'Неверно', exact: true }).click();
   await falseTrue.getByRole('button', { name: 'Проверить ответ' }).click();
   await expect(falseTrue.getByText(/Ответ верный/)).toBeVisible();
 
