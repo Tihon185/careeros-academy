@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Remove personal, confidential and third-party data before publishing. Use synthetic data when needed and label it as illustrative; never expose keys or private documents.",
-          "Choose evidence that demonstrates specific skills: requirements, BPMN, system analysis, SQL or API design. Explain the decision behind each artefact.",
-          "Make artefacts readable with titles, scope, legends and consistent names. Add a short summary so reviewers can understand the point without a guided walkthrough."
+          "Удали персональные, конфиденциальные и чужие данные перед публикацией. Используй синтетические данные с соответствующей пометкой; не раскрывай ключи и закрытые документы.",
+          "Подбирай доказательства под конкретные навыки: requirements, BPMN, system analysis, SQL или API design. Объясни решение, которое отражает каждый артефакт.",
+          "Оформляй материалы для читателя: заголовок, scope, легенда и единые названия. Добавь краткое резюме, чтобы смысл был понятен без устного рассказа."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Remove personal, confidential and third-party data before publishing. Use synthetic data when needed and label it as illustrative; never expose keys or private documents.",
-    "Choose evidence that demonstrates specific skills: requirements, BPMN, system analysis, SQL or API design. Explain the decision behind each artefact.",
-    "Make artefacts readable with titles, scope, legends and consistent names. Add a short summary so reviewers can understand the point without a guided walkthrough."
+    "Удали персональные, конфиденциальные и чужие данные перед публикацией. Используй синтетические данные с соответствующей пометкой; не раскрывай ключи и закрытые документы.",
+    "Подбирай доказательства под конкретные навыки: requirements, BPMN, system analysis, SQL или API design. Объясни решение, которое отражает каждый артефакт.",
+    "Оформляй материалы для читателя: заголовок, scope, легенда и единые названия. Добавь краткое резюме, чтобы смысл был понятен без устного рассказа."
   ],
   "glossary_ref": "port-evidence-glossary"
 }

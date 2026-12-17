@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Show request IDs or idempotency keys when a response may be lost after the server commits. A retry must not create a duplicate order or payment.",
-          "For double-click or retry scenarios, show UI feedback and server-side deduplication. Model the UI, API, domain service and storage responsibilities separately.",
-          "Client validation improves usability, but the server must enforce rules. The domain service applies business logic and the database protects critical invariants."
+          "Покажи request ID или idempotency key на случай, когда ответ потерялся после сохранения на сервере. Повтор не должен создавать второй заказ или платёж.",
+          "Для двойного нажатия и retry покажи обратную связь UI и дедупликацию на сервере. Раздели ответственность UI, API, доменного сервиса и хранилища.",
+          "Валидация клиента улучшает удобство, но правила обязан проверять сервер. Доменный сервис применяет бизнес-логику, а БД защищает инварианты."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Show request IDs or idempotency keys when a response may be lost after the server commits. A retry must not create a duplicate order or payment.",
-    "For double-click or retry scenarios, show UI feedback and server-side deduplication. Model the UI, API, domain service and storage responsibilities separately.",
-    "Client validation improves usability, but the server must enforce rules. The domain service applies business logic and the database protects critical invariants."
+    "Покажи request ID или idempotency key на случай, когда ответ потерялся после сохранения на сервере. Повтор не должен создавать второй заказ или платёж.",
+    "Для двойного нажатия и retry покажи обратную связь UI и дедупликацию на сервере. Раздели ответственность UI, API, доменного сервиса и хранилища.",
+    "Валидация клиента улучшает удобство, но правила обязан проверять сервер. Доменный сервис применяет бизнес-логику, а БД защищает инварианты."
   ],
   "glossary_ref": "sys-sequence-glossary"
 }

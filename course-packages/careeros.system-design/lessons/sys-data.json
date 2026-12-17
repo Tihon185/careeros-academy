@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Model entity states, events, guards, actions and valid outcomes. Define conditions for transitions such as Submitted to Cancelled, including payment checks.",
-          "When a record is referenced by history, physical deletion may destroy meaning or break relations. Consider archiving or storing a historical snapshot.",
-          "Normalize repeated facts to prevent update anomalies, but preserve snapshots when historical values must remain true even after the source changes."
+          "Опиши состояния сущности, события, guards, действия и допустимые результаты. Для перехода Submitted → Cancelled задай условия, включая проверку оплаты.",
+          "Если на запись ссылается история, физическое удаление может разрушить смысл данных или связи. Рассмотри архивирование или исторический snapshot.",
+          "Нормализация устраняет аномалии обновления, но сохраняй snapshot, когда историческое значение должно оставаться неизменным после изменения источника."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Model entity states, events, guards, actions and valid outcomes. Define conditions for transitions such as Submitted to Cancelled, including payment checks.",
-    "When a record is referenced by history, physical deletion may destroy meaning or break relations. Consider archiving or storing a historical snapshot.",
-    "Normalize repeated facts to prevent update anomalies, but preserve snapshots when historical values must remain true even after the source changes."
+    "Опиши состояния сущности, события, guards, действия и допустимые результаты. Для перехода Submitted → Cancelled задай условия, включая проверку оплаты.",
+    "Если на запись ссылается история, физическое удаление может разрушить смысл данных или связи. Рассмотри архивирование или исторический snapshot.",
+    "Нормализация устраняет аномалии обновления, но сохраняй snapshot, когда историческое значение должно оставаться неизменным после изменения источника."
   ],
   "glossary_ref": "sys-data-glossary"
 }

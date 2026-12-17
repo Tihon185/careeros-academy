@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Separate business failures from technical failures. Invalid data or denied operations need different handling from timeouts and unavailable services.",
-          "With eventual consistency, describe what users see while systems are out of sync, when a state becomes final and how delayed or repeated events are resolved.",
-          "An integration contract names the owner, interface, schema, auth, timeouts, retries, limits, errors and support contact. Record an unknown SLA as an open question."
+          "Разделяй бизнес-ошибки и технические сбои. Неверные данные или запрет операции требуют иной обработки, чем timeout или недоступность сервиса.",
+          "При eventual consistency опиши, что видит пользователь, пока системы не синхронизировались, когда состояние становится окончательным и как обрабатываются запоздавшие события.",
+          "В integration contract укажи владельца, интерфейс, схему, auth, timeout, retry, лимиты, ошибки и контакт поддержки. Неизвестный SLA зафиксируй как open question."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Separate business failures from technical failures. Invalid data or denied operations need different handling from timeouts and unavailable services.",
-    "With eventual consistency, describe what users see while systems are out of sync, when a state becomes final and how delayed or repeated events are resolved.",
-    "An integration contract names the owner, interface, schema, auth, timeouts, retries, limits, errors and support contact. Record an unknown SLA as an open question."
+    "Разделяй бизнес-ошибки и технические сбои. Неверные данные или запрет операции требуют иной обработки, чем timeout или недоступность сервиса.",
+    "При eventual consistency опиши, что видит пользователь, пока системы не синхронизировались, когда состояние становится окончательным и как обрабатываются запоздавшие события.",
+    "В integration contract укажи владельца, интерфейс, схему, auth, timeout, retry, лимиты, ошибки и контакт поддержки. Неизвестный SLA зафиксируй как open question."
   ],
   "glossary_ref": "sys-integration-glossary"
 }

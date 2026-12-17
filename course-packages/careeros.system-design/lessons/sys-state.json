@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Define terminal and exceptional states explicitly. Cancelled, Rejected and Expired may be final, while timeout or manual review can require separate recovery paths.",
-          "If an API exposes status, document allowed values and transitions. Persist enough history to identify when, why and from which source a state changed.",
-          "Use a transition table: current state, event, guard, action and next state. Test invalid commands, duplicate events and recovery after failures."
+          "Явно опиши terminal и exceptional states. Cancelled, Rejected и Expired могут быть финальными, а timeout или manual review требуют отдельных сценариев восстановления.",
+          "Если API возвращает status, перечисли допустимые значения и переходы. Храни достаточно истории, чтобы определить время, причину и источник изменения состояния.",
+          "Используй таблицу переходов: текущее состояние, событие, guard, действие и следующее состояние. Проверь недопустимые команды, дубли событий и восстановление после ошибок."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Define terminal and exceptional states explicitly. Cancelled, Rejected and Expired may be final, while timeout or manual review can require separate recovery paths.",
-    "If an API exposes status, document allowed values and transitions. Persist enough history to identify when, why and from which source a state changed.",
-    "Use a transition table: current state, event, guard, action and next state. Test invalid commands, duplicate events and recovery after failures."
+    "Явно опиши terminal и exceptional states. Cancelled, Rejected и Expired могут быть финальными, а timeout или manual review требуют отдельных сценариев восстановления.",
+    "Если API возвращает status, перечисли допустимые значения и переходы. Храни достаточно истории, чтобы определить время, причину и источник изменения состояния.",
+    "Используй таблицу переходов: текущее состояние, событие, guard, действие и следующее состояние. Проверь недопустимые команды, дубли событий и восстановление после ошибок."
   ],
   "glossary_ref": "sys-state-glossary"
 }

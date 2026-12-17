@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Define system scope, external participants, data flows and ownership. Using a supplier does not automatically make its internal functions part of your product.",
-          "An identity provider verifies identity; the application owns its business profile and domain rules. Document stable IDs, claims and what the app stores.",
-          "Map hidden dependencies such as analytics, push, storage, email and SSO. Assess which data they receive and whether their failure blocks a critical journey."
+          "Определи границы системы, внешних участников, потоки данных и ответственность. Использование поставщика не означает, что его внутренние функции входят в scope продукта.",
+          "Identity provider подтверждает личность, а приложение владеет бизнес-профилем и доменными правилами. Зафиксируй устойчивые ID, claims и данные, которые хранит приложение.",
+          "Найди скрытые зависимости: analytics, push, storage, email и SSO. Оцени, какие данные они получают и блокирует ли их отказ критический сценарий."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Define system scope, external participants, data flows and ownership. Using a supplier does not automatically make its internal functions part of your product.",
-    "An identity provider verifies identity; the application owns its business profile and domain rules. Document stable IDs, claims and what the app stores.",
-    "Map hidden dependencies such as analytics, push, storage, email and SSO. Assess which data they receive and whether their failure blocks a critical journey."
+    "Определи границы системы, внешних участников, потоки данных и ответственность. Использование поставщика не означает, что его внутренние функции входят в scope продукта.",
+    "Identity provider подтверждает личность, а приложение владеет бизнес-профилем и доменными правилами. Зафиксируй устойчивые ID, claims и данные, которые хранит приложение.",
+    "Найди скрытые зависимости: analytics, push, storage, email и SSO. Оцени, какие данные они получают и блокирует ли их отказ критический сценарий."
   ],
   "glossary_ref": "sys-context-glossary"
 }

@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "A good handover explains scope, terms, dependencies, open questions, constraints and completion criteria. Separate confirmed decisions from assumptions and deferred work.",
-          "Give feedback as observation, risk and recommendation. For example, an undefined timeout path can cause duplicate charges; propose a status check and idempotency rule.",
-          "A review report lists critical issues, improvements, owners and open questions. Close findings only after affected artefacts and tests are updated and rechecked."
+          "Хороший handover раскрывает scope, термины, зависимости, открытые вопросы, ограничения и критерии завершения. Отделяй подтверждённые решения от допущений и отложенной работы.",
+          "Формулируй review как наблюдение, риск и рекомендацию. Например, неопределённый timeout может вызвать повторное списание; предложи проверку статуса и idempotency rule.",
+          "В review report укажи критические замечания, улучшения, владельцев и открытые вопросы. Закрывай finding после обновления и повторной проверки связанных артефактов и тестов."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "A good handover explains scope, terms, dependencies, open questions, constraints and completion criteria. Separate confirmed decisions from assumptions and deferred work.",
-    "Give feedback as observation, risk and recommendation. For example, an undefined timeout path can cause duplicate charges; propose a status check and idempotency rule.",
-    "A review report lists critical issues, improvements, owners and open questions. Close findings only after affected artefacts and tests are updated and rechecked."
+    "Хороший handover раскрывает scope, термины, зависимости, открытые вопросы, ограничения и критерии завершения. Отделяй подтверждённые решения от допущений и отложенной работы.",
+    "Формулируй review как наблюдение, риск и рекомендацию. Например, неопределённый timeout может вызвать повторное списание; предложи проверку статуса и idempotency rule.",
+    "В review report укажи критические замечания, улучшения, владельцев и открытые вопросы. Закрывай finding после обновления и повторной проверки связанных артефактов и тестов."
   ],
   "glossary_ref": "portfolio-quality-review-glossary"
 }

@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "State what was built, designed, tested and left as a hypothesis. Explain constraints and the next validation step instead of hiding unknowns.",
-          "Structure a concise case as Overview, Problem, Analysis and Outcome. Show the key artefacts and deliverables, not a long list of activities.",
-          "Separate team outcomes from your own contribution. Label self-directed projects clearly and mention tools only where they explain your work."
+          "Укажи, что реализовано, спроектировано, проверено и осталось гипотезой. Объясни ограничения и следующий шаг проверки, не скрывая неизвестные.",
+          "Собери краткий кейс из разделов Overview, Problem, Analysis и Outcome. Покажи ключевые артефакты и результаты, а не длинный список действий.",
+          "Отделяй результат команды от личного вклада. Помечай самостоятельные проекты явно, а инструменты упоминай только в контексте выполненной работы."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "State what was built, designed, tested and left as a hypothesis. Explain constraints and the next validation step instead of hiding unknowns.",
-    "Structure a concise case as Overview, Problem, Analysis and Outcome. Show the key artefacts and deliverables, not a long list of activities.",
-    "Separate team outcomes from your own contribution. Label self-directed projects clearly and mention tools only where they explain your work."
+    "Укажи, что реализовано, спроектировано, проверено и осталось гипотезой. Объясни ограничения и следующий шаг проверки, не скрывая неизвестные.",
+    "Собери краткий кейс из разделов Overview, Problem, Analysis и Outcome. Покажи ключевые артефакты и результаты, а не длинный список действий.",
+    "Отделяй результат команды от личного вклада. Помечай самостоятельные проекты явно, а инструменты упоминай только в контексте выполненной работы."
   ],
   "glossary_ref": "port-case-glossary"
 }

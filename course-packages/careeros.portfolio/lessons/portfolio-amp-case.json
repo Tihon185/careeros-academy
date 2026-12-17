@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Do not invent retention, revenue or time-saving metrics. Report the tests and evidence you actually have, and state what remains unverified.",
-          "Close the case with decisions made, remaining risks, next steps and data needed. Explain how new evidence could change priorities or architecture.",
-          "Prepare a short and a detailed interview walkthrough: problem, role, decision, artefact, trade-off and verified result or current status."
+          "Не выдумывай retention, выручку или экономию времени. Укажи только реально проведённые тесты и имеющиеся свидетельства, отдельно обозначив непроверенное.",
+          "Заверши кейс принятыми решениями, оставшимися рисками, next steps и нужными данными. Покажи, как новые свидетельства могут изменить приоритеты или архитектуру.",
+          "Подготовь короткий и подробный walkthrough для интервью: проблема, роль, решение, артефакт, компромисс и подтверждённый результат либо текущий статус."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Do not invent retention, revenue or time-saving metrics. Report the tests and evidence you actually have, and state what remains unverified.",
-    "Close the case with decisions made, remaining risks, next steps and data needed. Explain how new evidence could change priorities or architecture.",
-    "Prepare a short and a detailed interview walkthrough: problem, role, decision, artefact, trade-off and verified result or current status."
+    "Не выдумывай retention, выручку или экономию времени. Укажи только реально проведённые тесты и имеющиеся свидетельства, отдельно обозначив непроверенное.",
+    "Заверши кейс принятыми решениями, оставшимися рисками, next steps и нужными данными. Покажи, как новые свидетельства могут изменить приоритеты или архитектуру.",
+    "Подготовь короткий и подробный walkthrough для интервью: проблема, роль, решение, артефакт, компромисс и подтверждённый результат либо текущий статус."
   ],
   "glossary_ref": "portfolio-amp-case-glossary"
 }
