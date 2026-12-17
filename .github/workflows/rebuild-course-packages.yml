@@ -8,6 +8,7 @@ on:
     paths:
       - "course-packages/**"
       - "scripts/rebuild_course_packages.py"
+      - "scripts/apply_interactive_checkpoints.py"
       - ".github/workflows/rebuild-course-packages.yml"
 
 permissions:
@@ -37,6 +38,12 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r backend/requirements.txt
 
+      - name: Apply spaced interactive checks to all lessons
+        run: python scripts/apply_interactive_checkpoints.py --apply
+
+      - name: Verify interactive checkpoint coverage
+        run: python scripts/apply_interactive_checkpoints.py --check
+
       - name: Rebuild and validate all versioned Course Packages
         env:
           PYTHONPATH: backend
@@ -47,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A packages/
+          git add -A course-packages/ packages/
           if git diff --cached --quiet; then
             echo "Course Package archives are already up to date."
             exit 0
