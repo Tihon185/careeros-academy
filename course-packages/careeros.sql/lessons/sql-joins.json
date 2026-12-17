@@ -267,9 +267,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Проверь fan-out до расчёта метрик: Если одна запись родителя соединяется с пятью дочерними, поля родителя повторяются пять раз. Суммирование цены заказа после такого JOIN ошибочно, если итог нужен на уровне заказа. Сначала агрегируй дочерние данные до нужного grain или испол",
-          "Практика: клиенты без заказов и клиенты без оплаченных заказов: Это два разных бизнес-вопроса. Клиент без заказов — ни одной строки в orders. Клиент без оплаченных заказов — строк paid может не быть, даже если у клиента есть pending или cancelled. Для второго запроса условие на статус нужно расположить ",
-          "Безопасная проверка результата JOIN: До агрегации посчитай количество строк и уникальных ключей на каждой стороне. После JOIN сравни ожидаемое количество уникальных сущностей и пар. Если нужно агрегировать дочерние значения, сгруппируй их до join или явно используй правильный "
+          "Check fan-out before calculating parent-level metrics. Aggregate child rows to the required grain before joining, or parent values may be counted repeatedly.",
+          "“No orders” differs from “no paid orders”. For an outer join, place paid-status conditions carefully so customers without paid rows remain in the result.",
+          "Validate expected row counts and unique keys after a JOIN. Aggregate at the intended grain and handle duplicates before calculating business measures."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

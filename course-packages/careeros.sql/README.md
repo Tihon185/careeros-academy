@@ -1,5 +1,5 @@
-# SQL и Data Analysis
+# SQL for Business and System Analysts
 
-CareerOS Academy course package v1.0.0.
+CareerOS Academy course package v1.1.1.
 
-Content is declarative JSON; hidden assessments and model solutions are stored under private/ and must never be returned by learner endpoints.
+Lessons use an isolated educational dataset. Protected assessments and grading keys are stored under `private/` and are never exposed by learner endpoints.

@@ -247,9 +247,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Сверяй агрегаты независимо: Для важной суммы подготовь контроль: сравни count, sum и distinct business keys до и после JOIN; рассчитай показатель на другом уровне; проверь выборку вручную на небольшой группе. Если результат расходится, найди этап, где меняется cardina",
-          "Профилируй качество данных: Минимальный data profiling включает completeness, uniqueness, validity, consistency и timeliness. Для каждого измерения задай бизнес-правило и допустимый порог. Например, order_id должен быть уникален в таблице заказов; created_at не должен",
-          "Фиксируй ограничения анализа: В аналитическом выводе укажи период, фильтры, источник, дату обновления, исключения и известные gaps качества. Если часть строк не имеет валюты или статуса, покажи долю и способ обработки. Это делает вывод воспроизводимым и помогает не прев"
+          "Reconcile row counts, distinct business keys and sums before and after each JOIN or aggregation. Investigate the exact step where cardinality changes.",
+          "Profile completeness, uniqueness, validity, consistency and timeliness. Define a business rule and an acceptable threshold for each measure.",
+          "Make analysis reproducible: state source, period, filters, refresh time, exclusions and known quality gaps, including how missing values were handled."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

@@ -247,9 +247,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Накопительные и скользящие значения: SUM(amount) OVER (PARTITION BY customer_id ORDER BY created_at, id ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) считает накопительную сумму. Для скользящего окна задают ограниченную рамку. Важно понимать разницу ROWS и RANGE и учитыват",
-          "Фильтруй результат оконной функции внешним уровнем: Во многих SQL-диалектах нельзя обратиться к alias оконной функции в WHERE того же SELECT, потому что логический порядок вычисления не совпадает с визуальным порядком текста. Используй CTE или подзапрос: сначала вычисли rn, затем выбери стро",
-          "Проверяй результат на контрольных случаях: Проверь клиента с одним заказом, без заказов, с двумя заказами в одну дату и с NULL в данных. Сверь число строк, уникальность ключа и сумму с независимым контрольным запросом. Оконная функция может быть синтаксически верной, но отвечать на "
+          "Specify the window frame for running and moving totals. ROWS counts physical rows; RANGE groups peers with equal ordering values.",
+          "Compute window-function aliases in a CTE or subquery, then filter them at the outer query level.",
+          "Test one row, no rows, tied timestamps and NULL values. Compare counts, unique keys and totals with an independent control query."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
