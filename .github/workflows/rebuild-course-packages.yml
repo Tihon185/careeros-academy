@@ -3,9 +3,12 @@ name: Rebuild versioned Course Packages
 on:
   push:
     branches:
+      - main
       - feat/mvp-dashboard-and-learning-ui
     paths:
-      - "packages/rebuild.trigger"
+      - "course-packages/**"
+      - "scripts/rebuild_course_packages.py"
+      - ".github/workflows/rebuild-course-packages.yml"
 
 permissions:
   contents: write
