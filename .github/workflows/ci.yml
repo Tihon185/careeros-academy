@@ -39,6 +39,8 @@ jobs:
         run: python scripts/rebuild_course_packages.py --check
       - name: Validate interactive checkpoint coverage and protected answer keys
         run: python scripts/apply_interactive_checkpoints.py --check
+      - name: Validate structured challenge coverage and protected grading keys
+        run: python scripts/apply_interactive_drills.py --check
       - name: Run backend tests
         env:
           PYTHONPATH: backend
