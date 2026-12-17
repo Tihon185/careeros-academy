@@ -278,9 +278,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Exception path должен завершать сценарий логично: Для каждой важной ошибки проверь, что происходит с уже выполненной работой, данными и ответственностью. Например, тайм-аут внешнего сервиса может запустить повтор, ручную проверку или отмену; нельзя просто провести стрелку в пустое место. У",
-          "Кейс: ожидание ответа от внешнего сервиса: После отправки заявки система ожидает подтверждение партнёра. Возможны три результата: сообщение пришло вовремя, истёк таймер, пришёл отказ. Event-based gateway подходит, когда дальнейший поток определяется наступившим событием. Определи, к",
-          "Проверь завершение всех ветвей: Для каждой ветви зафиксируй конечный статус, уведомление, владельца следующего шага и возможность повторного запуска. Убедись, что токен процесса не остаётся без завершения и что параллельные ветви корректно синхронизируются. При использова"
+          "Every exception path must reach a meaningful business or technical outcome. Define what happens to completed work, data, ownership and possible retries after a timeout.",
+          "Use an event-based gateway when the next path depends on which event happens first, such as a partner response, timeout or rejection.",
+          "Check every branch for its final status, notification, next owner and retry rules. Ensure tokens terminate correctly and parallel branches are synchronised."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

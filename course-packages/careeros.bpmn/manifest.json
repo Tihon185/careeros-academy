@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.bpmn",
-  "package_version": "1.0.0",
+  "package_version": "1.0.1",
   "locale": "ru-RU",
   "course": {
     "id": "bpmn",
