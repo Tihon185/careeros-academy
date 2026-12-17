@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Webhook events can arrive late or out of order. Use event versions or sequence data and consult the authoritative resource state when the contract allows it.",
-          "Track each delivery with correlation and event IDs, signature result, receive time, attempts, processing state and failure reason. Keep secrets and sensitive payloads out of logs.",
-          "Define who can replay events, how replay safety is checked, how long event records are retained and how reconciliation resolves mismatches."
+          "Webhook-события могут приходить с задержкой и не по порядку. Используй версии или sequence data и сверяй состояние с авторитетным источником, если контракт это допускает.",
+          "Отслеживай каждую доставку по correlation ID, event ID, результату проверки подписи, времени приёма, попыткам, статусу обработки и причине ошибки. Не логируй секреты.",
+          "Определи, кто может запускать replay, как проверяется безопасность повтора, сколько хранятся записи событий и как reconciliation устраняет расхождения."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Webhook events can arrive late or out of order. Use event versions or sequence data and consult the authoritative resource state when the contract allows it.",
-    "Track each delivery with correlation and event IDs, signature result, receive time, attempts, processing state and failure reason. Keep secrets and sensitive payloads out of logs.",
-    "Define who can replay events, how replay safety is checked, how long event records are retained and how reconciliation resolves mismatches."
+    "Webhook-события могут приходить с задержкой и не по порядку. Используй версии или sequence data и сверяй состояние с авторитетным источником, если контракт это допускает.",
+    "Отслеживай каждую доставку по correlation ID, event ID, результату проверки подписи, времени приёма, попыткам, статусу обработки и причине ошибки. Не логируй секреты.",
+    "Определи, кто может запускать replay, как проверяется безопасность повтора, сколько хранятся записи событий и как reconciliation устраняет расхождения."
   ],
   "glossary_ref": "api-webhooks-retries-glossary"
 }

@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Make error responses actionable with a stable code, safe message and optional details or correlation ID. Distinguish invalid input, denied access, conflict and service failure.",
-          "A timeout does not prove that a POST failed. Define idempotency keys and deduplication behaviour so retrying create or payment operations cannot duplicate work.",
-          "HTTP 202 means accepted, not completed. Return a job or resource ID and document status lookup, lifecycle states and result retention for asynchronous operations."
+          "Делай ошибки полезными для клиента: стабильный code, безопасное message и при необходимости details или correlation ID. Различай неверные данные, запрет, конфликт и сбой сервиса.",
+          "Timeout не доказывает, что POST не выполнился. Определи idempotency key и дедупликацию, чтобы повторное создание заказа или платежа не создавало дубликат.",
+          "HTTP 202 означает, что запрос принят, а не завершён. Возвращай job/resource ID и описывай получение статуса, жизненный цикл и срок хранения результата."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Make error responses actionable with a stable code, safe message and optional details or correlation ID. Distinguish invalid input, denied access, conflict and service failure.",
-    "A timeout does not prove that a POST failed. Define idempotency keys and deduplication behaviour so retrying create or payment operations cannot duplicate work.",
-    "HTTP 202 means accepted, not completed. Return a job or resource ID and document status lookup, lifecycle states and result retention for asynchronous operations."
+    "Делай ошибки полезными для клиента: стабильный code, безопасное message и при необходимости details или correlation ID. Различай неверные данные, запрет, конфликт и сбой сервиса.",
+    "Timeout не доказывает, что POST не выполнился. Определи idempotency key и дедупликацию, чтобы повторное создание заказа или платежа не создавало дубликат.",
+    "HTTP 202 означает, что запрос принят, а не завершён. Возвращай job/resource ID и описывай получение статуса, жизненный цикл и срок хранения результата."
   ],
   "glossary_ref": "api-semantics-glossary"
 }

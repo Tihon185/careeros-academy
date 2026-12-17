@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Document success and error responses, validation, authentication, permissions, conflicts, rate limits, pagination and sorting wherever the operation needs them.",
-          "For PATCH, distinguish an omitted field from an explicit null. State whether each means “leave unchanged”, “clear the value” or “reject the request”.",
-          "OpenAPI is useful only when it matches the running API. Verify required fields, enums, error schemas, date formats, pagination and compatibility before release."
+          "Описывай успешные и ошибочные ответы, валидацию, аутентификацию, права, конфликты, rate limits, pagination и сортировку там, где это нужно операции.",
+          "Для PATCH различай отсутствующее поле и явный null. Укажи, означает ли это «не менять», «очистить значение» или «отклонить запрос».",
+          "OpenAPI полезен, только если соответствует работающему API. Проверь required fields, enum, error schema, форматы дат, pagination и обратную совместимость."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Document success and error responses, validation, authentication, permissions, conflicts, rate limits, pagination and sorting wherever the operation needs them.",
-    "For PATCH, distinguish an omitted field from an explicit null. State whether each means “leave unchanged”, “clear the value” or “reject the request”.",
-    "OpenAPI is useful only when it matches the running API. Verify required fields, enums, error schemas, date formats, pagination and compatibility before release."
+    "Описывай успешные и ошибочные ответы, валидацию, аутентификацию, права, конфликты, rate limits, pagination и сортировку там, где это нужно операции.",
+    "Для PATCH различай отсутствующее поле и явный null. Укажи, означает ли это «не менять», «очистить значение» или «отклонить запрос».",
+    "OpenAPI полезен, только если соответствует работающему API. Проверь required fields, enum, error schema, форматы дат, pagination и обратную совместимость."
   ],
   "glossary_ref": "api-contract-glossary"
 }

@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Use correlation IDs, structured logs, latency and error metrics, traces and alert thresholds to diagnose integrations. Never log secrets or unnecessary personal data.",
-          "Choose fallback by business consequence: notifications may queue for retry, while an unavailable payment check must not be treated as a successful payment.",
-          "Combine exponential backoff and jitter with maximum attempts, an overall deadline and error classification. Retrying deterministic 4xx responses rarely helps."
+          "Для диагностики интеграций используй correlation ID, структурированные логи, метрики latency/error rate, tracing и alert thresholds. Не записывай секреты и лишние персональные данные.",
+          "Fallback выбирай по бизнес-последствиям: уведомление можно поставить в очередь, но недоступность проверки платежа нельзя трактовать как успешную оплату.",
+          "Сочетай exponential backoff и jitter с лимитом попыток, общим deadline и классификацией ошибок. Повторять детерминированные 4xx обычно бессмысленно."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Use correlation IDs, structured logs, latency and error metrics, traces and alert thresholds to diagnose integrations. Never log secrets or unnecessary personal data.",
-    "Choose fallback by business consequence: notifications may queue for retry, while an unavailable payment check must not be treated as a successful payment.",
-    "Combine exponential backoff and jitter with maximum attempts, an overall deadline and error classification. Retrying deterministic 4xx responses rarely helps."
+    "Для диагностики интеграций используй correlation ID, структурированные логи, метрики latency/error rate, tracing и alert thresholds. Не записывай секреты и лишние персональные данные.",
+    "Fallback выбирай по бизнес-последствиям: уведомление можно поставить в очередь, но недоступность проверки платежа нельзя трактовать как успешную оплату.",
+    "Сочетай exponential backoff и jitter с лимитом попыток, общим deadline и классификацией ошибок. Повторять детерминированные 4xx обычно бессмысленно."
   ],
   "glossary_ref": "api-resilience-glossary"
 }

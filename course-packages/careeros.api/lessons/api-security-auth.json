@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Set rate limits for sensitive or expensive actions such as login, password reset, OTP and search. Define the window, grouping key and response to excess traffic.",
-          "Specify both allow and deny cases: valid scope, expired token, missing permission, foreign resource ID, revoked session and replay. Tests must verify observable outcomes.",
-          "Document ownership of the identity provider, role lifecycle, secret storage, access revocation and incident response. Return and log only the data each flow needs."
+          "Задавай rate limits для чувствительных и дорогих операций: login, password reset, OTP и search. Определи окно, ключ группировки и реакцию на превышение.",
+          "Опиши allow и deny cases: валидный scope, истёкший token, отсутствующее permission, чужой resource ID, отозванная сессия и повторный запрос. Тестируй наблюдаемое поведение.",
+          "Зафиксируй владельца identity provider, жизненный цикл ролей, хранение секретов, отзыв доступа и incident response. Возвращай и логируй только необходимые данные."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Set rate limits for sensitive or expensive actions such as login, password reset, OTP and search. Define the window, grouping key and response to excess traffic.",
-    "Specify both allow and deny cases: valid scope, expired token, missing permission, foreign resource ID, revoked session and replay. Tests must verify observable outcomes.",
-    "Document ownership of the identity provider, role lifecycle, secret storage, access revocation and incident response. Return and log only the data each flow needs."
+    "Задавай rate limits для чувствительных и дорогих операций: login, password reset, OTP и search. Определи окно, ключ группировки и реакцию на превышение.",
+    "Опиши allow и deny cases: валидный scope, истёкший token, отсутствующее permission, чужой resource ID, отозванная сессия и повторный запрос. Тестируй наблюдаемое поведение.",
+    "Зафиксируй владельца identity provider, жизненный цикл ролей, хранение секретов, отзыв доступа и incident response. Возвращай и логируй только необходимые данные."
   ],
   "glossary_ref": "api-security-auth-glossary"
 }
