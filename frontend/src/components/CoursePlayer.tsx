@@ -36,6 +36,13 @@ export default function CoursePlayer({api,course,lessonKey,onBack,onNext,onPrevi
 }
 function SparkleIcon(){return <Zap size={13}/>;}
 function blockTitle(b:LearningBlock){return b.payload?.heading||b.payload?.title||b.payload?.prompt?.slice(0,42)||b.payload?.statement?.slice(0,42)||({rich_text:'Теория',heading:'Раздел',callout:'Миссия',worked_example:'Разбор примера',single_choice:'Проверка знаний',true_false:'Верно / неверно',practice_submission:'Практическое задание',glossary:'Словарь',recap:'Итоги',sql_lab:'SQL тренажёр',bpmn_lab:'BPMN практикум',matching:'Сопоставление',ordering:'Последовательность'}[b.type]||'Учебный блок');}
+function blockXp(block:LearningBlock){
+  if(block.type==='heading')return 0;
+  if(['single_choice','multi_select','true_false','matching','ordering'].includes(block.type))return 5;
+  if(block.type==='practice_submission')return 10;
+  if(['sql_lab','bpmn_lab','api_mock_lab'].includes(block.type))return 12;
+  return 2;
+}
 function blockLabel(type:string){return ({callout:'Миссия',rich_text:'Теория',heading:'Раздел',worked_example:'Разбор примера',single_choice:'Checkpoint',multi_select:'Checkpoint',true_false:'Проверка факта',matching:'Сопоставление',ordering:'Последовательность',practice_submission:'Практика',glossary:'Словарь',recap:'Закрепление',sql_lab:'SQL Lab',bpmn_lab:'BPMN Lab',accordion:'Дополнительные детали',tabs:'Сравнение',diagram:'Диаграмма',code_sample:'Код'} as Record<string,string>)[type]||'Материал';}
 
 function BlockRenderer({api,block,lessonKey,versionId,completed,initialPractice,onCompleted,onToast}:{api:ApiClient;block:LearningBlock;lessonKey:string;versionId:string;completed:boolean;initialPractice:any;onCompleted:()=>void;onToast:(s:string)=>void}){
