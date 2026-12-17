@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Подготовь защиту решений и ограничений: Для каждого ключевого решения подготовь короткое rationale: какие варианты рассматривались, по каким критериям сравнивались, почему выбран текущий вариант и какой риск остаётся. Репетируй вопросы о негативных сценариях, доступе к данным, по",
-    "Проведи consistency review перед публикацией: Выбери один ключевой сценарий и пройди по нему через все артефакты: бизнес-цель, BPMN, story, AC, sequence, API, ERD и тест. Сверь акторов, статусы, идентификаторы, поля и ошибки. Затем выбери негативный сценарий: отказ сервиса, недостаток ",
-    "Составь короткую decision log: Зафиксируй три-пять существенных решений: например, почему выбрана асинхронная интеграция, кто является источником истины для профиля, как обрабатывается повтор POST, почему часть данных хранится как snapshot. Для каждого укажи альтернативы"
+    "Defend key decisions with alternatives, criteria, rationale and residual risks. Prepare to explain trade-offs and what new evidence could change your choice.",
+    "Trace one key scenario across goals, BPMN, stories, acceptance criteria, sequence, API, ERD and tests. Check names, states, identifiers and failure paths for consistency.",
+    "Record three to five major decisions with alternatives, assumptions, owners and conditions that would trigger a review."
   ],
   "glossary_ref": "port-capstone-glossary"
 }

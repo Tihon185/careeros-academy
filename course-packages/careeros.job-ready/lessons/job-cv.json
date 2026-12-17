@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Адаптируй резюме под роль, но не подменяй факты: Для BA-ролей выдвигай на первый план discovery, requirements, stakeholder communication и процессное моделирование. Для system analyst — API, данные, sequence diagrams и интеграционные сценарии. Меняй порядок и акценты, но не переписывай фа",
-    "Сделай проектное описание конкретным: Вместо «занимался анализом приложения» напиши, какие сценарии и артефакты подготовил: сформулировал problem statement, описал 8 user stories, смоделировал BPMN flow, подготовил API endpoint inventory или нормализовал модель данных. Укажи ст",
-    "Подготовь каждую строку к уточняющему вопросу: Для каждого пункта CV ответь себе: зачем делал, какие входные данные были, как выбирал вариант, какие альтернативы рассматривал, как проверял результат и что изменил бы сейчас. Если не можешь объяснить пункт, убери или переформулируй его. Р"
+    "Tailor the order and emphasis of your CV to BA or SA roles without changing facts or overstating responsibility.",
+    "Describe projects through concrete work products and scope: problem statements, stories, BPMN, API inventories or data models. State your actual contribution.",
+    "Be ready to explain every CV claim: the input, your options, decision, validation and result. Remove or rephrase anything you cannot support."
   ],
   "glossary_ref": "job-cv-glossary"
 }

@@ -260,9 +260,9 @@
     }
   ],
   "recap": [
-    "Покажи ограничения и неизвестное: Сильный кейс не маскирует незавершённость. Укажи, что было реализовано, что спроектировано, что осталось гипотезой и какие данные не удалось получить. Объясни, какие решения пришлось принять при ограничениях и что проверил бы следующим. Это",
-    "Пример структуры кейса на одной странице: Начни с блока Overview: тип проекта, период, статус, роль и границы. Затем Problem: кто пользователь, какая проблема и почему она важна. В Analysis покажи 1–2 ключевых артефакта и ход решения. В Outcome перечисли созданные deliverables и чт",
-    "Сделай вклад видимым: Для командного проекта отделяй действия команды от собственных: «команда реализовала», «я подготовил модель», «совместно согласовали». Для самостоятельного продукта явно обозначь self-directed project. Укажи инструменты только в контексте в"
+    "State what was built, designed, tested and left as a hypothesis. Explain constraints and the next validation step instead of hiding unknowns.",
+    "Structure a concise case as Overview, Problem, Analysis and Outcome. Show the key artefacts and deliverables, not a long list of activities.",
+    "Separate team outcomes from your own contribution. Label self-directed projects clearly and mention tools only where they explain your work."
   ],
   "glossary_ref": "port-case-glossary"
 }

@@ -240,9 +240,9 @@
     }
   ],
   "recap": [
-    "Отдельно проверь легальность и условия занятости: Требования к праву на работу, виду договора, локации и графику — отдельный фильтр от профессионального fit. Вакансия может требовать уже существующее право на трудоустройство или не предусматривать помощь с документами. Не делай вывод о воз",
-    "Адаптируй CV через релевантные доказательства: Сохраняй правдивую основу CV, но переставляй акценты. Для BA роли выше ставь discovery, stories, BPMN, stakeholder work и acceptance; для SA — API, SQL, data structures, integrations и sequence. Каждое сильное утверждение должно иметь подтв",
-    "Системно веди отклики и учись на обратной связи: Для каждой заявки фиксируй ссылку, роль, компанию, дату, ключевые требования, language/work authorization filters, версию CV, статус и follow-up. Анализируй conversion между этапами: отклик → ответ → screening → interview → offer. Низкий re"
+    "Check work authorisation, contract, location and language separately from technical fit. Do not assume a vacancy includes relocation or document support.",
+    "Map each vacancy requirement to truthful evidence in your projects, skills and artefacts. Adapt emphasis in the CV without keyword stuffing or unsupported claims.",
+    "Track role, company, source, requirements, eligibility, CV version, status and follow-up. Measure stage conversion to identify where the search process needs work."
   ],
   "glossary_ref": "job-vacancy-analysis-glossary"
 }
