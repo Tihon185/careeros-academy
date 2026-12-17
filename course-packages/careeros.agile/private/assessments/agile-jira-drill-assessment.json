@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "epic": "parent",
+    "story": "user-value",
+    "bug": "defect",
+    "subtask": "child-work"
+  },
+  "explanation": "Epic группирует крупную инициативу, Story описывает пользовательскую ценность, Bug фиксирует дефект, а Sub-task — дочернюю часть работы.",
+  "pass_threshold": 1
+}

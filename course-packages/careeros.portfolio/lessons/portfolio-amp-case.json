@@ -188,6 +188,36 @@
       "assessment_ref": "portfolio-amp-case-checkpoint-2"
     },
     {
+      "id": "portfolio-amp-case-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "portfolio-amp-case-drill-assessment",
+      "payload": {
+        "title": "Оставь в кейсе только доказуемые утверждения",
+        "prompt": "У самостоятельного продукта пока нет подтверждённых метрик роста. Выбери корректные варианты описания результата.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Описать реализованные функции и приложить проверяемые артефакты."
+          },
+          {
+            "id": "b",
+            "text": "Отдельно обозначить гипотезы и планы, не выдавая их за достигнутый результат."
+          },
+          {
+            "id": "c",
+            "text": "Заявить рост retention, потому что новый интерфейс выглядит удобнее."
+          },
+          {
+            "id": "d",
+            "text": "Описать запланированную функцию как уже выпущенную."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "portfolio-amp-case-b13",
       "type": "practice_submission",
       "type_version": "1.0",

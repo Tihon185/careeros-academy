@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "fanout": "multiplied",
+    "null": "unknown",
+    "duplicate": "repeated-entity",
+    "grain": "mixed-levels"
+  },
+  "explanation": "Fan-out размножает строки, сравнение с NULL требует IS NULL, дубликаты нарушают уникальность бизнес-ключа, а grain mismatch смешивает уровни детализации.",
+  "pass_threshold": 1
+}

@@ -208,6 +208,52 @@
       "assessment_ref": "bpmn-collab-checkpoint-2"
     },
     {
+      "id": "bpmn-collab-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "bpmn-collab-drill-assessment",
+      "payload": {
+        "title": "Разбери элементы Collaboration Diagram",
+        "prompt": "Сопоставь BPMN-элемент и его роль в collaboration-модели.",
+        "pairs": [
+          {
+            "id": "pool",
+            "label": "Pool"
+          },
+          {
+            "id": "lane",
+            "label": "Lane"
+          },
+          {
+            "id": "sequence",
+            "label": "Sequence Flow"
+          },
+          {
+            "id": "message",
+            "label": "Message Flow"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "participant",
+            "text": "Отдельный участник взаимодействия."
+          },
+          {
+            "id": "responsibility",
+            "text": "Разделение ответственности внутри участника."
+          },
+          {
+            "id": "internal-order",
+            "text": "Порядок выполнения действий внутри одного Pool."
+          },
+          {
+            "id": "communication",
+            "text": "Обмен сообщениями между разными Pools."
+          }
+        ]
+      }
+    },
+    {
       "id": "bpmn-collab-b15",
       "type": "bpmn_lab",
       "type_version": "1.0",

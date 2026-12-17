@@ -188,6 +188,38 @@
       "assessment_ref": "sys-state-checkpoint-2"
     },
     {
+      "id": "sys-state-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "sys-state-drill-assessment",
+      "payload": {
+        "title": "Спроектируй state machine",
+        "prompt": "Расположи этапы моделирования жизненного цикла сущности от определения состояний до проверки переходов.",
+        "items": [
+          {
+            "id": "tests",
+            "text": "Проверить разрешённые и запрещённые переходы на тестовых сценариях."
+          },
+          {
+            "id": "states",
+            "text": "Определить конечный набор состояний, включая terminal и exceptional states."
+          },
+          {
+            "id": "transitions",
+            "text": "Описать события, допустимые переходы и guards."
+          },
+          {
+            "id": "commands",
+            "text": "Разделить команды, которыми запрашивают действие, и события о свершившемся факте."
+          },
+          {
+            "id": "actions",
+            "text": "Зафиксировать actions, ошибки и компенсирующие сценарии."
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-state-b13",
       "type": "practice_submission",
       "type_version": "1.0",

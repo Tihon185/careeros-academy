@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "pool": "participant",
+    "lane": "responsibility",
+    "sequence": "internal-order",
+    "message": "communication"
+  },
+  "explanation": "Pool представляет участника, Lane делит его ответственность, Sequence Flow задаёт внутренний порядок, Message Flow связывает разных участников.",
+  "pass_threshold": 1
+}

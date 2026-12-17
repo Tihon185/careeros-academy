@@ -188,6 +188,36 @@
       "assessment_ref": "api-security-auth-checkpoint-2"
     },
     {
+      "id": "api-security-auth-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "api-security-auth-drill-assessment",
+      "payload": {
+        "title": "Защити доступ к конкретному объекту",
+        "prompt": "Выбери все проверки, которые непосредственно помогают предотвратить несанкционированный доступ к чужому объекту.",
+        "options": [
+          {
+            "id": "a",
+            "text": "На сервере проверить права текущего субъекта на конкретный resource ID."
+          },
+          {
+            "id": "b",
+            "text": "Считать ID владельца из URL достаточным доказательством права доступа."
+          },
+          {
+            "id": "c",
+            "text": "Ограничить запрос областью tenant/user и проверить принадлежность объекта."
+          },
+          {
+            "id": "d",
+            "text": "Скрыть кнопку в интерфейсе, не добавляя серверную проверку."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "api-security-auth-b13",
       "type": "practice_submission",
       "type_version": "1.0",

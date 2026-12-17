@@ -188,6 +188,36 @@
       "assessment_ref": "job-technical-interview-checkpoint-2"
     },
     {
+      "id": "job-technical-interview-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "job-technical-interview-drill-assessment",
+      "payload": {
+        "title": "Выбери сильные действия на case interview",
+        "prompt": "Выбери все действия, которые делают ответ аналитика структурированным и проверяемым.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Уточнить цель, scope и критерий успеха до выбора решения."
+          },
+          {
+            "id": "b",
+            "text": "Отделить подтверждённые факты от предположений и открытых вопросов."
+          },
+          {
+            "id": "c",
+            "text": "Сразу выбрать технологию, не выясняя ограничения и участников."
+          },
+          {
+            "id": "d",
+            "text": "Представить одно решение без рисков, альтернатив и способа проверки."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "job-technical-interview-b13",
       "type": "practice_submission",
       "type_version": "1.0",

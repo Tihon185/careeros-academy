@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.bpmn",
-  "package_version": "1.0.2",
+  "package_version": "1.0.3",
   "locale": "ru-RU",
   "course": {
     "id": "bpmn",
@@ -35,7 +35,10 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "true_false"
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -392,6 +395,21 @@
     {
       "id": "bpmn-kpi-micro-check",
       "path": "private/assessments/bpmn-kpi-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-collab-drill-assessment",
+      "path": "private/assessments/bpmn-collab-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-events-drill-assessment",
+      "path": "private/assessments/bpmn-events-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "bpmn-kpi-drill-assessment",
+      "path": "private/assessments/bpmn-kpi-drill-assessment.json",
       "kind": "assessment"
     }
   ]

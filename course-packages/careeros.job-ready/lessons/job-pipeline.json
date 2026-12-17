@@ -208,6 +208,38 @@
       "assessment_ref": "job-pipeline-checkpoint-2"
     },
     {
+      "id": "job-pipeline-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "job-pipeline-drill-assessment",
+      "payload": {
+        "title": "Настрой evidence-based job pipeline",
+        "prompt": "Расположи действия от выбора целевых ролей до улучшения стратегии поиска.",
+        "items": [
+          {
+            "id": "apply",
+            "text": "Подготовить CV под роль и отправить релевантный отклик."
+          },
+          {
+            "id": "target",
+            "text": "Выделить целевые типы ролей по реальным обязанностям."
+          },
+          {
+            "id": "review",
+            "text": "Проанализировать конверсии, обратную связь и причины отказов."
+          },
+          {
+            "id": "fit",
+            "text": "Проверить must-have, язык, условия и доказательства соответствия."
+          },
+          {
+            "id": "tailor",
+            "text": "Адаптировать summary и project evidence под выбранную вакансию."
+          }
+        ]
+      }
+    },
+    {
       "id": "job-pipeline-b15",
       "type": "practice_submission",
       "type_version": "1.0",

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.api",
-  "package_version": "1.0.2",
+  "package_version": "1.0.3",
   "locale": "ru-RU",
   "course": {
     "id": "api",
@@ -34,7 +34,10 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "true_false"
+      "true_false",
+      "matching",
+      "multi_select",
+      "ordering"
     ]
   },
   "modules": [
@@ -366,6 +369,21 @@
     {
       "id": "api-webhooks-retries-micro-check",
       "path": "private/assessments/api-webhooks-retries-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-contract-drill-assessment",
+      "path": "private/assessments/api-contract-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-security-auth-drill-assessment",
+      "path": "private/assessments/api-security-auth-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-webhooks-retries-drill-assessment",
+      "path": "private/assessments/api-webhooks-retries-drill-assessment.json",
       "kind": "assessment"
     }
   ]

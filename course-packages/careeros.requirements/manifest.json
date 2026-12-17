@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.requirements",
-  "package_version": "1.1.2",
+  "package_version": "1.1.3",
   "locale": "ru-RU",
   "course": {
     "id": "requirements",
@@ -35,7 +35,9 @@
       "single_choice",
       "worked_example",
       "matching",
-      "true_false"
+      "true_false",
+      "multi_select",
+      "ordering"
     ]
   },
   "modules": [
@@ -372,6 +374,21 @@
     {
       "id": "req-validation-micro-check",
       "path": "private/assessments/req-validation-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-decomposition-drill-assessment",
+      "path": "private/assessments/req-decomposition-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-change-impact-drill-assessment",
+      "path": "private/assessments/req-change-impact-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-validation-drill-assessment",
+      "path": "private/assessments/req-validation-drill-assessment.json",
       "kind": "assessment"
     }
   ]

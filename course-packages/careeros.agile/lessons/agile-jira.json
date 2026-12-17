@@ -208,6 +208,52 @@
       "assessment_ref": "agile-jira-checkpoint-2"
     },
     {
+      "id": "agile-jira-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "agile-jira-drill-assessment",
+      "payload": {
+        "title": "Сопоставь типы work items",
+        "prompt": "Соедини тип элемента Jira с его назначением в backlog.",
+        "pairs": [
+          {
+            "id": "epic",
+            "label": "Epic"
+          },
+          {
+            "id": "story",
+            "label": "Story"
+          },
+          {
+            "id": "bug",
+            "label": "Bug"
+          },
+          {
+            "id": "subtask",
+            "label": "Sub-task"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "parent",
+            "text": "Крупная инициатива, разбиваемая на связанные элементы работы."
+          },
+          {
+            "id": "user-value",
+            "text": "Пользовательское изменение с понятной ценностью."
+          },
+          {
+            "id": "defect",
+            "text": "Отклонение от ожидаемого поведения, которое нужно исправить."
+          },
+          {
+            "id": "child-work",
+            "text": "Часть работы, связанная с родительским элементом."
+          }
+        ]
+      }
+    },
+    {
       "id": "agile-jira-b15",
       "type": "practice_submission",
       "type_version": "1.0",

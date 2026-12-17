@@ -208,6 +208,38 @@
       "assessment_ref": "bpmn-events-checkpoint-2"
     },
     {
+      "id": "bpmn-events-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "bpmn-events-drill-assessment",
+      "payload": {
+        "title": "Смоделируй ожидание ответа или тайм-аута",
+        "prompt": "Расположи шаги моделирования процесса, который ждёт ответ провайдера или наступление тайм-аута.",
+        "items": [
+          {
+            "id": "paths",
+            "text": "Определить отдельные продолжения для успешного ответа и timeout."
+          },
+          {
+            "id": "trigger",
+            "text": "Зафиксировать два конкурирующих события: ответ провайдера и истечение времени."
+          },
+          {
+            "id": "gateway",
+            "text": "Разместить event-based gateway в точке ожидания."
+          },
+          {
+            "id": "catches",
+            "text": "Добавить catching Message Event и Timer Event как исходящие альтернативы."
+          },
+          {
+            "id": "verify",
+            "text": "Проверить завершение обеих ветвей и дальнейшие действия."
+          }
+        ]
+      }
+    },
+    {
       "id": "bpmn-events-b15",
       "type": "bpmn_lab",
       "type_version": "1.0",

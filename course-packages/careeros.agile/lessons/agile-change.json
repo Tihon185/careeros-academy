@@ -208,6 +208,42 @@
       "assessment_ref": "agile-change-checkpoint-2"
     },
     {
+      "id": "agile-change-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "agile-change-drill-assessment",
+      "payload": {
+        "title": "Проведи Change Impact Analysis",
+        "prompt": "Расположи шаги от получения change request до проверки внедрённого изменения.",
+        "items": [
+          {
+            "id": "impact",
+            "text": "Оценить влияние на scope, данные, интеграции, сроки и риски."
+          },
+          {
+            "id": "request",
+            "text": "Зарегистрировать запрос, причину и ожидаемый outcome."
+          },
+          {
+            "id": "decision",
+            "text": "Согласовать вариант, владельца решения и зафиксировать trade-offs."
+          },
+          {
+            "id": "trace",
+            "text": "Найти связанные артефакты и прямые или косвенные зависимости."
+          },
+          {
+            "id": "verify",
+            "text": "Сообщить заинтересованным сторонам и проверить внедрённое изменение."
+          },
+          {
+            "id": "update",
+            "text": "Обновить связанные требования, контракты и тесты."
+          }
+        ]
+      }
+    },
+    {
       "id": "agile-change-b15",
       "type": "practice_submission",
       "type_version": "1.0",

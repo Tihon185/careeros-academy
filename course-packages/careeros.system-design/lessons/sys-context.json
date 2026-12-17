@@ -208,6 +208,52 @@
       "assessment_ref": "sys-context-checkpoint-2"
     },
     {
+      "id": "sys-context-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "sys-context-drill-assessment",
+      "payload": {
+        "title": "Разложи System Context Diagram",
+        "prompt": "Сопоставь элемент контекстной модели и вопрос, на который он отвечает.",
+        "pairs": [
+          {
+            "id": "boundary",
+            "label": "System boundary"
+          },
+          {
+            "id": "actor",
+            "label": "External actor"
+          },
+          {
+            "id": "interface",
+            "label": "Interface"
+          },
+          {
+            "id": "record",
+            "label": "System of record"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "scope",
+            "text": "Что входит в систему и что остаётся за её пределами."
+          },
+          {
+            "id": "neighbor",
+            "text": "Кто или какая внешняя система взаимодействует с решением."
+          },
+          {
+            "id": "contract",
+            "text": "Какие данные или сообщения проходят через границу."
+          },
+          {
+            "id": "ownership",
+            "text": "Какая система является источником истины для конкретных данных."
+          }
+        ]
+      }
+    },
+    {
       "id": "sys-context-b15",
       "type": "practice_submission",
       "type_version": "1.0",

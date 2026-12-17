@@ -208,6 +208,52 @@
       "assessment_ref": "job-case-checkpoint-2"
     },
     {
+      "id": "job-case-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "job-case-drill-assessment",
+      "payload": {
+        "title": "Выбери технику discovery",
+        "prompt": "Сопоставь аналитическую технику с тем, какой тип свидетельств она помогает получить.",
+        "pairs": [
+          {
+            "id": "interview",
+            "label": "Интервью"
+          },
+          {
+            "id": "observation",
+            "label": "Наблюдение"
+          },
+          {
+            "id": "analytics",
+            "label": "Логи и аналитика"
+          },
+          {
+            "id": "prototype",
+            "label": "Проверка прототипа"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "stated-needs",
+            "text": "Мотивы, ожидания и объяснения участника."
+          },
+          {
+            "id": "actual-flow",
+            "text": "Фактические действия и обходные сценарии."
+          },
+          {
+            "id": "frequency",
+            "text": "Частота событий, последовательности и количественные паттерны."
+          },
+          {
+            "id": "usability",
+            "text": "Понимание интерфейса и реакция на предложенный сценарий."
+          }
+        ]
+      }
+    },
+    {
       "id": "job-case-b15",
       "type": "practice_submission",
       "type_version": "1.0",

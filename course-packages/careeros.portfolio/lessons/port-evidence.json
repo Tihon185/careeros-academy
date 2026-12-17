@@ -208,6 +208,52 @@
       "assessment_ref": "port-evidence-checkpoint-2"
     },
     {
+      "id": "port-evidence-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "port-evidence-drill-assessment",
+      "payload": {
+        "title": "Подбери артефакт под доказательство",
+        "prompt": "Сопоставь артефакт портфолио с тем, какое доказательство он лучше всего хранит.",
+        "pairs": [
+          {
+            "id": "decision",
+            "label": "Decision log"
+          },
+          {
+            "id": "traceability",
+            "label": "Traceability matrix"
+          },
+          {
+            "id": "test",
+            "label": "Test case"
+          },
+          {
+            "id": "prototype",
+            "label": "Prototype"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "rationale",
+            "text": "Причина выбора, альтернативы и последствия решения."
+          },
+          {
+            "id": "links",
+            "text": "Связи между целями, требованиями и проверками."
+          },
+          {
+            "id": "reproducible",
+            "text": "Воспроизводимые шаги и ожидаемый результат."
+          },
+          {
+            "id": "interaction",
+            "text": "Проверяемый вариант взаимодействия до реализации."
+          }
+        ]
+      }
+    },
+    {
       "id": "port-evidence-b15",
       "type": "practice_submission",
       "type_version": "1.0",

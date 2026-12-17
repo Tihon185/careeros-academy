@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.agile",
-  "package_version": "1.1.2",
+  "package_version": "1.1.3",
   "locale": "ru-RU",
   "course": {
     "id": "agile",
@@ -35,7 +35,9 @@
       "single_choice",
       "worked_example",
       "ordering",
-      "true_false"
+      "true_false",
+      "matching",
+      "multi_select"
     ]
   },
   "modules": [
@@ -372,6 +374,21 @@
     {
       "id": "agile-flow-metrics-micro-check",
       "path": "private/assessments/agile-flow-metrics-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-jira-drill-assessment",
+      "path": "private/assessments/agile-jira-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-change-drill-assessment",
+      "path": "private/assessments/agile-change-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "agile-story-mapping-drill-assessment",
+      "path": "private/assessments/agile-story-mapping-drill-assessment.json",
       "kind": "assessment"
     }
   ]

@@ -208,6 +208,52 @@
       "assessment_ref": "api-contract-checkpoint-2"
     },
     {
+      "id": "api-contract-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "api-contract-drill-assessment",
+      "payload": {
+        "title": "Собери словарь API contract",
+        "prompt": "Сопоставь термин контракта API с тем, что он фиксирует.",
+        "pairs": [
+          {
+            "id": "schema",
+            "label": "Schema"
+          },
+          {
+            "id": "enum",
+            "label": "Enum"
+          },
+          {
+            "id": "cursor",
+            "label": "Cursor"
+          },
+          {
+            "id": "conflict",
+            "label": "HTTP 409"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "shape",
+            "text": "Структура полей, типы данных и ограничения."
+          },
+          {
+            "id": "allowed-values",
+            "text": "Закрытый перечень допустимых значений."
+          },
+          {
+            "id": "continuation",
+            "text": "Позиция или токен для продолжения выборки."
+          },
+          {
+            "id": "state-conflict",
+            "text": "Конфликт запроса с текущим состоянием ресурса."
+          }
+        ]
+      }
+    },
+    {
       "id": "api-contract-b15",
       "type": "practice_submission",
       "type_version": "1.0",

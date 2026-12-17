@@ -208,6 +208,52 @@
       "assessment_ref": "req-decomposition-checkpoint-2"
     },
     {
+      "id": "req-decomposition-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "req-decomposition-drill-assessment",
+      "payload": {
+        "title": "Проверь INVEST",
+        "prompt": "Сопоставь характеристику INVEST с её смыслом для user story.",
+        "pairs": [
+          {
+            "id": "independent",
+            "label": "Independent"
+          },
+          {
+            "id": "negotiable",
+            "label": "Negotiable"
+          },
+          {
+            "id": "valuable",
+            "label": "Valuable"
+          },
+          {
+            "id": "estimable",
+            "label": "Estimable"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "standalone",
+            "text": "Элемент можно приоритизировать и выполнять с минимумом зависимостей."
+          },
+          {
+            "id": "discussable",
+            "text": "История задаёт намерение, а детали решения можно обсуждать."
+          },
+          {
+            "id": "outcome",
+            "text": "Выполнение даёт ценность пользователю или бизнесу."
+          },
+          {
+            "id": "sizable",
+            "text": "Команде достаточно ясности, чтобы оценить объём или неопределённость."
+          }
+        ]
+      }
+    },
+    {
       "id": "req-decomposition-b15",
       "type": "practice_submission",
       "type_version": "1.0",

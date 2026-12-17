@@ -188,6 +188,38 @@
       "assessment_ref": "api-webhooks-retries-checkpoint-2"
     },
     {
+      "id": "api-webhooks-retries-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "api-webhooks-retries-drill-assessment",
+      "payload": {
+        "title": "Собери надёжный webhook flow",
+        "prompt": "Расположи этапы обработки входящего webhook так, чтобы безопасно подтвердить приём и не создать дубли.",
+        "items": [
+          {
+            "id": "ack",
+            "text": "Подтвердить приём только после надёжного сохранения события."
+          },
+          {
+            "id": "verify",
+            "text": "Проверить подпись отправителя и формат события."
+          },
+          {
+            "id": "process",
+            "text": "Обработать событие с учётом повторных доставок."
+          },
+          {
+            "id": "persist",
+            "text": "Сохранить событие и поставить обработку в очередь."
+          },
+          {
+            "id": "dedupe",
+            "text": "Проверить event_id и обеспечить однократную регистрацию события."
+          }
+        ]
+      }
+    },
+    {
       "id": "api-webhooks-retries-b13",
       "type": "practice_submission",
       "type_version": "1.0",

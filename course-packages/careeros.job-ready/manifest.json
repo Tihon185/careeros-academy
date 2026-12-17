@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.job-ready",
-  "package_version": "1.0.2",
+  "package_version": "1.0.3",
   "locale": "ru-RU",
   "course": {
     "id": "job-ready",
@@ -34,7 +34,10 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "true_false"
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -366,6 +369,21 @@
     {
       "id": "job-vacancy-analysis-micro-check",
       "path": "private/assessments/job-vacancy-analysis-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-case-drill-assessment",
+      "path": "private/assessments/job-case-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-pipeline-drill-assessment",
+      "path": "private/assessments/job-pipeline-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-technical-interview-drill-assessment",
+      "path": "private/assessments/job-technical-interview-drill-assessment.json",
       "kind": "assessment"
     }
   ]

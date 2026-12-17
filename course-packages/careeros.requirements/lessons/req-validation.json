@@ -188,6 +188,42 @@
       "assessment_ref": "req-validation-checkpoint-2"
     },
     {
+      "id": "req-validation-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "req-validation-drill-assessment",
+      "payload": {
+        "title": "Подготовь validation session",
+        "prompt": "Расположи действия аналитика от постановки вопроса до закрытия цикла валидации.",
+        "items": [
+          {
+            "id": "session",
+            "text": "Провести сессию и собрать наблюдения, замечания и решения."
+          },
+          {
+            "id": "question",
+            "text": "Определить, какую гипотезу или риск нужно проверить."
+          },
+          {
+            "id": "update",
+            "text": "Обновить требования, open issues и договорённости по итогам."
+          },
+          {
+            "id": "method",
+            "text": "Выбрать участников, метод и подходящий формат проверки."
+          },
+          {
+            "id": "scenario",
+            "text": "Подготовить реалистичные сценарии и критерии оценки."
+          },
+          {
+            "id": "record",
+            "text": "Зафиксировать выводы, владельцев действий и сроки."
+          }
+        ]
+      }
+    },
+    {
       "id": "req-validation-b13",
       "type": "practice_submission",
       "type_version": "1.0",

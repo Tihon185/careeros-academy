@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.portfolio",
-  "package_version": "1.0.2",
+  "package_version": "1.0.3",
   "locale": "ru-RU",
   "course": {
     "id": "portfolio",
@@ -34,7 +34,10 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "true_false"
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -366,6 +369,21 @@
     {
       "id": "portfolio-quality-review-micro-check",
       "path": "private/assessments/portfolio-quality-review-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-evidence-drill-assessment",
+      "path": "private/assessments/port-evidence-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-capstone-drill-assessment",
+      "path": "private/assessments/port-capstone-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-amp-case-drill-assessment",
+      "path": "private/assessments/portfolio-amp-case-drill-assessment.json",
       "kind": "assessment"
     }
   ]

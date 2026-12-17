@@ -208,6 +208,42 @@
       "assessment_ref": "port-capstone-checkpoint-2"
     },
     {
+      "id": "port-capstone-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "port-capstone-drill-assessment",
+      "payload": {
+        "title": "Собери цельный capstone-пакет",
+        "prompt": "Расположи этапы подготовки аналитического capstone от рамки задачи до защиты решений.",
+        "items": [
+          {
+            "id": "review",
+            "text": "Провести consistency review терминов, идентификаторов и связей между артефактами."
+          },
+          {
+            "id": "scope",
+            "text": "Зафиксировать scope statement, цель и ограничения."
+          },
+          {
+            "id": "model",
+            "text": "Подготовить необходимые process, system и data models."
+          },
+          {
+            "id": "requirements",
+            "text": "Сформировать требования и критерии приёмки."
+          },
+          {
+            "id": "tests",
+            "text": "Связать требования с тестовыми сценариями и проверками."
+          },
+          {
+            "id": "present",
+            "text": "Подготовить защиту решений, trade-offs и оставшихся ограничений."
+          }
+        ]
+      }
+    },
+    {
       "id": "port-capstone-b15",
       "type": "practice_submission",
       "type_version": "1.0",

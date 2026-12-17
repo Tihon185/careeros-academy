@@ -188,6 +188,36 @@
       "assessment_ref": "sql-data-quality-checkpoint-2"
     },
     {
+      "id": "sql-data-quality-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "sql-data-quality-drill-assessment",
+      "payload": {
+        "title": "Найди возможный fan-out после JOIN",
+        "prompt": "После JOIN сумма заказов стала выше. Выбери все проверки, которые помогут подтвердить или исключить fan-out.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Сравнить количество строк и число уникальных business keys до и после JOIN."
+          },
+          {
+            "id": "b",
+            "text": "Проверить, сколько строк справа соответствует одной строке слева."
+          },
+          {
+            "id": "c",
+            "text": "Сверить агрегаты независимо на исходном уровне детализации."
+          },
+          {
+            "id": "d",
+            "text": "Заменить LEFT JOIN на INNER JOIN, не проверяя ключи и grain."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "sql-data-quality-b13",
       "type": "sql_lab",
       "type_version": "1.0",

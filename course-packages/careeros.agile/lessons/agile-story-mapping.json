@@ -188,6 +188,36 @@
       "assessment_ref": "agile-story-mapping-checkpoint-2"
     },
     {
+      "id": "agile-story-mapping-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "agile-story-mapping-drill-assessment",
+      "payload": {
+        "title": "Отличи вертикальные slices от технических слоёв",
+        "prompt": "Выбери все примеры вертикального slice, которые дают пользователю проверяемую ценность.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Пользователь проходит путь от поиска тренировки до подтверждённого бронирования."
+          },
+          {
+            "id": "b",
+            "text": "Команда реализует все таблицы базы данных для будущего продукта без пользовательского сценария."
+          },
+          {
+            "id": "c",
+            "text": "Пользователь редактирует сохранённую тренировку, а новое значение проходит UI, API и database."
+          },
+          {
+            "id": "d",
+            "text": "Команда полностью готовит визуальный дизайн всех экранов без работающих взаимодействий."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "agile-story-mapping-b13",
       "type": "practice_submission",
       "type_version": "1.0",

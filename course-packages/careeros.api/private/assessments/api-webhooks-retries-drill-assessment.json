@@ -1,0 +1,12 @@
+{
+  "kind": "ordering",
+  "correct_order_ids": [
+    "verify",
+    "dedupe",
+    "persist",
+    "ack",
+    "process"
+  ],
+  "explanation": "Сначала проверяют отправителя, затем дедуплицируют событие, надёжно сохраняют его, подтверждают приём и выполняют бизнес-обработку.",
+  "pass_threshold": 1
+}

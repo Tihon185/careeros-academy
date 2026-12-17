@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "schema": "shape",
+    "enum": "allowed-values",
+    "cursor": "continuation",
+    "conflict": "state-conflict"
+  },
+  "explanation": "Schema задаёт форму данных, enum ограничивает набор значений, cursor продолжает пагинацию, а 409 сообщает о конфликте с текущим состоянием ресурса.",
+  "pass_threshold": 1
+}

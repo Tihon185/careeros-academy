@@ -188,6 +188,36 @@
       "assessment_ref": "req-change-impact-checkpoint-2"
     },
     {
+      "id": "req-change-impact-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "req-change-impact-drill-assessment",
+      "payload": {
+        "title": "Проведи полный impact check",
+        "prompt": "Изменилось бизнес-правило расчёта скидки. Выбери все группы артефактов, которые нужно проверить на влияние.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Связанные требования, business rules и acceptance criteria."
+          },
+          {
+            "id": "b",
+            "text": "API/data contracts и интеграционные зависимости."
+          },
+          {
+            "id": "c",
+            "text": "Тестовые сценарии, отчёты и процессы, использующие расчёт."
+          },
+          {
+            "id": "d",
+            "text": "Только текст исходного change request, без анализа зависимостей."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "req-change-impact-b13",
       "type": "practice_submission",
       "type_version": "1.0",

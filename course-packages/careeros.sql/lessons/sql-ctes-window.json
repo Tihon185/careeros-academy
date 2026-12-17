@@ -188,6 +188,38 @@
       "assessment_ref": "sql-ctes-window-checkpoint-2"
     },
     {
+      "id": "sql-ctes-window-drill",
+      "type": "ordering",
+      "type_version": "1.0",
+      "assessment_ref": "sql-ctes-window-drill-assessment",
+      "payload": {
+        "title": "Найди последний заказ каждого клиента",
+        "prompt": "Расположи шаги построения проверяемого запроса с ROW_NUMBER для выбора последнего заказа.",
+        "items": [
+          {
+            "id": "filter",
+            "text": "Во внешнем запросе оставить строки, где rn = 1."
+          },
+          {
+            "id": "grain",
+            "text": "Определить grain результата: одна строка на клиента."
+          },
+          {
+            "id": "rank",
+            "text": "Вычислить ROW_NUMBER по customer_id с сортировкой по дате и уникальному tie-breaker."
+          },
+          {
+            "id": "source",
+            "text": "В CTE выбрать исходные заказы и необходимые поля."
+          },
+          {
+            "id": "check",
+            "text": "Проверить уникальность customer_id и случаи с одинаковой датой."
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-ctes-window-b13",
       "type": "sql_lab",
       "type_version": "1.0",

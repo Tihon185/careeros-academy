@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "interview": "stated-needs",
+    "observation": "actual-flow",
+    "analytics": "frequency",
+    "prototype": "usability"
+  },
+  "explanation": "Интервью раскрывает объяснения и мотивы, наблюдение — реальное поведение, аналитика — количественные паттерны, прототип — реакцию на решение.",
+  "pass_threshold": 1
+}

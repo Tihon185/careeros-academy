@@ -188,6 +188,36 @@
       "assessment_ref": "bpmn-kpi-checkpoint-2"
     },
     {
+      "id": "bpmn-kpi-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "bpmn-kpi-drill-assessment",
+      "payload": {
+        "title": "Проверь эффект улучшения процесса",
+        "prompt": "Throughput вырос, но есть риск ухудшения качества. Выбери метрики, которые помогут проверить этот trade-off.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Доля ошибок, возвратов и повторной работы."
+          },
+          {
+            "id": "b",
+            "text": "Распределение cycle time, а не только одно среднее."
+          },
+          {
+            "id": "c",
+            "text": "Количество новых задач, созданных за период."
+          },
+          {
+            "id": "d",
+            "text": "Число цветов и дорожек на BPMN-диаграмме."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "bpmn-kpi-b13",
       "type": "bpmn_lab",
       "type_version": "1.0",

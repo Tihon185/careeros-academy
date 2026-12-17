@@ -188,6 +188,36 @@
       "assessment_ref": "sys-integration-checkpoint-2"
     },
     {
+      "id": "sys-integration-drill",
+      "type": "multi_select",
+      "type_version": "1.0",
+      "assessment_ref": "sys-integration-drill-assessment",
+      "payload": {
+        "title": "Безопасно обработай timeout",
+        "prompt": "Клиент получил timeout после запроса оплаты, и неизвестно, успел ли провайдер выполнить операцию. Выбери безопасные действия.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Повторить запрос с тем же idempotency key, если контракт провайдера это поддерживает."
+          },
+          {
+            "id": "b",
+            "text": "Запросить статус операции или выполнить reconciliation по устойчивому идентификатору."
+          },
+          {
+            "id": "c",
+            "text": "Немедленно отправить новую оплату с другим идентификатором без проверки."
+          },
+          {
+            "id": "d",
+            "text": "Считать оплату успешной и не проверять состояние."
+          }
+        ],
+        "interaction": "multi_select",
+        "feedback_mode": "after_submit"
+      }
+    },
+    {
       "id": "sys-integration-b13",
       "type": "practice_submission",
       "type_version": "1.0",

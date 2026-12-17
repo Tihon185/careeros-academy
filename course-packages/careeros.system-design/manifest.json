@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.system-design",
-  "package_version": "1.0.2",
+  "package_version": "1.0.3",
   "locale": "ru-RU",
   "course": {
     "id": "system-design",
@@ -34,7 +34,10 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "true_false"
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -366,6 +369,21 @@
     {
       "id": "sys-integration-micro-check",
       "path": "private/assessments/sys-integration-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-context-drill-assessment",
+      "path": "private/assessments/sys-context-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-state-drill-assessment",
+      "path": "private/assessments/sys-state-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-integration-drill-assessment",
+      "path": "private/assessments/sys-integration-drill-assessment.json",
       "kind": "assessment"
     }
   ]

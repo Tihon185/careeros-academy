@@ -208,6 +208,52 @@
       "assessment_ref": "sql-quality-checkpoint-2"
     },
     {
+      "id": "sql-quality-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "sql-quality-drill-assessment",
+      "payload": {
+        "title": "Найди источник ошибки в данных",
+        "prompt": "Сопоставь SQL/data-quality проблему с её типичным проявлением.",
+        "pairs": [
+          {
+            "id": "fanout",
+            "label": "Fan-out"
+          },
+          {
+            "id": "null",
+            "label": "NULL comparison"
+          },
+          {
+            "id": "duplicate",
+            "label": "Duplicate business key"
+          },
+          {
+            "id": "grain",
+            "label": "Grain mismatch"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "multiplied",
+            "text": "JOIN увеличил число строк из-за нескольких совпадений справа."
+          },
+          {
+            "id": "unknown",
+            "text": "Сравнение с NULL возвращает UNKNOWN, а не TRUE."
+          },
+          {
+            "id": "repeated-entity",
+            "text": "Одна бизнес-сущность представлена несколькими строками там, где ожидалась уникальность."
+          },
+          {
+            "id": "mixed-levels",
+            "text": "В одном расчёте смешаны значения разных уровней детализации."
+          }
+        ]
+      }
+    },
+    {
       "id": "sql-quality-b15",
       "type": "sql_lab",
       "type_version": "1.0",
