@@ -127,7 +127,7 @@ The source bundle has been checked with:
 - Python bytecode compilation: passed.
 - SQL runner JavaScript syntax check: passed.
 - Frontend TS/TSX syntax transpilation: 8 source files, 0 syntax/transpile errors.
-- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. Current versions: Requirements Engineering, Agile Delivery and SQL `1.1.1`; BPMN, API, System Design, Portfolio and Job Readiness `1.0.1`.
+- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. All 40 recap blocks use the package locale (`ru-RU`), contain three complete takeaways and match the legacy `lesson.recap` field. Current versions: Requirements Engineering, Agile Delivery and SQL `1.1.1`; BPMN, API, System Design, Portfolio and Job Readiness `1.0.1`.
 - All 40 recap blocks now contain three complete, concise takeaways; the duplicated legacy `lesson.recap` arrays are synchronised.
 - SQL sandbox concurrency: at most two isolated PostgreSQL runner processes per API process; excess requests receive HTTP 429 after the queue timeout.
 

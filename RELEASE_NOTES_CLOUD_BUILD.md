@@ -28,7 +28,7 @@ This bundle is the cloud-oriented implementation aligned to the Discovery/SRS v0
 - Vite TypeScript/production build: passed.
 - Docker image build: passed.
 - Course packages: 8 of 8 validated; 40 lessons total; protected assessment payloads not included in public lesson content.
-- Recap repair: all 40 lessons have three complete takeaways; the duplicated legacy recap data is synchronised.
+- Recap repair: all 40 Russian-locale lessons have three complete takeaways; the duplicated legacy recap data is synchronised. All 120 strings meet the 180-character limit and sentence punctuation check.
 - Versioned archive generation: eight ZIPs rebuilt from canonical sources and checked using the production Course Package validator.
 - Archive consistency: `scripts/rebuild_course_packages.py --check` compares the committed archives with the source folders.
 
