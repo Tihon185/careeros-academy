@@ -12,8 +12,9 @@ This bundle is the cloud-oriented implementation aligned to the Discovery/SRS v0
 - Owner invitation panel, invitation acceptance, enrollment, student progress overview.
 - Course package import, validation, preview and publication.
 - Eight independent Course Packages, 40 lessons total, with immutable version increments:
-  - Requirements Engineering, Agile Delivery and SQL: 1.1.1.
-  - BPMN, REST API, System Analysis, Portfolio and Job Readiness: 1.0.1.
+  - Requirements Engineering, Agile Delivery and SQL: 1.1.3.
+  - BPMN, REST API, System Analysis, Portfolio and Job Readiness: 1.0.3.
+- Interactive learning coverage: 40 protected true/false micro-checks, 80 single-choice checkpoints, 8 matching drills, 8 ordering challenges, 8 multi-select drills, 40 practical submissions, five SQL labs and five BPMN labs.
 - Learning blocks, checkpoints, practice submissions, notes, progress and XP ledger.
 - BPMN 2.0 editor/validator and isolated SQL practice using PGlite.
 - SQL runner concurrency limit and execution timeouts.

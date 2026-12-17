@@ -10,15 +10,15 @@ Status: **implementation package and course archives prepared; not yet deployed*
 - Supabase Auth + PostgreSQL persistence, tenant-aware authorization checks and RLS migration.
 - Owner bootstrap by allowlisted email and invitation-only Student onboarding.
 - Owner Panel for invitations, student progress overview, Course Package import, preview and publication.
-- Eight independent Course Packages / 40 lessons. Current package versions:
-  - Requirements Engineering — 1.1.1
-  - Agile Delivery — 1.1.1
-  - SQL — 1.1.1
-  - BPMN — 1.0.1
-  - REST API — 1.0.1
-  - System Analysis — 1.0.1
-  - Portfolio — 1.0.1
-  - Job Readiness — 1.0.1
+- Eight independent Course Packages / 40 lessons with protected true/false, single-choice, matching, ordering and multi-select assessments, plus practical assignments and specialist labs. Current package versions:
+  - Requirements Engineering — 1.1.3
+  - Agile Delivery — 1.1.3
+  - SQL — 1.1.3
+  - BPMN — 1.0.3
+  - REST API — 1.0.3
+  - System Analysis — 1.0.3
+  - Portfolio — 1.0.3
+  - Job Readiness — 1.0.3
 - Learning Engine with text/theory, examples, accordion/tabs, single/multi-select, true/false, matching, ordering, practice submissions, notes, checkpoints, XP and final exam.
 - BPMN 2.0 editor with structural validation and BPMN XML save/restore.
 - SQL Playground with browser Web Worker and independent server-side PGlite execution on an isolated educational dataset.

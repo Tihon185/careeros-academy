@@ -19,7 +19,7 @@ export default function CoursePlayer({api,course,lessonKey,onBack,onNext,onPrevi
   const completeLesson=async()=>{setSubmitting(true);try{await api.request('/api/lessons/complete',{method:'POST',body:JSON.stringify({course_version_id:course.version.id,lesson_key:lessonKey,block_id:'lesson-completion'})});onToast('Урок завершён · +20 XP');onComplete();onBack();}catch(e){onToast((e as Error).message);}finally{setSubmitting(false);}};
   const trackableBlockCount=blocks.filter(block=>block.type!=='heading').length;
   const availableXp=20+blocks.reduce((total,block)=>total+blockXp(block),0);
-  const earnedXp=blocks.reduce((total,block)=>total+(completed.has(block.id)?blockXp(block):0),0);
+  const earnedXp=blocks.reduce((total,block)=>total+(completed.has(block.id)?blockXp(block):0),0)+(lessonMeta?.status==='completed'?20:0);
   const xpPercent=Math.round(earnedXp/Math.max(availableXp,1)*100);
   const progressPercent=Math.round(completed.size/Math.max(trackableBlockCount,1)*100);
   const [activeBlock,setActiveBlock]=useState(0);
