@@ -7,7 +7,7 @@ export default defineConfig({
   // The SQL editor runs PGlite inside a Web Worker. Prebundle it up-front so
   // Vite does not restart the page when the worker first imports this package.
   optimizeDeps: {
-    include: ['@electric-sql/pglite'],
+    exclude: ['@electric-sql/pglite'],
   },
   worker: { format: 'es' },
   build: { outDir: 'dist', sourcemap: false },
