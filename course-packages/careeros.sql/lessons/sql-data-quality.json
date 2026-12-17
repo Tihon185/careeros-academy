@@ -247,18 +247,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Reconcile row counts, distinct business keys and sums before and after each JOIN or aggregation. Investigate the exact step where cardinality changes.",
-          "Profile completeness, uniqueness, validity, consistency and timeliness. Define a business rule and an acceptable threshold for each measure.",
-          "Make analysis reproducible: state source, period, filters, refresh time, exclusions and known quality gaps, including how missing values were handled."
+          "Сверяй количество строк, уникальные бизнес-ключи и суммы до и после каждого JOIN или агрегирования. Найди этап, на котором изменилась кардинальность.",
+          "Профилируй completeness, uniqueness, validity, consistency и timeliness. Для каждого измерения задай бизнес-правило и допустимый порог.",
+          "Чтобы анализ был воспроизводимым, укажи источник, период, фильтры, время обновления, исключения и известные пробелы качества данных."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Reconcile row counts, distinct business keys and sums before and after each JOIN or aggregation. Investigate the exact step where cardinality changes.",
-    "Profile completeness, uniqueness, validity, consistency and timeliness. Define a business rule and an acceptable threshold for each measure.",
-    "Make analysis reproducible: state source, period, filters, refresh time, exclusions and known quality gaps, including how missing values were handled."
+    "Сверяй количество строк, уникальные бизнес-ключи и суммы до и после каждого JOIN или агрегирования. Найди этап, на котором изменилась кардинальность.",
+    "Профилируй completeness, uniqueness, validity, consistency и timeliness. Для каждого измерения задай бизнес-правило и допустимый порог.",
+    "Чтобы анализ был воспроизводимым, укажи источник, период, фильтры, время обновления, исключения и известные пробелы качества данных."
   ],
   "glossary_ref": "sql-data-quality-glossary"
 }

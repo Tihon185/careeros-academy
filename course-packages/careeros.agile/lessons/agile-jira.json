@@ -251,18 +251,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "A useful backlog item has context, outcome, priority, dependencies and a current owner. Remove duplicates and revisit stale requests during refinement.",
-          "Clarify what an In Review status actually means and who owns the wait. Split distinct review or approval stages when one status hides the bottleneck.",
-          "Acceptance Criteria define one story's behaviour; Definition of Done is the team's shared quality bar for every completed increment."
+          "Элемент backlog должен объяснять контекст, ценность, приоритет, зависимости и текущую ответственность. Удаляй дубли и пересматривай устаревшие запросы на refinement.",
+          "Уточни, что именно означает статус In Review и кто отвечает за ожидание. Разделяй виды review, если один статус скрывает bottleneck.",
+          "Acceptance Criteria задают поведение конкретной истории, а Definition of Done — общий стандарт качества для каждого завершённого инкремента команды."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "A useful backlog item has context, outcome, priority, dependencies and a current owner. Remove duplicates and revisit stale requests during refinement.",
-    "Clarify what an In Review status actually means and who owns the wait. Split distinct review or approval stages when one status hides the bottleneck.",
-    "Acceptance Criteria define one story's behaviour; Definition of Done is the team's shared quality bar for every completed increment."
+    "Элемент backlog должен объяснять контекст, ценность, приоритет, зависимости и текущую ответственность. Удаляй дубли и пересматривай устаревшие запросы на refinement.",
+    "Уточни, что именно означает статус In Review и кто отвечает за ожидание. Разделяй виды review, если один статус скрывает bottleneck.",
+    "Acceptance Criteria задают поведение конкретной истории, а Definition of Done — общий стандарт качества для каждого завершённого инкремента команды."
   ],
   "glossary_ref": "agile-jira-glossary"
 }

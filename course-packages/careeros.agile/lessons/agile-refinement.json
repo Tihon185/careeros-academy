@@ -283,18 +283,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Slice stories by end-to-end user value, business rule or useful scenario, not only by technical layer. Keep each slice testable and releasable.",
-          "Break broad user management into finished goals such as view users, invite a person, change a role and revoke access. Add audit and import flows separately.",
-          "Refinement reduces uncertainty around scope, dependencies and acceptance. Estimates are forecasts, not delivery contracts; investigate unknown integrations before committing."
+          "Разбивай истории по сквозной пользовательской ценности, бизнес-правилу или полезному сценарию, а не только по техническим слоям.",
+          "Широкую задачу управления пользователями раздели на законченные цели: посмотреть список, пригласить пользователя, изменить роль и отозвать доступ.",
+          "Refinement снижает неопределённость scope, зависимостей и приёмки. Оценка — прогноз, а не договор о сроках; неизвестные интеграции нужно исследовать заранее."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Slice stories by end-to-end user value, business rule or useful scenario, not only by technical layer. Keep each slice testable and releasable.",
-    "Break broad user management into finished goals such as view users, invite a person, change a role and revoke access. Add audit and import flows separately.",
-    "Refinement reduces uncertainty around scope, dependencies and acceptance. Estimates are forecasts, not delivery contracts; investigate unknown integrations before committing."
+    "Разбивай истории по сквозной пользовательской ценности, бизнес-правилу или полезному сценарию, а не только по техническим слоям.",
+    "Широкую задачу управления пользователями раздели на законченные цели: посмотреть список, пригласить пользователя, изменить роль и отозвать доступ.",
+    "Refinement снижает неопределённость scope, зависимостей и приёмки. Оценка — прогноз, а не договор о сроках; неизвестные интеграции нужно исследовать заранее."
   ],
   "glossary_ref": "agile-refinement-glossary"
 }

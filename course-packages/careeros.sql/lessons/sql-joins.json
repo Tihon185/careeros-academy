@@ -267,18 +267,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Check fan-out before calculating parent-level metrics. Aggregate child rows to the required grain before joining, or parent values may be counted repeatedly.",
-          "“No orders” differs from “no paid orders”. For an outer join, place paid-status conditions carefully so customers without paid rows remain in the result.",
-          "Validate expected row counts and unique keys after a JOIN. Aggregate at the intended grain and handle duplicates before calculating business measures."
+          "Проверяй fan-out до расчёта метрик на уровне родительской записи. Сначала агрегируй дочерние строки до нужного grain, иначе значения родителя будут посчитаны повторно.",
+          "«Нет заказов» и «нет оплаченных заказов» — разные условия. Внешний JOIN фильтруй так, чтобы клиенты без оплаченных строк не исчезали из результата.",
+          "После JOIN сверяй ожидаемое количество строк и уникальные ключи. Агрегируй на нужном уровне детализации и обрабатывай дубликаты до расчёта метрик."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Check fan-out before calculating parent-level metrics. Aggregate child rows to the required grain before joining, or parent values may be counted repeatedly.",
-    "“No orders” differs from “no paid orders”. For an outer join, place paid-status conditions carefully so customers without paid rows remain in the result.",
-    "Validate expected row counts and unique keys after a JOIN. Aggregate at the intended grain and handle duplicates before calculating business measures."
+    "Проверяй fan-out до расчёта метрик на уровне родительской записи. Сначала агрегируй дочерние строки до нужного grain, иначе значения родителя будут посчитаны повторно.",
+    "«Нет заказов» и «нет оплаченных заказов» — разные условия. Внешний JOIN фильтруй так, чтобы клиенты без оплаченных строк не исчезали из результата.",
+    "После JOIN сверяй ожидаемое количество строк и уникальные ключи. Агрегируй на нужном уровне детализации и обрабатывай дубликаты до расчёта метрик."
   ],
   "glossary_ref": "sql-joins-glossary"
 }

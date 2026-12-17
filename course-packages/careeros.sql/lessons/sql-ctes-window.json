@@ -247,18 +247,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Specify the window frame for running and moving totals. ROWS counts physical rows; RANGE groups peers with equal ordering values.",
-          "Compute window-function aliases in a CTE or subquery, then filter them at the outer query level.",
-          "Test one row, no rows, tied timestamps and NULL values. Compare counts, unique keys and totals with an independent control query."
+          "Для накопительных и скользящих сумм явно задавай frame. ROWS считает физические строки, а RANGE объединяет строки с одинаковыми значениями сортировки.",
+          "Вычисляй alias оконной функции в CTE или подзапросе, затем фильтруй результат на внешнем уровне запроса.",
+          "Проверь запрос на одной строке, пустой выборке, одинаковых timestamp и NULL. Сверь количество строк, уникальные ключи и суммы с независимым запросом."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Specify the window frame for running and moving totals. ROWS counts physical rows; RANGE groups peers with equal ordering values.",
-    "Compute window-function aliases in a CTE or subquery, then filter them at the outer query level.",
-    "Test one row, no rows, tied timestamps and NULL values. Compare counts, unique keys and totals with an independent control query."
+    "Для накопительных и скользящих сумм явно задавай frame. ROWS считает физические строки, а RANGE объединяет строки с одинаковыми значениями сортировки.",
+    "Вычисляй alias оконной функции в CTE или подзапросе, затем фильтруй результат на внешнем уровне запроса.",
+    "Проверь запрос на одной строке, пустой выборке, одинаковых timestamp и NULL. Сверь количество строк, уникальные ключи и суммы с независимым запросом."
   ],
   "glossary_ref": "sql-ctes-window-glossary"
 }

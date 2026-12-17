@@ -267,18 +267,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "ROW_NUMBER assigns unique row numbers; RANK leaves gaps after ties, while DENSE_RANK gives tied values the same rank without gaps.",
-          "Define what “latest” means before ranking: created, paid or completed time may differ. Add a deterministic tie-breaker when timestamps match.",
-          "Calculate a window value in a CTE or subquery, then filter it in the outer query. PostgreSQL does not allow filtering that window alias in the same WHERE clause."
+          "ROW_NUMBER назначает строкам уникальные номера; RANK оставляет пропуски после равных значений, а DENSE_RANK присваивает равным значениям одинаковое место без пропусков.",
+          "Перед ранжированием определи, что значит «последний»: дата создания, оплаты и завершения могут отличаться. При совпадении времени добавь детерминированный tie-breaker.",
+          "Вычисли оконную функцию в CTE или подзапросе, а фильтруй результат во внешнем SELECT. В PostgreSQL нельзя использовать её alias в WHERE того же уровня."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "ROW_NUMBER assigns unique row numbers; RANK leaves gaps after ties, while DENSE_RANK gives tied values the same rank without gaps.",
-    "Define what “latest” means before ranking: created, paid or completed time may differ. Add a deterministic tie-breaker when timestamps match.",
-    "Calculate a window value in a CTE or subquery, then filter it in the outer query. PostgreSQL does not allow filtering that window alias in the same WHERE clause."
+    "ROW_NUMBER назначает строкам уникальные номера; RANK оставляет пропуски после равных значений, а DENSE_RANK присваивает равным значениям одинаковое место без пропусков.",
+    "Перед ранжированием определи, что значит «последний»: дата создания, оплаты и завершения могут отличаться. При совпадении времени добавь детерминированный tie-breaker.",
+    "Вычисли оконную функцию в CTE или подзапросе, а фильтруй результат во внешнем SELECT. В PostgreSQL нельзя использовать её alias в WHERE того же уровня."
   ],
   "glossary_ref": "sql-analytics-glossary"
 }

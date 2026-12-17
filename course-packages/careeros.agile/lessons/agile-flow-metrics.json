@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "A cumulative flow diagram reveals growing queues and blocked states, but not their cause. Investigate work-item age, handoffs and policies behind the widening band.",
-          "Use cycle time, throughput and WIP to diagnose the system. Segment by work type and blockers; do not infer individual effort from delivery counts.",
-          "An improvement experiment needs one bottleneck, a testable hypothesis, an intervention, a baseline and a quality guardrail. Compare results over similar periods."
+          "Cumulative Flow Diagram показывает накопление задач по статусам, но не объясняет причину. Изучи возраст задач, передачи между ролями и правила процесса.",
+          "Используй cycle time, throughput и WIP для диагностики процесса. Разделяй данные по типам задач и блокировкам; не оценивай усилия людей по числу задач.",
+          "Эксперимент улучшения включает bottleneck, гипотезу, intervention, baseline и quality guardrail. Сравни результаты за сопоставимые периоды."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "A cumulative flow diagram reveals growing queues and blocked states, but not their cause. Investigate work-item age, handoffs and policies behind the widening band.",
-    "Use cycle time, throughput and WIP to diagnose the system. Segment by work type and blockers; do not infer individual effort from delivery counts.",
-    "An improvement experiment needs one bottleneck, a testable hypothesis, an intervention, a baseline and a quality guardrail. Compare results over similar periods."
+    "Cumulative Flow Diagram показывает накопление задач по статусам, но не объясняет причину. Изучи возраст задач, передачи между ролями и правила процесса.",
+    "Используй cycle time, throughput и WIP для диагностики процесса. Разделяй данные по типам задач и блокировкам; не оценивай усилия людей по числу задач.",
+    "Эксперимент улучшения включает bottleneck, гипотезу, intervention, baseline и quality guardrail. Сравни результаты за сопоставимые периоды."
   ],
   "glossary_ref": "agile-flow-metrics-glossary"
 }

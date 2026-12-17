@@ -267,18 +267,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Document each data defect with its rule, affected field or relation, count, sample IDs and downstream impact. Separate source issues from transformation and definition errors.",
-          "Trace inflated revenue through its definition, order statuses, refunds, currency, grain, JOINs and time window. Compare order-level totals before removing rows.",
-          "A data-quality rule needs a clear key, scope and condition. Translate it into a reproducible SQL check or database constraint."
+          "Для дефекта данных укажи правило, поле или связь, количество нарушений, примеры ID и влияние на отчёт. Разделяй ошибки источника, трансформации и бизнес-определения.",
+          "Если выручка завышена, проверь определение метрики, статусы заказов, возвраты, валюту, grain, JOIN и период. Сверь суммы по заказам до удаления строк.",
+          "У правила качества данных должны быть явные ключ, область действия и условие. Преврати его в воспроизводимую SQL-проверку или ограничение БД."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Document each data defect with its rule, affected field or relation, count, sample IDs and downstream impact. Separate source issues from transformation and definition errors.",
-    "Trace inflated revenue through its definition, order statuses, refunds, currency, grain, JOINs and time window. Compare order-level totals before removing rows.",
-    "A data-quality rule needs a clear key, scope and condition. Translate it into a reproducible SQL check or database constraint."
+    "Для дефекта данных укажи правило, поле или связь, количество нарушений, примеры ID и влияние на отчёт. Разделяй ошибки источника, трансформации и бизнес-определения.",
+    "Если выручка завышена, проверь определение метрики, статусы заказов, возвраты, валюту, grain, JOIN и период. Сверь суммы по заказам до удаления строк.",
+    "У правила качества данных должны быть явные ключ, область действия и условие. Преврати его в воспроизводимую SQL-проверку или ограничение БД."
   ],
   "glossary_ref": "sql-quality-glossary"
 }

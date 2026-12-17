@@ -231,18 +231,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Shape releases as coherent slices through the primary user journey. Add edge cases and automation later according to value, risk and dependencies.",
-          "Use INVEST as a review heuristic: stories should be understandable, negotiable, valuable, estimable, small and testable in context.",
-          "Update the Story Map after discovery, feedback and delivery learning. Link stories to outcomes and archive items that no longer represent user value."
+          "Формируй релизы как законченные срезы основного пользовательского пути. Альтернативы и автоматизацию добавляй позже с учётом ценности, риска и зависимостей.",
+          "Используй INVEST как эвристику проверки историй: независимость, обсуждаемость, ценность, оцениваемость, небольшой размер и тестируемость.",
+          "Обновляй Story Map после discovery, обратной связи и результатов delivery. Связывай stories с outcomes и архивируй утратившие актуальность элементы."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Shape releases as coherent slices through the primary user journey. Add edge cases and automation later according to value, risk and dependencies.",
-    "Use INVEST as a review heuristic: stories should be understandable, negotiable, valuable, estimable, small and testable in context.",
-    "Update the Story Map after discovery, feedback and delivery learning. Link stories to outcomes and archive items that no longer represent user value."
+    "Формируй релизы как законченные срезы основного пользовательского пути. Альтернативы и автоматизацию добавляй позже с учётом ценности, риска и зависимостей.",
+    "Используй INVEST как эвристику проверки историй: независимость, обсуждаемость, ценность, оцениваемость, небольшой размер и тестируемость.",
+    "Обновляй Story Map после discovery, обратной связи и результатов delivery. Связывай stories с outcomes и архивируй утратившие актуальность элементы."
   ],
   "glossary_ref": "agile-story-mapping-glossary"
 }
