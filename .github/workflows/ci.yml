@@ -2,7 +2,7 @@ name: CareerOS Academy CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, feat/mvp-dashboard-and-learning-ui]
     paths:
       - "backend/**"
       - "frontend/**"
@@ -10,6 +10,7 @@ on:
       - "packages/**"
       - "supabase/**"
       - "scripts/**"
+      - ".github/workflows/ci.yml"
       - "Dockerfile"
       - "package.json"
       - "package-lock.json"
