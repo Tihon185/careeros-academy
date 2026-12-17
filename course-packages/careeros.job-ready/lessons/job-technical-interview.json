@@ -231,9 +231,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Задай acceptance criteria и тесты: Сформулируй критерии для нормального сценария, отказа, boundary и повторного действия. Используй concrete examples и Given/When/Then там, где это делает условие понятнее. Покажи связь между требованием, поведением и доказательством прохожде",
-          "Объясни trade-offs и приоритеты: Сравни 2 варианта по ценности, стоимости, риску, сложности, обратной совместимости и времени. Скажи, что включишь в MVP и что отложишь, а также какой риск останется. Уточни критерий, при котором решение нужно пересмотреть. Не объявляй один ",
-          "Заверши ответ структурированным summary: Подведи итог: цель, assumptions, основное решение, ключевые сценарии, данные/API, риски, MVP и открытые вопросы. При изменении условия интервьюером не защищай прежний вариант любой ценой: покажи, какая часть решения меняется и какие артефак"
+          "Define acceptance criteria for normal, error, boundary and retry scenarios. Use concrete examples or Given/When/Then to make expected behaviour testable.",
+          "Compare options by value, cost, risk, compatibility and time. State the MVP choice, deferred scope and evidence that would make you revisit it.",
+          "End with a structured summary: goal, assumptions, decision, scenarios, data/API, risks, MVP and open questions. Adapt when the interviewer changes a constraint."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }

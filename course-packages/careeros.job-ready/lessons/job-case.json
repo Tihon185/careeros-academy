@@ -251,9 +251,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Используй timeboxing: Если на кейс дали 30 минут, не пытайся описать всю систему. Например: 5 минут на уточнения и goal, 7 минут на As-Is и причины, 8 минут на To-Be и trade-offs, 5 минут на requirements/risks, 5 минут на метрики и validation. Скажи, какие части",
-          "Покажи приоритизацию неизвестного: На интервью не обязательно решать все подзадачи одинаково глубоко. Выдели неизвестные, которые могут изменить решение: например, обязательный SLA, наличие legal constraint или источник данных. Сначала уточни их. Остальные вопросы перечисли ",
-          "Проговаривай причинно-следственную логику: Вместо перечисления инструментов объясни: «Я сначала измерю ожидание между этапами, потому что если bottleneck находится во внешнем согласовании, автоматизация формы не сократит общий lead time». Такая фраза демонстрирует анализ. После кажд"
+          "Timebox an interview case. Clarify the goal, map the current process, propose a target, assess risks and finish with metrics and validation rather than modelling everything.",
+          "Prioritise unknowns that could change the solution, such as a mandatory SLA, legal constraint or authoritative data source. Record lower-impact questions for later.",
+          "Explain cause and effect behind each recommendation. Summarise what you learned and how it supports the next decision instead of listing tools."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
