@@ -251,9 +251,9 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Контракт должен показывать полный жизненный цикл: Для операции опиши success response, validation error, authentication/authorization failure, not found, conflict, rate limit и server error там, где они применимы. Укажи заголовки, pagination, sorting, filtering, versioning и повтор запроса",
-          "Пример контракта PATCH: Для PATCH /profile представь два запроса: первый не содержит поле phone, второй явно передаёт phone: null. Должно быть понятно, означает ли первое «оставить как есть», а второе «очистить», или null запрещён. Укажи это в схеме и описании опе",
-          "Контракт — основа тестируемости интеграции: Из OpenAPI можно получить документацию, клиентские SDK и основу для contract tests, но только если спецификация соответствует реальному API. Проверяй required fields, enum, error responses, pagination и форматы дат. Для breaking change оцен"
+          "Document success and error responses, validation, authentication, permissions, conflicts, rate limits, pagination and sorting wherever the operation needs them.",
+          "For PATCH, distinguish an omitted field from an explicit null. State whether each means “leave unchanged”, “clear the value” or “reject the request”.",
+          "OpenAPI is useful only when it matches the running API. Verify required fields, enums, error schemas, date formats, pagination and compatibility before release."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
