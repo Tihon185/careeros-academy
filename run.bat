@@ -27,15 +27,25 @@ if not "%NODE_MAJOR%"=="22" (
   exit /b 1
 )
 
-REM Check Python 3.12.
+REM Prefer Python 3.12, but also support Python 3.13.
+set "PYTHON_LAUNCHER="
 py -3.12 --version >nul 2>nul
-if errorlevel 1 (
-  echo [ERROR] Python 3.12 was not found through the Windows py launcher.
-  echo Install Python 3.12 and enable the Python Launcher option.
+if not errorlevel 1 set "PYTHON_LAUNCHER=py -3.12"
+if not defined PYTHON_LAUNCHER (
+  py -3.13 --version >nul 2>nul
+  if not errorlevel 1 set "PYTHON_LAUNCHER=py -3.13"
+)
+if not defined PYTHON_LAUNCHER (
+  echo [ERROR] Python 3.12 or 3.13 was not found through the Windows py launcher.
+  echo Install Python 3.12 or 3.13 and enable the Python Launcher option.
   echo https://www.python.org/downloads/
+  echo.
+  echo Detected Python installations, if any:
+  py --list
   pause
   exit /b 1
 )
+echo [INFO] Using %PYTHON_LAUNCHER%.
 
 REM Create a private local env file only once. Never overwrite an existing one.
 if not exist ".env" (
@@ -62,7 +72,7 @@ if not errorlevel 1 (
 
 echo [1/3] Preparing Python environment...
 if not exist ".venv\Scripts\python.exe" (
-  py -3.12 -m venv .venv
+  %PYTHON_LAUNCHER% -m venv .venv
   if errorlevel 1 (
     echo [ERROR] Could not create the Python virtual environment.
     pause

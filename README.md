@@ -53,7 +53,7 @@ Course text and lesson definitions live in `course-packages/` and packaged ZIPs 
 
 The easiest option is the bundled launcher:
 
-1. Install **Node.js 22 LTS** and **Python 3.12**.
+1. Install **Node.js 22 LTS** and **Python 3.12 or 3.13**. The launcher prefers 3.12 and automatically falls back to 3.13.
 2. Double-click `run.bat` in the repository root.
 3. On the first run, it creates `.env` and opens it in Notepad. Fill in the four required Supabase/Owner values, save and close Notepad.
 4. Double-click `run.bat` again. It installs dependencies, opens separate backend/frontend console windows and launches `http://localhost:5173`.
@@ -75,7 +75,7 @@ The secret key belongs only in this root `.env` file. Do not put it in a `VITE_.
 Backend terminal:
 
 ```powershell
-py -3.12 -m venv .venv
+py -3.13 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
 .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000
 ```
@@ -87,7 +87,7 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173`. Vite forwards `/api/*` requests to FastAPI on port 10000.
+Open `http://localhost:5173`. Vite forwards `/api/*` requests to FastAPI on port 10000. The manual command above uses Python 3.13; use `py -3.12` instead when running with Python 3.12.
 
 ## Cloud deployment
 
