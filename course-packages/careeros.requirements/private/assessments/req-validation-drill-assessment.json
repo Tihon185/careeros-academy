@@ -1,0 +1,13 @@
+{
+  "kind": "ordering",
+  "correct_order_ids": [
+    "question",
+    "method",
+    "scenario",
+    "session",
+    "record",
+    "update"
+  ],
+  "explanation": "Сначала задают проверяемый вопрос, выбирают метод и участников, готовят сценарии, проводят сессию, фиксируют выводы и обновляют требования.",
+  "pass_threshold": 1
+}

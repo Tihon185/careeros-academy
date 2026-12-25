@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Ровно одну альтернативу выбирает Exclusive Gateway; Inclusive Gateway может активировать одну или несколько ветвей по условиям.",
+  "pass_threshold": 1
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.portfolio",
-  "package_version": "1.0.0",
+  "package_version": "1.0.4",
   "locale": "ru-RU",
   "course": {
     "id": "portfolio",
@@ -9,7 +9,7 @@
     "title": "Portfolio Workshop",
     "summary": "Упаковка Amp и других MVP, аналитические кейсы, артефакты, решения и ограничения.",
     "level": "intermediate",
-    "estimated_minutes": 210,
+    "estimated_minutes": 235,
     "learning_outcomes": [
       "Показывать личный вклад без преувеличения коммерческого опыта.",
       "Строить кейс вокруг проблемы, анализа и принятых решений.",
@@ -33,7 +33,11 @@
       "recap",
       "rich_text",
       "single_choice",
-      "worked_example"
+      "worked_example",
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -47,31 +51,31 @@
           "id": "port-case",
           "file": "lessons/port-case.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "port-evidence",
           "file": "lessons/port-evidence.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "port-capstone",
           "file": "lessons/port-capstone.json",
           "order": 3,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "portfolio-amp-case",
           "file": "lessons/portfolio-amp-case.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "portfolio-quality-review",
           "file": "lessons/portfolio-quality-review.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }
@@ -340,6 +344,46 @@
     {
       "id": "portfolio-final-exam",
       "path": "private/assessments/portfolio-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-case-micro-check",
+      "path": "private/assessments/port-case-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-evidence-micro-check",
+      "path": "private/assessments/port-evidence-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-capstone-micro-check",
+      "path": "private/assessments/port-capstone-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-amp-case-micro-check",
+      "path": "private/assessments/portfolio-amp-case-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-quality-review-micro-check",
+      "path": "private/assessments/portfolio-quality-review-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-evidence-drill-assessment",
+      "path": "private/assessments/port-evidence-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "port-capstone-drill-assessment",
+      "path": "private/assessments/port-capstone-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "portfolio-amp-case-drill-assessment",
+      "path": "private/assessments/portfolio-amp-case-drill-assessment.json",
       "kind": "assessment"
     }
   ]

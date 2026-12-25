@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.system-design",
-  "package_version": "1.0.0",
+  "package_version": "1.0.4",
   "locale": "ru-RU",
   "course": {
     "id": "system-design",
@@ -9,7 +9,7 @@
     "title": "System Analysis и UML",
     "summary": "System context, sequence/activity/state diagrams, ERD, CRUD и спецификация поведения.",
     "level": "intermediate",
-    "estimated_minutes": 205,
+    "estimated_minutes": 230,
     "learning_outcomes": [
       "Определять границы системы и внешние зависимости.",
       "Выбирать UML-диаграмму под аналитический вопрос.",
@@ -33,7 +33,11 @@
       "recap",
       "rich_text",
       "single_choice",
-      "worked_example"
+      "worked_example",
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -47,31 +51,31 @@
           "id": "sys-context",
           "file": "lessons/sys-context.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "sys-sequence",
           "file": "lessons/sys-sequence.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "sys-data",
           "file": "lessons/sys-data.json",
           "order": 3,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "sys-state",
           "file": "lessons/sys-state.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "sys-integration",
           "file": "lessons/sys-integration.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }
@@ -340,6 +344,46 @@
     {
       "id": "system-design-final-exam",
       "path": "private/assessments/system-design-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-context-micro-check",
+      "path": "private/assessments/sys-context-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-sequence-micro-check",
+      "path": "private/assessments/sys-sequence-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-data-micro-check",
+      "path": "private/assessments/sys-data-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-state-micro-check",
+      "path": "private/assessments/sys-state-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-integration-micro-check",
+      "path": "private/assessments/sys-integration-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-context-drill-assessment",
+      "path": "private/assessments/sys-context-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-state-drill-assessment",
+      "path": "private/assessments/sys-state-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sys-integration-drill-assessment",
+      "path": "private/assessments/sys-integration-drill-assessment.json",
       "kind": "assessment"
     }
   ]

@@ -27,7 +27,7 @@ Do not manually create a second copy of these tables. Future migrations will be 
 4. Enable email confirmation.
 5. In **URL Configuration**, set the Site URL to the deployed app origin, for example `https://YOUR-SERVICE.onrender.com`.
 6. Add the exact redirect URL `https://YOUR-SERVICE.onrender.com/auth/callback` to the allowed Redirect URLs.
-7. For local testing, add `http://localhost:10000/auth/callback` only when needed; remove it from production settings if no longer used.
+7. For local development with the Vite server, add `http://localhost:5173/auth/callback` to the allowed Redirect URLs and set `APP_URL=http://localhost:5173` in the root `.env`. If testing a locally built frontend served directly by FastAPI instead, use the actual local origin (the default combined-server port is 10000). Remove local redirect URLs from production settings when no longer needed.
 
 ## 4. Configure email delivery
 

@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "true",
+  "explanation": "Authentication отвечает на вопрос «кто?», authorization — на вопрос «что разрешено?».",
+  "pass_threshold": 1
+}

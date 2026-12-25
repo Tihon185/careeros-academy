@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "При timeout неизвестно, выполнил ли удалённый сервис операцию до потери ответа; нужен безопасный retry, idempotency или запрос состояния.",
+  "pass_threshold": 1
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.api",
-  "package_version": "1.0.0",
+  "package_version": "1.0.4",
   "locale": "ru-RU",
   "course": {
     "id": "api",
@@ -9,7 +9,7 @@
     "title": "REST API и Integrations",
     "summary": "HTTP semantics, resource design, OpenAPI, validation, auth, pagination, webhooks и retries.",
     "level": "intermediate",
-    "estimated_minutes": 205,
+    "estimated_minutes": 230,
     "learning_outcomes": [
       "Проектировать понятные REST endpoints и контракты.",
       "Выбирать методы и HTTP-коды по семантике.",
@@ -33,7 +33,11 @@
       "recap",
       "rich_text",
       "single_choice",
-      "worked_example"
+      "worked_example",
+      "true_false",
+      "matching",
+      "multi_select",
+      "ordering"
     ]
   },
   "modules": [
@@ -47,31 +51,31 @@
           "id": "api-semantics",
           "file": "lessons/api-semantics.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "api-contract",
           "file": "lessons/api-contract.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "api-resilience",
           "file": "lessons/api-resilience.json",
           "order": 3,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "api-security-auth",
           "file": "lessons/api-security-auth.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "api-webhooks-retries",
           "file": "lessons/api-webhooks-retries.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }
@@ -340,6 +344,46 @@
     {
       "id": "api-final-exam",
       "path": "private/assessments/api-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-semantics-micro-check",
+      "path": "private/assessments/api-semantics-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-contract-micro-check",
+      "path": "private/assessments/api-contract-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-resilience-micro-check",
+      "path": "private/assessments/api-resilience-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-security-auth-micro-check",
+      "path": "private/assessments/api-security-auth-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-webhooks-retries-micro-check",
+      "path": "private/assessments/api-webhooks-retries-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-contract-drill-assessment",
+      "path": "private/assessments/api-contract-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-security-auth-drill-assessment",
+      "path": "private/assessments/api-security-auth-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "api-webhooks-retries-drill-assessment",
+      "path": "private/assessments/api-webhooks-retries-drill-assessment.json",
       "kind": "assessment"
     }
   ]

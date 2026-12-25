@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.sql",
-  "package_version": "1.1.0",
+  "package_version": "1.1.4",
   "locale": "ru-RU",
   "course": {
     "id": "sql",
@@ -9,7 +9,7 @@
     "title": "SQL и Data Analysis",
     "summary": "JOIN, подзапросы, CTE, оконные функции, NULL, качество данных и чтение результатов.",
     "level": "intermediate",
-    "estimated_minutes": 210,
+    "estimated_minutes": 235,
     "learning_outcomes": [
       "Писать запросы с несколькими JOIN и агрегированием.",
       "Различать WHERE и HAVING и корректно работать с NULL.",
@@ -34,7 +34,11 @@
       "rich_text",
       "single_choice",
       "sql_lab",
-      "worked_example"
+      "worked_example",
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -48,31 +52,31 @@
           "id": "sql-joins",
           "file": "lessons/sql-joins.json",
           "order": 1,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "sql-analytics",
           "file": "lessons/sql-analytics.json",
           "order": 2,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "sql-quality",
           "file": "lessons/sql-quality.json",
           "order": 3,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "sql-ctes-window",
           "file": "lessons/sql-ctes-window.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "sql-data-quality",
           "file": "lessons/sql-data-quality.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }
@@ -373,6 +377,46 @@
     {
       "id": "sql-final-exam",
       "path": "private/assessments/sql-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-joins-micro-check",
+      "path": "private/assessments/sql-joins-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-analytics-micro-check",
+      "path": "private/assessments/sql-analytics-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-quality-micro-check",
+      "path": "private/assessments/sql-quality-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-ctes-window-micro-check",
+      "path": "private/assessments/sql-ctes-window-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-data-quality-micro-check",
+      "path": "private/assessments/sql-data-quality-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-quality-drill-assessment",
+      "path": "private/assessments/sql-quality-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-ctes-window-drill-assessment",
+      "path": "private/assessments/sql-ctes-window-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "sql-data-quality-drill-assessment",
+      "path": "private/assessments/sql-data-quality-drill-assessment.json",
       "kind": "assessment"
     }
   ]

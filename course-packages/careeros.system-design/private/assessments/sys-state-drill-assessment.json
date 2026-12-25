@@ -1,0 +1,12 @@
+{
+  "kind": "ordering",
+  "correct_order_ids": [
+    "states",
+    "commands",
+    "transitions",
+    "actions",
+    "tests"
+  ],
+  "explanation": "Сначала определяют состояния, затем события и переходы с guards, после этого — действия и ошибки, и в конце проверяют допустимые и недопустимые сценарии.",
+  "pass_threshold": 1
+}

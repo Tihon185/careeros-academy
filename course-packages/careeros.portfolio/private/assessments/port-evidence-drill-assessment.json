@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "decision": "rationale",
+    "traceability": "links",
+    "test": "reproducible",
+    "prototype": "interaction"
+  },
+  "explanation": "Decision log сохраняет логику выбора, traceability связывает артефакты, test case задаёт проверку, prototype помогает исследовать взаимодействие.",
+  "pass_threshold": 1
+}

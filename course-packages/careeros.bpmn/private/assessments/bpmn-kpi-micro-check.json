@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Throughput нужно смотреть вместе с качеством, WIP, cycle time и другими метриками; локальный рост объёма может скрывать ухудшение результата.",
+  "pass_threshold": 1
+}

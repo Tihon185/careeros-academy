@@ -2,7 +2,7 @@
 
 ## Scope
 
-This bundle is the first cloud-oriented implementation aligned to the Discovery/SRS v0.3 baseline. It supersedes the earlier single-user SQLite prototype as the implementation track for the cloud application.
+This bundle is the cloud-oriented implementation aligned to the Discovery/SRS v0.3 baseline. It supersedes the earlier single-user SQLite prototype as the implementation track for the cloud application.
 
 ## Included
 
@@ -11,36 +11,42 @@ This bundle is the first cloud-oriented implementation aligned to the Discovery/
 - Owner bootstrap by allowlisted email; closed invitation-only student onboarding.
 - Owner invitation panel, invitation acceptance, enrollment, student progress overview.
 - Course package import, validation, preview and publication.
-- Eight independent Course Packages, 40 lessons total.
+- Eight independent Course Packages, 40 lessons total, with immutable version increments:
+  - Requirements Engineering, Agile Delivery and SQL: 1.1.3.
+  - BPMN, REST API, System Analysis, Portfolio and Job Readiness: 1.0.3.
+- Interactive learning coverage: 40 protected true/false micro-checks, 80 single-choice checkpoints, 8 matching drills, 8 ordering challenges, 8 multi-select drills, 40 practical submissions, five SQL labs and five BPMN labs.
 - Learning blocks, checkpoints, practice submissions, notes, progress and XP ledger.
 - BPMN 2.0 editor/validator and isolated SQL practice using PGlite.
 - SQL runner concurrency limit and execution timeouts.
+- Deterministic Course Package ZIP builder and production-validator check.
 - Dockerfile, Render Blueprints, Supabase migration, CI workflow and deployment/smoke-test documentation.
 
 ## Verification
 
-- Backend tests: 40 passed.
+- Backend tests: 40 passed in GitHub Actions.
 - Python compileall: passed.
-- Node SQL runner syntax: passed.
-- TS/TSX syntax transpilation: 8 files, zero syntax errors.
+- Node SQL runner syntax and isolated PGlite smoke test: passed.
+- Vite TypeScript/production build: passed.
+- Docker image build: passed.
 - Course packages: 8 of 8 validated; 40 lessons total; protected assessment payloads not included in public lesson content.
-- Matching and ordering checkpoint types are supported by the Course Player and protected server-side graders.
-- SQL Lab dataset references are cross-validated against package assets; BPMN validation checks flow references and event constraints.
-- SQL sandbox limits concurrent processes, queue time and execution duration.
+- Recap repair: all 40 Russian-locale lessons have three complete takeaways; the duplicated legacy recap data is synchronised. All 120 strings meet the 180-character limit and sentence punctuation check.
+- Versioned archive generation: eight ZIPs rebuilt from canonical sources and checked using the production Course Package validator.
+- Archive consistency: `scripts/rebuild_course_packages.py --check` compares the committed archives with the source folders.
 
 ## Not yet verified / not deployed
 
-- The Vite production build and Docker image were not built in the current environment because DNS access to `registry.npmjs.org` failed with `EAI_AGAIN`.
-- No Supabase project has been provisioned or migrated.
-- No Render service has been deployed.
+- No Supabase project has been provisioned and migrated for the deployed application.
+- No hosting service has been deployed; there is no public application URL.
+- Live RLS, Owner/Student authentication, invitation delivery and cross-tenant isolation need staging verification.
+- Browser-based visual QA and complete learner-flow smoke tests remain open.
 - Invitation email delivery needs a configured custom SMTP provider.
-- Production RLS, backup/restore and security review must be verified before storing real student data.
+- Production backup/restore and operational security must be verified before storing real student data.
 
 ## First deployment dependencies
 
-1. A new private GitHub repository owned by the Product Owner.
+1. A private GitHub repository owned by the Product Owner.
 2. A Supabase project with the included SQL migration applied.
-3. A Render account connected to the private GitHub repository.
-4. Runtime environment variables entered directly in Render, never committed to source control.
+3. A hosting account connected to the private GitHub repository.
+4. Runtime environment variables entered directly in hosting settings, never committed to source control.
 
 Do not put the Supabase secret key in Vite variables, browser storage, GitHub, screenshots, or chat messages.

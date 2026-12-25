@@ -3,9 +3,10 @@
   "lesson_id": "api-contract",
   "title": "API contract, OpenAPI и pagination",
   "sequence": 2,
-  "estimated_minutes": 40,
+  "estimated_minutes": 45,
   "learning_outcomes": [
-    "Схемы данных, валидация, ошибки, фильтры и версионирование."
+    "Схемы данных, валидация, ошибки, фильтры и версионирование.",
+    "Описывать схемы, pagination, ошибки и правила совместимости как проверяемый контракт consumer и provider."
   ],
   "prerequisites": [],
   "blocks": [
@@ -50,6 +51,25 @@
       }
     },
     {
+      "id": "api-contract-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "api-contract-micro-check",
+      "payload": {
+        "statement": "Cursor pagination использует позицию продолжения, чтобы клиент мог запрашивать следующую страницу на основе стабильной точки в наборе результатов.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "api-contract-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +98,35 @@
         "body": "Offset pagination проще, но при часто меняющихся данных записи могут пропускаться или повторяться между страницами. Cursor pagination использует устойчивый ключ/позицию и обычно лучше подходит для больших изменяющихся наборов. Опиши сортировку, стабильный tie-breaker, page size limits и поведение next cursor.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "api-contract-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Почему cursor pagination часто предпочтительнее offset для активно меняющегося списка?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Она гарантирует отсутствие ошибок в любом API"
+          },
+          {
+            "id": "1",
+            "text": "Она может устойчивее продолжать выборку от последней позиции при вставках"
+          },
+          {
+            "id": "2",
+            "text": "Она не требует сортировки"
+          },
+          {
+            "id": "3",
+            "text": "Она автоматически шифрует данные"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "api-contract-checkpoint-1"
     },
     {
       "id": "api-contract-b08",
@@ -120,6 +169,16 @@
       }
     },
     {
+      "id": "api-contract-field-guide",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Полевой разбор: проверить OpenAPI до передачи в разработку",
+        "body": "Возьми endpoint GET /workouts и проверь контракт по чеклисту: обязательные параметры, типы и ограничения, формат даты и часового пояса, сортировка по умолчанию, cursor/offset pagination, максимальный page size, пустой результат и устойчивый формат ошибки. Для PATCH отдельно опиши различия между отсутствующим полем, null и пустой строкой. Для каждого response добавь пример, включая 401, 403, 404, 409 и validation error там, где они возможны. Укажи, какие изменения обратно совместимы: добавление необязательного поля обычно безопаснее, чем переименование или изменение смысла существующего. Сверяй версию OpenAPI с генераторами и API gateway проекта; текущая опубликованная спецификация OAS 3.2.1, но совместимость инструментария должна быть проверена отдельно.",
+        "section_type": "applied"
+      }
+    },
+    {
       "id": "api-contract-b12",
       "type": "worked_example",
       "type_version": "1.0",
@@ -129,35 +188,6 @@
         "walkthrough": "GET /workouts?limit=20&cursor=abc может вернуть items и nextCursor. Ошибка валидации может содержать code, message и fieldErrors, чтобы клиент мог корректно подсветить поля.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "api-contract-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Почему cursor pagination часто предпочтительнее offset для активно меняющегося списка?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Она гарантирует отсутствие ошибок в любом API"
-          },
-          {
-            "id": "1",
-            "text": "Она может устойчивее продолжать выборку от последней позиции при вставках"
-          },
-          {
-            "id": "2",
-            "text": "Она не требует сортировки"
-          },
-          {
-            "id": "3",
-            "text": "Она автоматически шифрует данные"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "api-contract-checkpoint-1"
     },
     {
       "id": "api-contract-b14",
@@ -187,6 +217,52 @@
         "feedback_mode": "after_submit"
       },
       "assessment_ref": "api-contract-checkpoint-2"
+    },
+    {
+      "id": "api-contract-drill",
+      "type": "matching",
+      "type_version": "1.0",
+      "assessment_ref": "api-contract-drill-assessment",
+      "payload": {
+        "title": "Собери словарь API contract",
+        "prompt": "Сопоставь термин контракта API с тем, что он фиксирует.",
+        "pairs": [
+          {
+            "id": "schema",
+            "label": "Schema"
+          },
+          {
+            "id": "enum",
+            "label": "Enum"
+          },
+          {
+            "id": "cursor",
+            "label": "Cursor"
+          },
+          {
+            "id": "conflict",
+            "label": "HTTP 409"
+          }
+        ],
+        "right_options": [
+          {
+            "id": "shape",
+            "text": "Структура полей, типы данных и ограничения."
+          },
+          {
+            "id": "allowed-values",
+            "text": "Закрытый перечень допустимых значений."
+          },
+          {
+            "id": "continuation",
+            "text": "Позиция или токен для продолжения выборки."
+          },
+          {
+            "id": "state-conflict",
+            "text": "Конфликт запроса с текущим состоянием ресурса."
+          }
+        ]
+      }
     },
     {
       "id": "api-contract-b15",
@@ -251,18 +327,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Контракт должен показывать полный жизненный цикл: Для операции опиши success response, validation error, authentication/authorization failure, not found, conflict, rate limit и server error там, где они применимы. Укажи заголовки, pagination, sorting, filtering, versioning и повтор запроса",
-          "Пример контракта PATCH: Для PATCH /profile представь два запроса: первый не содержит поле phone, второй явно передаёт phone: null. Должно быть понятно, означает ли первое «оставить как есть», а второе «очистить», или null запрещён. Укажи это в схеме и описании опе",
-          "Контракт — основа тестируемости интеграции: Из OpenAPI можно получить документацию, клиентские SDK и основу для contract tests, но только если спецификация соответствует реальному API. Проверяй required fields, enum, error responses, pagination и форматы дат. Для breaking change оцен"
+          "Описывай успешные и ошибочные ответы, валидацию, аутентификацию, права, конфликты, rate limits, pagination и сортировку там, где это нужно операции.",
+          "Для PATCH различай отсутствующее поле и явный null. Укажи, означает ли это «не менять», «очистить значение» или «отклонить запрос».",
+          "OpenAPI полезен, только если соответствует работающему API. Проверь required fields, enum, error schema, форматы дат, pagination и обратную совместимость."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Контракт должен показывать полный жизненный цикл: Для операции опиши success response, validation error, authentication/authorization failure, not found, conflict, rate limit и server error там, где они применимы. Укажи заголовки, pagination, sorting, filtering, versioning и повтор запроса",
-    "Пример контракта PATCH: Для PATCH /profile представь два запроса: первый не содержит поле phone, второй явно передаёт phone: null. Должно быть понятно, означает ли первое «оставить как есть», а второе «очистить», или null запрещён. Укажи это в схеме и описании опе",
-    "Контракт — основа тестируемости интеграции: Из OpenAPI можно получить документацию, клиентские SDK и основу для contract tests, но только если спецификация соответствует реальному API. Проверяй required fields, enum, error responses, pagination и форматы дат. Для breaking change оцен"
+    "Описывай успешные и ошибочные ответы, валидацию, аутентификацию, права, конфликты, rate limits, pagination и сортировку там, где это нужно операции.",
+    "Для PATCH различай отсутствующее поле и явный null. Укажи, означает ли это «не менять», «очистить значение» или «отклонить запрос».",
+    "OpenAPI полезен, только если соответствует работающему API. Проверь required fields, enum, error schema, форматы дат, pagination и обратную совместимость."
   ],
   "glossary_ref": "api-contract-glossary"
 }

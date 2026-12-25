@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "boundary": "scope",
+    "actor": "neighbor",
+    "interface": "contract",
+    "record": "ownership"
+  },
+  "explanation": "Boundary задаёт scope, actor — внешнего участника, interface — контракт обмена, system of record — владельца источника истины.",
+  "pass_threshold": 1
+}

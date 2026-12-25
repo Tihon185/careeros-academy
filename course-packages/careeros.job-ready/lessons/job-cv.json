@@ -3,9 +3,10 @@
   "lesson_id": "job-cv",
   "title": "CV, LinkedIn и позиционирование",
   "sequence": 2,
-  "estimated_minutes": 35,
+  "estimated_minutes": 40,
   "learning_outcomes": [
-    "Честное позиционирование независимых проектов под конкретную вакансию."
+    "Честное позиционирование независимых проектов под конкретную вакансию.",
+    "Формулировать опыт через проверяемый вклад, контекст, действия и подтверждающие артефакты."
   ],
   "prerequisites": [],
   "blocks": [
@@ -50,6 +51,25 @@
       }
     },
     {
+      "id": "job-cv-micro-check",
+      "type": "true_false",
+      "type_version": "1.0",
+      "assessment_ref": "job-cv-micro-check",
+      "payload": {
+        "statement": "Самостоятельный учебный проект допустимо описать как коммерческую работу в компании, если в нём использовались реальные технологии.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Верно"
+          },
+          {
+            "id": "false",
+            "text": "Неверно"
+          }
+        ]
+      }
+    },
+    {
       "id": "job-cv-b05",
       "type": "rich_text",
       "type_version": "1.0",
@@ -78,6 +98,35 @@
         "body": "Independent Project, Freelance Project, University Project и Commercial Employment — разные форматы. Укажи период и характер участия только так, как было на самом деле. Можно показать ответственность Business Analyst в проекте, но нельзя называть самостоятельный MVP работой в компании или приписывать себе командную разработку.",
         "section_type": "deep-dive"
       }
+    },
+    {
+      "id": "job-cv-b13",
+      "type": "single_choice",
+      "type_version": "1.0",
+      "payload": {
+        "prompt": "Как лучше назвать самостоятельно выполненный проект, который не был коммерческой работой в компании?",
+        "options": [
+          {
+            "id": "0",
+            "text": "Commercial employment"
+          },
+          {
+            "id": "1",
+            "text": "Independent product project / self-directed project"
+          },
+          {
+            "id": "2",
+            "text": "Senior BA role"
+          },
+          {
+            "id": "3",
+            "text": "Client employment без клиента"
+          }
+        ],
+        "interaction": "single_select",
+        "feedback_mode": "after_submit"
+      },
+      "assessment_ref": "job-cv-checkpoint-1"
     },
     {
       "id": "job-cv-b08",
@@ -120,6 +169,16 @@
       }
     },
     {
+      "id": "job-cv-field-guide",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Полевой разбор: доказуемый project bullet для CV",
+        "body": "Слабая строка: «Responsible for business analysis and project management». Она не объясняет продукт, твой вклад и доказательства. Более точная структура: контекст проекта → личное действие → созданный артефакт или принятое решение → наблюдаемый результат. Например: «For an independent workout-tracking MVP, mapped the workout logging flow, documented functional requirements and acceptance criteria, and translated them into a prioritized implementation backlog». Не приписывай себе командные результаты, коммерческую эксплуатацию, число пользователей или KPI, которых нельзя подтвердить. Для каждой строки подготовь follow-up: какой scope был твоим, кто принимал решение, что осталось за рамками и где можно увидеть артефакт. CV должно быть коротким индексом доказательств, а не списком модных инструментов.",
+        "section_type": "applied"
+      }
+    },
+    {
       "id": "job-cv-b12",
       "type": "worked_example",
       "type_version": "1.0",
@@ -129,35 +188,6 @@
         "walkthrough": "Вместо «Worked as BA for one year» при отсутствии подтверждаемой занятости лучше: «Independent Business Analysis Projects — translated product ideas into requirements, user flows, BPMN models and API specifications». Период указывается только если он достоверен.",
         "takeaway": "Сравни решение с ограничениями и критериями из теории."
       }
-    },
-    {
-      "id": "job-cv-b13",
-      "type": "single_choice",
-      "type_version": "1.0",
-      "payload": {
-        "prompt": "Как лучше назвать самостоятельно выполненный проект, который не был коммерческой работой в компании?",
-        "options": [
-          {
-            "id": "0",
-            "text": "Commercial employment"
-          },
-          {
-            "id": "1",
-            "text": "Independent product project / self-directed project"
-          },
-          {
-            "id": "2",
-            "text": "Senior BA role"
-          },
-          {
-            "id": "3",
-            "text": "Client employment без клиента"
-          }
-        ],
-        "interaction": "single_select",
-        "feedback_mode": "after_submit"
-      },
-      "assessment_ref": "job-cv-checkpoint-1"
     },
     {
       "id": "job-cv-b14",
@@ -251,18 +281,18 @@
       "type_version": "1.0",
       "payload": {
         "takeaways": [
-          "Адаптируй резюме под роль, но не подменяй факты: Для BA-ролей выдвигай на первый план discovery, requirements, stakeholder communication и процессное моделирование. Для system analyst — API, данные, sequence diagrams и интеграционные сценарии. Меняй порядок и акценты, но не переписывай фа",
-          "Сделай проектное описание конкретным: Вместо «занимался анализом приложения» напиши, какие сценарии и артефакты подготовил: сформулировал problem statement, описал 8 user stories, смоделировал BPMN flow, подготовил API endpoint inventory или нормализовал модель данных. Укажи ст",
-          "Подготовь каждую строку к уточняющему вопросу: Для каждого пункта CV ответь себе: зачем делал, какие входные данные были, как выбирал вариант, какие альтернативы рассматривал, как проверял результат и что изменил бы сейчас. Если не можешь объяснить пункт, убери или переформулируй его. Р"
+          "Адаптируй порядок и акценты CV под BA или SA роль, не меняя факты и не преувеличивая свою ответственность.",
+          "Описывай проекты через конкретные артефакты и scope: problem statement, stories, BPMN, API inventory или модель данных. Указывай личный вклад.",
+          "Будь готов объяснить каждый тезис CV: исходные данные, варианты, решение, проверка и результат. Удали или переформулируй то, что не можешь подтвердить."
         ],
         "next_step": "Сохрани практическую работу, сверь её с rubric и перейди к следующей миссии."
       }
     }
   ],
   "recap": [
-    "Адаптируй резюме под роль, но не подменяй факты: Для BA-ролей выдвигай на первый план discovery, requirements, stakeholder communication и процессное моделирование. Для system analyst — API, данные, sequence diagrams и интеграционные сценарии. Меняй порядок и акценты, но не переписывай фа",
-    "Сделай проектное описание конкретным: Вместо «занимался анализом приложения» напиши, какие сценарии и артефакты подготовил: сформулировал problem statement, описал 8 user stories, смоделировал BPMN flow, подготовил API endpoint inventory или нормализовал модель данных. Укажи ст",
-    "Подготовь каждую строку к уточняющему вопросу: Для каждого пункта CV ответь себе: зачем делал, какие входные данные были, как выбирал вариант, какие альтернативы рассматривал, как проверял результат и что изменил бы сейчас. Если не можешь объяснить пункт, убери или переформулируй его. Р"
+    "Адаптируй порядок и акценты CV под BA или SA роль, не меняя факты и не преувеличивая свою ответственность.",
+    "Описывай проекты через конкретные артефакты и scope: problem statement, stories, BPMN, API inventory или модель данных. Указывай личный вклад.",
+    "Будь готов объяснить каждый тезис CV: исходные данные, варианты, решение, проверка и результат. Удали или переформулируй то, что не можешь подтвердить."
   ],
   "glossary_ref": "job-cv-glossary"
 }

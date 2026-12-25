@@ -84,6 +84,17 @@ export default function App(){
     catch(e){setToast((e as Error).message);}
     finally{setCourseLoading(false);}
   };
+  const continueCourse=async(slug:string)=>{
+    if(!api)return;setCourseLoading(true);
+    try{
+      const data=await api.request<CourseDetail>(`/api/courses/${slug}`);
+      setCourse(data);
+      const next=data.modules.flatMap(module=>module.lessons).find(lesson=>lesson.is_unlocked&&lesson.status!=='completed');
+      if(next){setActiveLesson(next.lesson_key);setPage('lesson');}
+      else{setActiveLesson(null);setPage('course');}
+    }catch(e){setToast((e as Error).message);}
+    finally{setCourseLoading(false);}
+  };
   const openLesson=(lessonKey:string)=>{setActiveLesson(lessonKey);setPage('lesson');};
   const refreshCourse=async()=>{if(course)await openCourse(course.course.slug);};
   const signOut=async()=>{await supabase?.auth.signOut();setBootstrap(null);setCourse(null);setPage('dashboard');};
@@ -124,10 +135,10 @@ export default function App(){
     <main className="main-area">
       <header className="topbar">
         <div className="breadcrumb"><span>CareerOS Academy</span><ChevronRight size={14}/><b>{page==='dashboard'?'Обзор':page==='courses'?'Мои курсы':page==='admin'?'Управление':page==='lesson'?'Учебная аудитория':'Курс'}</b></div>
-        <div className="topbar-actions"><div className="search-box"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} placeholder="Поиск по академии" /></div><button className="icon-button" title="Обновить курсы" onClick={()=>refreshCourses().catch(e=>setToast(e.message))}><Activity size={18}/></button><div className="topbar-avatar">{(session.user.email||'U').slice(0,1).toUpperCase()}</div></div>
+        <div className="topbar-actions"><div className="search-box"><Search size={16}/><input value={search} onChange={e=>setSearch(e.target.value)} onKeyDown={e=>{if(e.key==='Enter')setPage('courses');}} placeholder="Поиск курсов · Enter" aria-label="Поиск курсов" /></div><button className="icon-button" title="Обновить курсы" onClick={()=>refreshCourses().catch(e=>setToast(e.message))}><Activity size={18}/></button><div className="topbar-avatar">{(session.user.email||'U').slice(0,1).toUpperCase()}</div></div>
       </header>
       <div className="page-content">
-        {page==='dashboard'&&<Dashboard api={api} courses={courses} bootstrap={bootstrap} openCourse={openCourse} goCourses={()=>setPage('courses')}/>}
+        {page==='dashboard'&&<Dashboard api={api} courses={courses} bootstrap={bootstrap} openCourse={openCourse} continueCourse={continueCourse} goCourses={()=>setPage('courses')}/>}
         {page==='courses'&&<CoursesPage courses={courses.filter(c=>(c.title+' '+c.summary).toLowerCase().includes(search.toLowerCase()))} openCourse={openCourse} loading={courseLoading}/>}
         {page==='course'&&course&&<CoursePage course={course} onBack={()=>setPage('courses')} openLesson={openLesson} onRefresh={refreshCourse} api={api}/>}
         {page==='lesson'&&course&&activeLesson&&<CoursePlayer api={api} course={course} lessonKey={activeLesson} onBack={()=>setPage('course')} onNext={nextLesson?()=>openLesson(nextLesson.lesson_key):undefined} onPrevious={previousLesson?()=>openLesson(previousLesson.lesson_key):undefined} onToast={setToast} onComplete={refreshCourse}/>}
@@ -145,13 +156,13 @@ function NavButton({active,icon,label,expanded,onClick,hidden=false}:{active:boo
   return <button className={`nav-item ${active?'active':''}`} onClick={onClick}><span>{icon}</span>{expanded&&<b>{label}</b>}{expanded&&active&&<i/>}</button>;
 }
 
-function Dashboard({api,courses,bootstrap,openCourse,goCourses}:{api:ApiClient;courses:CourseCard[];bootstrap:Bootstrap;openCourse:(slug:string)=>void;goCourses:()=>void}){
+function Dashboard({api,courses,bootstrap,openCourse,continueCourse,goCourses}:{api:ApiClient;courses:CourseCard[];bootstrap:Bootstrap;openCourse:(slug:string)=>void;continueCourse:(slug:string)=>void;goCourses:()=>void}){
   const [summary,setSummary]=useState<any>(null);
   useEffect(()=>{api.request('/api/progress/summary').then(setSummary).catch(()=>setSummary(null));},[api,courses]);
-  const current=courses.find(c=>c.progress_percent>0&&c.progress_percent<100)||courses[0];
+  const current=courses.find(c=>c.progress_percent>0&&c.progress_percent<100)||courses.find(c=>c.progress_percent<100);
   return <>
     <section className="welcome-hero">
-      <div className="hero-copy"><span className="eyebrow"><Sparkles size={14}/> YOUR LEARNING SPACE</span><h1>Привет, {bootstrap.user.display_name?.split(' ')[0]||bootstrap.user.email.split('@')[0]}!</h1><p>Продолжай развивать аналитическое мышление. Сегодня — ещё один шаг к сильной профессиональной экспертизе.</p><div className="hero-actions"><button className="primary-button" onClick={()=>current?openCourse(current.slug):goCourses()}>Продолжить обучение <ArrowRight size={17}/></button><button className="text-button" onClick={goCourses}>Все курсы</button></div></div>
+      <div className="hero-copy"><span className="eyebrow"><Sparkles size={14}/> YOUR LEARNING SPACE</span><h1>Привет, {bootstrap.user.display_name?.split(' ')[0]||bootstrap.user.email.split('@')[0]}!</h1><p>Продолжай развивать аналитическое мышление. Сегодня — ещё один шаг к сильной профессиональной экспертизе.</p><div className="hero-actions"><button className="primary-button" onClick={()=>current?continueCourse(current.slug):goCourses()}>{current?'Продолжить обучение':'Выбрать курс'} <ArrowRight size={17}/></button><button className="text-button" onClick={goCourses}>Все курсы</button></div></div>
       <div className="hero-illustration"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="hero-globe"><GraduationCap size={54}/></div><div className="floating-card float-card-one"><Check size={14}/> <span>Learning progress</span></div><div className="floating-card float-card-two"><Zap size={16}/><b>{summary?.xp||0} XP</b></div></div>
     </section>
     <section className="stat-grid">
@@ -160,8 +171,8 @@ function Dashboard({api,courses,bootstrap,openCourse,goCourses}:{api:ApiClient;c
       <StatCard icon={<Target/>} label="Общий прогресс" value={`${summary?.progress_percent||0}%`} note="По всем курсам" tone="blue"/>
       <StatCard icon={<Zap/>} label="Опыт" value={summary?.xp||0} note="За учебные достижения" tone="orange"/>
     </section>
-    <section className="section-heading"><div><span className="eyebrow">YOUR PROGRAM</span><h2>Продолжить обучение</h2><p>Вернись к последнему активному курсу или выбери новое направление.</p></div><button className="text-button" onClick={goCourses}>Каталог курсов <ArrowRight size={16}/></button></section>
-    {current&&<div className="continue-card"><div className="continue-art"><div className="art-circle"><GraduationCap size={40}/></div><span>CAREEROS ACADEMY</span></div><div className="continue-info"><div className="inline-meta"><span className="course-level">{current.level}</span><span>{current.lesson_count} уроков</span><span>{Math.round(current.estimated_minutes/60)} ч обучения</span></div><h3>{current.title}</h3><p>{current.summary}</p><div className="progress-meta"><span>Твой прогресс</span><b>{current.progress_percent}%</b></div><div className="progress-track"><i style={{width:`${current.progress_percent}%`}}/></div><button className="primary-button" onClick={()=>openCourse(current.slug)}>Открыть курс <ArrowRight size={16}/></button></div></div>}
+    <section className="section-heading"><div><span className="eyebrow">YOUR PROGRAM</span><h2>{current?'Продолжить обучение':'Ты прошёл доступные курсы'}</h2><p>{current?'Вернись к следующему незавершённому уроку или выбери новое направление.':'Посмотри каталог и выбери следующую программу.'}</p></div><button className="text-button" onClick={goCourses}>Каталог курсов <ArrowRight size={16}/></button></section>
+    {current&&<div className="continue-card"><div className="continue-art"><div className="art-circle"><GraduationCap size={40}/></div><span>CAREEROS ACADEMY</span></div><div className="continue-info"><div className="inline-meta"><span className="course-level">{current.level}</span><span>{current.lesson_count} уроков</span><span>{Math.round(current.estimated_minutes/60)} ч обучения</span></div><h3>{current.title}</h3><p>{current.summary}</p><div className="progress-meta"><span>Твой прогресс</span><b>{current.progress_percent}%</b></div><div className="progress-track"><i style={{width:`${current.progress_percent}%`}}/></div><button className="primary-button" onClick={()=>continueCourse(current.slug)}>Продолжить обучение <ArrowRight size={16}/></button></div></div>}
     <section className="section-heading compact"><div><span className="eyebrow">EXPLORE</span><h2>Твоя академия</h2></div></section>
     <div className="course-grid">{courses.slice(0,4).map((c,i)=><CourseCardUI key={c.slug} course={c} color={COURSE_COLORS[i%COURSE_COLORS.length]} Icon={COURSE_ICONS[i%COURSE_ICONS.length]} onClick={()=>openCourse(c.slug)}/>)}</div>
   </>;

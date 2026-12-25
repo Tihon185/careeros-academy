@@ -1,0 +1,9 @@
+{
+  "kind": "multi_select",
+  "correct_option_ids": [
+    "a",
+    "c"
+  ],
+  "explanation": "Права нужно проверять на сервере для конкретного объекта и tenant scope; URL и скрытые элементы интерфейса не являются контролем доступа.",
+  "pass_threshold": 1
+}

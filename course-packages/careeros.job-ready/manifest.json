@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.job-ready",
-  "package_version": "1.0.0",
+  "package_version": "1.0.4",
   "locale": "ru-RU",
   "course": {
     "id": "job-ready",
@@ -9,7 +9,7 @@
     "title": "Job Readiness и интервью",
     "summary": "Письменные кейсы BA/SA, технический разбор, CV, вакансии и система откликов. Разговорный английский — отдельно с ChatGPT.",
     "level": "intermediate",
-    "estimated_minutes": 200,
+    "estimated_minutes": 225,
     "learning_outcomes": [
       "Структурированно разбирать аналитические кейсы.",
       "Аргументировать выбор модели, требования и компромиссы.",
@@ -33,7 +33,11 @@
       "recap",
       "rich_text",
       "single_choice",
-      "worked_example"
+      "worked_example",
+      "true_false",
+      "matching",
+      "ordering",
+      "multi_select"
     ]
   },
   "modules": [
@@ -47,31 +51,31 @@
           "id": "job-case",
           "file": "lessons/job-case.json",
           "order": 1,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "job-cv",
           "file": "lessons/job-cv.json",
           "order": 2,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "job-pipeline",
           "file": "lessons/job-pipeline.json",
           "order": 3,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "job-technical-interview",
           "file": "lessons/job-technical-interview.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "job-vacancy-analysis",
           "file": "lessons/job-vacancy-analysis.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }
@@ -340,6 +344,46 @@
     {
       "id": "job-ready-final-exam",
       "path": "private/assessments/job-ready-final-exam.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-case-micro-check",
+      "path": "private/assessments/job-case-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-cv-micro-check",
+      "path": "private/assessments/job-cv-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-pipeline-micro-check",
+      "path": "private/assessments/job-pipeline-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-technical-interview-micro-check",
+      "path": "private/assessments/job-technical-interview-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-vacancy-analysis-micro-check",
+      "path": "private/assessments/job-vacancy-analysis-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-case-drill-assessment",
+      "path": "private/assessments/job-case-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-pipeline-drill-assessment",
+      "path": "private/assessments/job-pipeline-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "job-technical-interview-drill-assessment",
+      "path": "private/assessments/job-technical-interview-drill-assessment.json",
       "kind": "assessment"
     }
   ]

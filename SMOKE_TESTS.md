@@ -71,3 +71,20 @@ Run these checks against a staging environment before inviting a real student.
 - [ ] Perform a database restore drill in a separate staging project.
 - [ ] Verify state persists after a Render redeploy/restart.
 - [ ] Confirm logs contain no passwords, invite tokens, access tokens, or secret keys.
+
+
+## Automated browser coverage
+
+The GitHub Actions browser suite runs the React application in Chromium against a deterministic mock of Supabase Auth and the CareerOS API. It covers:
+
+- Private sign-in and invited-user password validation (public sign-up remains disabled).
+- Course roadmap locking/unlocking and dashboard Continue behaviour.
+- Incorrect and correct true/false attempts, matching, ordering, multi-select and single-choice checkpoints.
+- Practical draft/submission, protected model-solution request, notes reload and lesson completion gates.
+- Real browser SQL Web Worker execution with an isolated PGlite dataset, plus mocked authoritative server grading.
+- BPMN Modeler initialisation, XML export and mocked structural validation.
+- Final exam availability and submission, plus responsive overflow checks at 1440, 1024, 768 and 390 CSS pixels.
+
+Latest automated run: **3/3 Playwright tests passed** on commit `4e1d6acf032bf719668d1a9a0c5045f592c71441` (GitHub Actions run 50049970162). The actual SQL Worker loaded PGlite, ran the sample SELECT and received the grader result. The BPMN Modeler initialised and exported XML. All four viewport checks passed without horizontal overflow.
+
+These are browser integration tests with mocked network dependencies. They do **not** prove live Supabase Auth, SMTP invitation delivery, real PostgreSQL persistence, RLS or production deployment. Notes/progress reload in this suite use deterministic in-memory fixtures. Keep sections A–H above pending until the same scenarios pass against a separate staging Supabase project and deployed staging URL.

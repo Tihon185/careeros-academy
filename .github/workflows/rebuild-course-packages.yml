@@ -1,0 +1,75 @@
+name: Rebuild versioned Course Packages
+
+on:
+  push:
+    branches:
+      - main
+      - feat/mvp-dashboard-and-learning-ui
+    paths:
+      - "course-packages/**"
+      - "scripts/rebuild_course_packages.py"
+      - "scripts/apply_interactive_checkpoints.py"
+      - "scripts/apply_interactive_drills.py"
+      - ".github/workflows/rebuild-course-packages.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: careeros-course-package-rebuild
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout feature branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install backend validation dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r backend/requirements.txt
+
+      - name: Apply spaced interactive checks to all lessons
+        run: python scripts/apply_interactive_checkpoints.py --apply
+
+      - name: Add structured matching, ordering and multi-select challenges
+        run: python scripts/apply_interactive_drills.py --apply
+
+      - name: Verify structured challenge coverage
+        run: python scripts/apply_interactive_drills.py --check
+
+      - name: Verify interactive checkpoint coverage
+        run: python scripts/apply_interactive_checkpoints.py --check
+
+      - name: Rebuild and validate all versioned Course Packages
+        env:
+          PYTHONPATH: backend
+        run: python scripts/rebuild_course_packages.py
+
+      - name: Commit refreshed ZIP archives
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A course-packages/ packages/
+          if git diff --cached --quiet; then
+            echo "Course Package archives are already up to date."
+            exit 0
+          fi
+          git commit -m "build(content): regenerate versioned Course Package archives"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+
+      - name: Verify committed archives
+        env:
+          PYTHONPATH: backend
+        run: python scripts/rebuild_course_packages.py --check

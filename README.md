@@ -1,6 +1,6 @@
 # CareerOS Academy — cloud-ready LMS foundation
 
-CareerOS Academy is a modular learning platform for Business Analysis and System Analysis. The platform is designed cloud-first: React/Vite frontend + FastAPI backend in one Docker web service, Supabase Auth + PostgreSQL for identity and persistent data, and versioned course packages kept separate from platform code.
+CareerOS Academy is a modular learning platform for Business Analysis and System Analysis. The platform is designed cloud-first: React/Vite frontend + FastAPI backend in one Docker web service, Supabase Auth + PostgreSQL for identity and persistent data, and versioned course packages kept separate from platform code. The database is Supabase PostgreSQL, not a local SQLite file; the schema migration and Russian first-run guide are included in this repository.
 
 ## Product decisions
 
@@ -33,7 +33,7 @@ FastAPI (Docker web service)
 Supabase Auth + PostgreSQL + RLS
 ```
 
-Course text and lesson definitions live in `course-packages/` and packaged ZIPs in `packages/`. The frontend and API render supported block types; they do not hardcode the wording of a particular course. Adding a course that uses existing block types does not require an application deployment. A new interactive block type requires a new renderer/adapter and validator.
+Course text and lesson definitions live in `course-packages/`; ZIPs in `packages/` are deterministic build outputs regenerated from those canonical folders during Windows bundle creation and Docker image builds. The frontend and API render supported block types; they do not hardcode the wording of a particular course. Adding a course that uses existing block types does not require an application deployment. A new interactive block type requires a new renderer/adapter and validator.
 
 ## Repository structure
 
@@ -42,34 +42,57 @@ Course text and lesson definitions live in `course-packages/` and packaged ZIPs 
 - `backend/tests/` — unit and API behaviour tests.
 - `supabase/migrations/` — database schema, RLS policies and immutable content protections.
 - `packages/` — seed course ZIP files.
-- `course-packages/` — expanded source content packages.
+- `course-packages/` — canonical, expanded source content packages.
+- `scripts/rebuild_course_packages.py` — deterministic ZIP builder and production-validator check for all course packages.
+- `scripts/build_windows_bundle.py` — rebuilds the eight course archives and creates a clean Windows source ZIP with the database migration; excludes local secrets and development caches.
 - `docs/` — ADRs and Course Package schema/specification.
 - `Dockerfile` — cloud build and runtime image.
 - `render.yaml` — always-on Starter service blueprint.
 - `render-free.yaml` — free preview blueprint (cold starts; not production).
 
-## Local development (optional)
+## Database and first-run setup
 
-The deployed product does not require Python on a student's computer. Python is needed only if a developer chooses to run the backend locally.
+Read [DATABASE_SETUP_RU.md](DATABASE_SETUP_RU.md) before the first sign-in. It explains how to create the Supabase PostgreSQL schema, configure Auth, and allow the Owner bootstrap to import all eight course packages. The old `careeros.db` from the 0.2.0 prototype is not used by this cloud-first version.
 
-### Backend
+## Local development on Windows (without Docker)
 
-```bash
-python -m venv .venv
-# Windows: .venv\\Scripts\\activate
-# macOS/Linux: source .venv/bin/activate
-pip install -r backend/requirements.txt -r backend/requirements-dev.txt
-PYTHONPATH=backend uvicorn app.main:app --reload --app-dir backend
+The easiest option is the bundled launcher:
+
+1. Install **Node.js 22 LTS** and **Python 3.12 or 3.13**. The launcher prefers 3.12 and automatically falls back to 3.13.
+2. Double-click `run.bat` in the repository root.
+3. On the first run, it creates `.env` and opens it in Notepad. Fill in the four required Supabase/Owner values, save and close Notepad.
+4. Double-click `run.bat` again. It installs dependencies, opens separate backend/frontend console windows and launches `http://localhost:5173`.
+
+The launcher never overwrites an existing `.env`. It also refuses to start while example placeholders remain. Close the two service console windows to stop the application.
+
+### Supabase setup required before the first full sign-in
+
+- Apply `supabase/migrations/0001_platform_core.sql` in the Supabase SQL Editor.
+- Set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` and `CAREEROS_OWNER_EMAIL` in the root `.env`.
+- Set `APP_URL=http://localhost:5173` and keep `ENVIRONMENT=development`.
+- Add `http://localhost:5173/auth/callback` to Supabase Authentication → URL Configuration → Redirect URLs.
+- Create/confirm the Supabase Auth user whose email exactly matches `CAREEROS_OWNER_EMAIL`.
+
+The secret key belongs only in this root `.env` file. Do not put it in a `VITE_...` variable, frontend file, GitHub or chat. Python loads the root `.env` automatically; values already set in the terminal take precedence.
+
+### Manual start (alternative)
+
+Backend terminal:
+
+```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements-dev.txt
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --reload --app-dir backend --host 127.0.0.1 --port 10000
 ```
 
-### Frontend
+Frontend terminal:
 
-```bash
+```powershell
 npm install
 npm run dev
 ```
 
-For the combined Docker deployment, the frontend is built and served by the FastAPI container; no separate frontend service is required.
+Open `http://localhost:5173`. Vite forwards `/api/*` requests to FastAPI on port 10000. The manual command above uses Python 3.13; use `py -3.12` instead when running with Python 3.12.
 
 ## Cloud deployment
 
@@ -110,7 +133,7 @@ GitHub Actions repeats backend tests and frontend build on pushes and pull reque
 ## Important release limitations
 
 - This is a cloud-ready implementation package, not a deployed service. A real Supabase project and hosting account must be configured by the account owner.
-- The browser frontend build has not been completed in this environment because npm registry DNS/network access timed out. GitHub Actions / Render will run the real install and build once the source is pushed.
+- The production frontend build and Docker image are verified by GitHub Actions. The Windows release bundle and Docker image regenerate the eight versioned ZIPs from canonical source folders and validate them with the same production importer before packaging.
 - Instructor grading and full visual Course CMS are future phases; open-ended MVP work uses rubric-guided self-review and model solutions after submission.
 - AI grading is not used to award mastery or XP.
 - SQL Lab runs only on an isolated educational dataset. It never connects to the production Supabase database.
@@ -126,10 +149,11 @@ The source bundle has been checked with:
 - Python bytecode compilation: passed.
 - SQL runner JavaScript syntax check: passed.
 - Frontend TS/TSX syntax transpilation: 8 source files, 0 syntax/transpile errors.
-- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. Requirements Engineering and Agile Delivery are v1.1.0; SQL is v1.1.0; the remaining five packages are v1.0.0.
+- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. All 40 recap blocks use the package locale (`ru-RU`), contain three complete takeaways and match the legacy `lesson.recap` field. Current versions: Requirements Engineering, Agile Delivery and SQL `1.1.4`; BPMN, API, System Design, Portfolio and Job Readiness `1.0.4`. Every lesson now includes an additional practitioner field guide with concrete decisions, edge cases and verification steps. All 40 lessons include spaced checkpoints; structured drills add matching, ordering and multi-select practice across the course catalogue.
+- All 40 recap blocks now contain three complete, concise takeaways; the duplicated legacy `lesson.recap` arrays are synchronised.
 - SQL sandbox concurrency: at most two isolated PostgreSQL runner processes per API process; excess requests receive HTTP 429 after the queue timeout.
 
-The full Vite type-check/production bundle and Docker image have **not** been built in this environment because `registry.npmjs.org` DNS resolution failed (`EAI_AGAIN`) and Docker is unavailable here. The GitHub Actions workflow and Render Docker build perform those checks after the repository is pushed to an environment with npm registry access. A `package-lock.json` also remains to be generated and committed from an environment with npm registry access. Do not treat this release as production-deployed until those remote checks pass and the Supabase/Render smoke tests are completed.
+The production Vite build, Docker image build and Chromium learner journey passed in GitHub Actions run [50049970162](https://github.com/Tihon185/careeros-academy/actions/runs/50049970162) on commit `4e1d6acf032bf719668d1a9a0c5045f592c71441`. The branch received a documentation-only commit after that run; the local-development launch adjustments are being validated by CI separately. A `package-lock.json` is not committed yet, so local `npm install` resolves dependencies from `package.json`. This does not mean the service is deployed: live Supabase configuration and hosting smoke tests remain release gates.
 
 ## Product requirements baseline
 

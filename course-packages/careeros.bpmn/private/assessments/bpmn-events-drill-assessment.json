@@ -1,0 +1,12 @@
+{
+  "kind": "ordering",
+  "correct_order_ids": [
+    "trigger",
+    "gateway",
+    "catches",
+    "paths",
+    "verify"
+  ],
+  "explanation": "Event-based gateway ждёт одно из событий; для ответа и тайм-аута задаются отдельные catching events и логичные пути продолжения.",
+  "pass_threshold": 1
+}

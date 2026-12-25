@@ -1,0 +1,11 @@
+{
+  "kind": "matching",
+  "correct_pairs": {
+    "independent": "standalone",
+    "negotiable": "discussable",
+    "valuable": "outcome",
+    "estimable": "sizable"
+  },
+  "explanation": "INVEST помогает оценить независимость, обсуждаемость, ценность и возможность оценки истории; это эвристика, а не формальный сертификат качества.",
+  "pass_threshold": 1
+}

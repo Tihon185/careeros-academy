@@ -1,5 +1,5 @@
-# System Analysis и UML
+# System Analysis and Design
 
-CareerOS Academy course package v1.0.0.
+CareerOS Academy course package v1.0.4.
 
-Content is declarative JSON; hidden assessments and model solutions are stored under private/ and must never be returned by learner endpoints.
+Lesson specifications are stored in `lessons/`; protected assessments and model solutions are stored under `private/` and are never exposed by learner endpoints.

@@ -1,0 +1,12 @@
+{
+  "kind": "ordering",
+  "correct_order_ids": [
+    "grain",
+    "source",
+    "rank",
+    "filter",
+    "check"
+  ],
+  "explanation": "Сначала задают grain и набор исходных строк, затем ранжируют заказы внутри клиента, фильтруют rn = 1 и проверяют уникальность результата.",
+  "pass_threshold": 1
+}

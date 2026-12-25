@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "true",
+  "explanation": "As-Is фиксирует текущее наблюдаемое выполнение процесса, иначе анализ узких мест и отклонений будет неполным.",
+  "pass_threshold": 1
+}

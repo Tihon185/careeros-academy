@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.requirements",
-  "package_version": "1.1.0",
+  "package_version": "1.1.4",
   "locale": "ru-RU",
   "course": {
     "id": "requirements",
@@ -9,7 +9,7 @@
     "title": "Requirements Engineering",
     "summary": "Discovery, качество требований, трассируемость, декомпозиция, приоритизация и критерии приёмки.",
     "level": "intermediate",
-    "estimated_minutes": 205,
+    "estimated_minutes": 230,
     "learning_outcomes": [
       "Проводить анализ проблемы до формулирования решения.",
       "Выявлять пробелы, конфликты и скрытые допущения в требованиях.",
@@ -34,7 +34,10 @@
       "rich_text",
       "single_choice",
       "worked_example",
-      "matching"
+      "matching",
+      "true_false",
+      "multi_select",
+      "ordering"
     ]
   },
   "modules": [
@@ -48,31 +51,31 @@
           "id": "req-discovery",
           "file": "lessons/req-discovery.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "req-quality",
           "file": "lessons/req-quality.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "req-decomposition",
           "file": "lessons/req-decomposition.json",
           "order": 3,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "req-change-impact",
           "file": "lessons/req-change-impact.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "req-validation",
           "file": "lessons/req-validation.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }
@@ -347,6 +350,46 @@
       "id": "req-quality-match-1",
       "kind": "assessment",
       "path": "private/assessments/req-quality-match-1.json"
+    },
+    {
+      "id": "req-discovery-micro-check",
+      "path": "private/assessments/req-discovery-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-quality-micro-check",
+      "path": "private/assessments/req-quality-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-decomposition-micro-check",
+      "path": "private/assessments/req-decomposition-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-change-impact-micro-check",
+      "path": "private/assessments/req-change-impact-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-validation-micro-check",
+      "path": "private/assessments/req-validation-micro-check.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-decomposition-drill-assessment",
+      "path": "private/assessments/req-decomposition-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-change-impact-drill-assessment",
+      "path": "private/assessments/req-change-impact-drill-assessment.json",
+      "kind": "assessment"
+    },
+    {
+      "id": "req-validation-drill-assessment",
+      "path": "private/assessments/req-validation-drill-assessment.json",
+      "kind": "assessment"
     }
   ]
 }

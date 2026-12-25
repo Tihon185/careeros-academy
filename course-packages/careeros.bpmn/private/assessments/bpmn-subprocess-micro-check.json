@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "false",
+  "explanation": "Compensation моделирует отдельное компенсирующее действие с бизнес-смыслом; оно не стирает исторический факт выполнения.",
+  "pass_threshold": 1
+}

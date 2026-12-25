@@ -1,0 +1,13 @@
+{
+  "kind": "ordering",
+  "correct_order_ids": [
+    "scope",
+    "requirements",
+    "model",
+    "tests",
+    "review",
+    "present"
+  ],
+  "explanation": "Цель и scope определяют границы пакета; требования, модели и проверки связываются между собой, после чего выполняется consistency review и защита.",
+  "pass_threshold": 1
+}

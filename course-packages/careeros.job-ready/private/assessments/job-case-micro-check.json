@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "true",
+  "explanation": "Без уточнения problem framing предложение может оптимизировать неверную проблему или измерять не тот outcome.",
+  "pass_threshold": 1
+}

@@ -1,0 +1,6 @@
+{
+  "kind": "true_false",
+  "correct_option_id": "true",
+  "explanation": "Window function вычисляет значения относительно соседних строк, но не схлопывает строки результата как обычная группировка.",
+  "pass_threshold": 1
+}
