@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.bpmn",
-  "package_version": "1.0.3",
+  "package_version": "1.0.4",
   "locale": "ru-RU",
   "course": {
     "id": "bpmn",
@@ -9,7 +9,7 @@
     "title": "BPMN 2.0 и Process Analysis",
     "summary": "Collaboration, events, gateways, exceptions, As-Is / To-Be и анализ эффективности процессов.",
     "level": "intermediate",
-    "estimated_minutes": 205,
+    "estimated_minutes": 230,
     "learning_outcomes": [
       "Выбирать BPMN-элементы по смыслу, а не по внешнему сходству.",
       "Моделировать межсистемные и межкомандные взаимодействия.",
@@ -52,31 +52,31 @@
           "id": "bpmn-collab",
           "file": "lessons/bpmn-collab.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "bpmn-events",
           "file": "lessons/bpmn-events.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "bpmn-improve",
           "file": "lessons/bpmn-improve.json",
           "order": 3,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "bpmn-subprocess",
           "file": "lessons/bpmn-subprocess.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "bpmn-kpi",
           "file": "lessons/bpmn-kpi.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }

@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.agile",
-  "package_version": "1.1.3",
+  "package_version": "1.1.4",
   "locale": "ru-RU",
   "course": {
     "id": "agile",
@@ -9,7 +9,7 @@
     "title": "Agile Delivery и инструменты",
     "summary": "Backlog refinement, DoR/DoD, delivery flow, Jira, Confluence, риски и управление изменениями.",
     "level": "intermediate",
-    "estimated_minutes": 200,
+    "estimated_minutes": 225,
     "learning_outcomes": [
       "Готовить элементы backlog к разработке.",
       "Согласовывать критерии готовности и приёмки.",
@@ -51,31 +51,31 @@
           "id": "agile-refinement",
           "file": "lessons/agile-refinement.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "agile-jira",
           "file": "lessons/agile-jira.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "agile-change",
           "file": "lessons/agile-change.json",
           "order": 3,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "agile-story-mapping",
           "file": "lessons/agile-story-mapping.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "agile-flow-metrics",
           "file": "lessons/agile-flow-metrics.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }

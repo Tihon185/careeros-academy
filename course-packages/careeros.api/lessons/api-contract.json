@@ -3,9 +3,10 @@
   "lesson_id": "api-contract",
   "title": "API contract, OpenAPI и pagination",
   "sequence": 2,
-  "estimated_minutes": 40,
+  "estimated_minutes": 45,
   "learning_outcomes": [
-    "Схемы данных, валидация, ошибки, фильтры и версионирование."
+    "Схемы данных, валидация, ошибки, фильтры и версионирование.",
+    "Описывать схемы, pagination, ошибки и правила совместимости как проверяемый контракт consumer и provider."
   ],
   "prerequisites": [],
   "blocks": [
@@ -165,6 +166,16 @@
         "heading": "Контракт — основа тестируемости интеграции",
         "body": "Из OpenAPI можно получить документацию, клиентские SDK и основу для contract tests, но только если спецификация соответствует реальному API. Проверяй required fields, enum, error responses, pagination и форматы дат. Для breaking change оцени совместимость существующих клиентов и стратегию versioning. Важно поддерживать не только happy-path пример, но и invalid payload, forbidden access, conflict и rate limit.",
         "section_type": "case-study"
+      }
+    },
+    {
+      "id": "api-contract-field-guide",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Полевой разбор: проверить OpenAPI до передачи в разработку",
+        "body": "Возьми endpoint GET /workouts и проверь контракт по чеклисту: обязательные параметры, типы и ограничения, формат даты и часового пояса, сортировка по умолчанию, cursor/offset pagination, максимальный page size, пустой результат и устойчивый формат ошибки. Для PATCH отдельно опиши различия между отсутствующим полем, null и пустой строкой. Для каждого response добавь пример, включая 401, 403, 404, 409 и validation error там, где они возможны. Укажи, какие изменения обратно совместимы: добавление необязательного поля обычно безопаснее, чем переименование или изменение смысла существующего. Сверяй версию OpenAPI с генераторами и API gateway проекта; текущая опубликованная спецификация OAS 3.2.1, но совместимость инструментария должна быть проверена отдельно.",
+        "section_type": "applied"
       }
     },
     {

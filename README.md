@@ -1,6 +1,6 @@
 # CareerOS Academy — cloud-ready LMS foundation
 
-CareerOS Academy is a modular learning platform for Business Analysis and System Analysis. The platform is designed cloud-first: React/Vite frontend + FastAPI backend in one Docker web service, Supabase Auth + PostgreSQL for identity and persistent data, and versioned course packages kept separate from platform code.
+CareerOS Academy is a modular learning platform for Business Analysis and System Analysis. The platform is designed cloud-first: React/Vite frontend + FastAPI backend in one Docker web service, Supabase Auth + PostgreSQL for identity and persistent data, and versioned course packages kept separate from platform code. The database is Supabase PostgreSQL, not a local SQLite file; the schema migration and Russian first-run guide are included in this repository.
 
 ## Product decisions
 
@@ -33,7 +33,7 @@ FastAPI (Docker web service)
 Supabase Auth + PostgreSQL + RLS
 ```
 
-Course text and lesson definitions live in `course-packages/` and packaged ZIPs in `packages/`. The frontend and API render supported block types; they do not hardcode the wording of a particular course. Adding a course that uses existing block types does not require an application deployment. A new interactive block type requires a new renderer/adapter and validator.
+Course text and lesson definitions live in `course-packages/`; ZIPs in `packages/` are deterministic build outputs regenerated from those canonical folders during Windows bundle creation and Docker image builds. The frontend and API render supported block types; they do not hardcode the wording of a particular course. Adding a course that uses existing block types does not require an application deployment. A new interactive block type requires a new renderer/adapter and validator.
 
 ## Repository structure
 
@@ -44,10 +44,15 @@ Course text and lesson definitions live in `course-packages/` and packaged ZIPs 
 - `packages/` — seed course ZIP files.
 - `course-packages/` — canonical, expanded source content packages.
 - `scripts/rebuild_course_packages.py` — deterministic ZIP builder and production-validator check for all course packages.
+- `scripts/build_windows_bundle.py` — rebuilds the eight course archives and creates a clean Windows source ZIP with the database migration; excludes local secrets and development caches.
 - `docs/` — ADRs and Course Package schema/specification.
 - `Dockerfile` — cloud build and runtime image.
 - `render.yaml` — always-on Starter service blueprint.
 - `render-free.yaml` — free preview blueprint (cold starts; not production).
+
+## Database and first-run setup
+
+Read [DATABASE_SETUP_RU.md](DATABASE_SETUP_RU.md) before the first sign-in. It explains how to create the Supabase PostgreSQL schema, configure Auth, and allow the Owner bootstrap to import all eight course packages. The old `careeros.db` from the 0.2.0 prototype is not used by this cloud-first version.
 
 ## Local development on Windows (without Docker)
 
@@ -128,7 +133,7 @@ GitHub Actions repeats backend tests and frontend build on pushes and pull reque
 ## Important release limitations
 
 - This is a cloud-ready implementation package, not a deployed service. A real Supabase project and hosting account must be configured by the account owner.
-- The production frontend build and Docker image are verified by GitHub Actions. The Course Package rebuild workflow regenerates the eight versioned ZIPs from canonical source folders and validates them with the production importer.
+- The production frontend build and Docker image are verified by GitHub Actions. The Windows release bundle and Docker image regenerate the eight versioned ZIPs from canonical source folders and validate them with the same production importer before packaging.
 - Instructor grading and full visual Course CMS are future phases; open-ended MVP work uses rubric-guided self-review and model solutions after submission.
 - AI grading is not used to award mastery or XP.
 - SQL Lab runs only on an isolated educational dataset. It never connects to the production Supabase database.
@@ -144,7 +149,7 @@ The source bundle has been checked with:
 - Python bytecode compilation: passed.
 - SQL runner JavaScript syntax check: passed.
 - Frontend TS/TSX syntax transpilation: 8 source files, 0 syntax/transpile errors.
-- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. All 40 recap blocks use the package locale (`ru-RU`), contain three complete takeaways and match the legacy `lesson.recap` field. Current versions: Requirements Engineering, Agile Delivery and SQL `1.1.3`; BPMN, API, System Design, Portfolio and Job Readiness `1.0.3`. All 40 lessons include spaced checkpoints; structured drills add matching, ordering and multi-select practice across the course catalogue.
+- All eight Course Packages: validated; five lessons each; protected answer payloads are separated from public lesson content. All 40 recap blocks use the package locale (`ru-RU`), contain three complete takeaways and match the legacy `lesson.recap` field. Current versions: Requirements Engineering, Agile Delivery and SQL `1.1.4`; BPMN, API, System Design, Portfolio and Job Readiness `1.0.4`. Every lesson now includes an additional practitioner field guide with concrete decisions, edge cases and verification steps. All 40 lessons include spaced checkpoints; structured drills add matching, ordering and multi-select practice across the course catalogue.
 - All 40 recap blocks now contain three complete, concise takeaways; the duplicated legacy `lesson.recap` arrays are synchronised.
 - SQL sandbox concurrency: at most two isolated PostgreSQL runner processes per API process; excess requests receive HTTP 429 after the queue timeout.
 

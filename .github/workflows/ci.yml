@@ -13,6 +13,9 @@ on:
       - "tests/**"
       - ".github/workflows/ci.yml"
       - "Dockerfile"
+      - "DATABASE_SETUP_RU.md"
+      - "COURSE_CONTENT_RELEASE.md"
+      - "CLOUD_RELEASE_STATUS.md"
       - "run.bat"
       - "README.md"
       - "package.json"
@@ -40,10 +43,12 @@ jobs:
         run: pip install -r backend/requirements.txt -r backend/requirements-dev.txt
       - name: Compile backend
         run: python -m compileall -q backend/app
-      - name: Validate source packages and committed archives
+      - name: Build and validate versioned course archives from canonical sources
         env:
           PYTHONPATH: backend
-        run: python scripts/rebuild_course_packages.py --check
+        run: |
+          python scripts/rebuild_course_packages.py
+          python scripts/rebuild_course_packages.py --check
       - name: Validate interactive checkpoint coverage and protected answer keys
         run: python scripts/apply_interactive_checkpoints.py --check
       - name: Validate structured challenge coverage and protected grading keys
@@ -64,15 +69,22 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Build frontend
         run: npm run build
-      - name: Package Windows launcher bundle
-        run: git archive --format=zip --output=careeros-academy-windows-launch.zip HEAD
-      - name: Upload Windows launcher bundle
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install bundle builder dependencies
+        run: pip install -r backend/requirements.txt
+      - name: Build complete Windows release bundle
+        env:
+          PYTHONPATH: backend
+        run: python scripts/build_windows_bundle.py
+      - name: Upload Windows release bundle
         uses: actions/upload-artifact@v4
         with:
-          name: careeros-academy-windows-launch
-          path: careeros-academy-windows-launch.zip
+          name: careeros-academy-windows-release
+          path: CareerOS-Academy-Windows.zip
           if-no-files-found: error
-          retention-days: 7
+          retention-days: 14
       - name: Install Playwright test runner
         run: npm install --no-save --package-lock=false @playwright/test
       - name: Install Chromium for browser tests

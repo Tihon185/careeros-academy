@@ -3,9 +3,10 @@
   "lesson_id": "api-resilience",
   "title": "Auth, webhooks и надёжность интеграций",
   "sequence": 3,
-  "estimated_minutes": 40,
+  "estimated_minutes": 45,
   "learning_outcomes": [
-    "Authentication vs authorization, retries, timeouts, rate limits и события."
+    "Authentication vs authorization, retries, timeouts, rate limits и события.",
+    "Задавать timeout, retry, backoff и circuit breaker с учётом класса ошибки и риска дублей."
   ],
   "prerequisites": [],
   "blocks": [
@@ -165,6 +166,16 @@
         "heading": "Backoff не заменяет верхнюю границу",
         "body": "Экспоненциальная задержка снижает частоту повторов, а jitter помогает не синхронизировать множество клиентов. Но обязательны max attempts, overall deadline и классификация ошибок. Для 4xx повтор обычно бессмысленен без изменения запроса, для 429 учитывай Retry-After, для временных 5xx — политику сервиса. Запиши, где хранится состояние повторов и кто отслеживает сообщения, которые исчерпали лимит.",
         "section_type": "case-study"
+      }
+    },
+    {
+      "id": "api-resilience-field-guide",
+      "type": "rich_text",
+      "type_version": "1.0",
+      "payload": {
+        "heading": "Полевой разбор: внешний сервис перестал отвечать",
+        "body": "Для вызова платёжного провайдера определи connect timeout, общий deadline бизнес-операции и поведение при каждой группе отказов. Ошибка валидации не должна повторяться автоматически; временный 503 может допускать ограниченный retry с exponential backoff и jitter; timeout после отправки запроса оставляет неопределённость, была ли операция выполнена. Для такого случая нужен idempotency key или запрос статуса операции, а не слепое повторение. Circuit breaker защищает систему от лавины вызовов к недоступной зависимости, но должен иметь условия перехода в half-open и восстановления. Определи fallback и владельца ручного разбора, если автоматическое восстановление не помогло. В acceptance criteria добавь максимальное число повторов, предельное время ожидания и наблюдаемый результат для пользователя.",
+        "section_type": "applied"
       }
     },
     {

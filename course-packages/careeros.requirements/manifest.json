@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "package_id": "careeros.requirements",
-  "package_version": "1.1.3",
+  "package_version": "1.1.4",
   "locale": "ru-RU",
   "course": {
     "id": "requirements",
@@ -9,7 +9,7 @@
     "title": "Requirements Engineering",
     "summary": "Discovery, качество требований, трассируемость, декомпозиция, приоритизация и критерии приёмки.",
     "level": "intermediate",
-    "estimated_minutes": 205,
+    "estimated_minutes": 230,
     "learning_outcomes": [
       "Проводить анализ проблемы до формулирования решения.",
       "Выявлять пробелы, конфликты и скрытые допущения в требованиях.",
@@ -51,31 +51,31 @@
           "id": "req-discovery",
           "file": "lessons/req-discovery.json",
           "order": 1,
-          "estimated_minutes": 35
+          "estimated_minutes": 40
         },
         {
           "id": "req-quality",
           "file": "lessons/req-quality.json",
           "order": 2,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "req-decomposition",
           "file": "lessons/req-decomposition.json",
           "order": 3,
-          "estimated_minutes": 40
+          "estimated_minutes": 45
         },
         {
           "id": "req-change-impact",
           "file": "lessons/req-change-impact.json",
           "order": 4,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         },
         {
           "id": "req-validation",
           "file": "lessons/req-validation.json",
           "order": 5,
-          "estimated_minutes": 45
+          "estimated_minutes": 50
         }
       ]
     }

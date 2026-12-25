@@ -26,6 +26,9 @@ RUN pip install --no-cache-dir -r /app/backend/requirements.txt
 COPY backend/app /app/backend/app
 COPY packages /app/packages
 COPY course-packages /app/course-packages
+COPY scripts /app/scripts
+# Course ZIPs are generated from canonical source folders at image build time.
+RUN PYTHONPATH=/app/backend python /app/scripts/rebuild_course_packages.py
 COPY --from=frontend-build /workspace/dist /app/backend/static
 RUN groupadd --system careeros && useradd --system --gid careeros --home-dir /app careeros \
     && chown -R careeros:careeros /app
