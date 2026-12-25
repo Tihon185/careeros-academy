@@ -75,6 +75,23 @@ ENVIRONMENT=development
 
 Импорт пакетов идемпотентен по версии и checksum. При следующем запуске уже импортированные версии повторно не создаются.
 
+## 6A. Какие курсы импортируются автоматически
+
+При первом Owner bootstrap должны появиться восемь курсов (по пять уроков в каждом):
+
+| Курс | Версия |
+|---|---:|
+| Agile Delivery | 1.1.4 |
+| REST API и Integrations | 1.0.4 |
+| BPMN 2.0 | 1.0.4 |
+| Job Readiness | 1.0.4 |
+| Portfolio Workshop | 1.0.4 |
+| Requirements Engineering | 1.1.4 |
+| SQL и Data Analysis | 1.1.4 |
+| System Analysis и UML | 1.0.4 |
+
+Новые practitioner field guides включены в эти версии; отдельный ручной импорт ZIP после bootstrap не требуется. Если какой-то курс отсутствует, проверь сообщения backend bootstrap и наличие восьми актуальных ZIP в папке `packages/`.
+
 ## 7. Проверка состояния
 
 - Backend health: `http://127.0.0.1:10000/api/health`
